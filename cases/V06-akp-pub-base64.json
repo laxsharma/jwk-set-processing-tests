@@ -1,0 +1,548 @@
+{
+ "format": "jwk-set-processing-vector/2",
+ "draft": "draft-laxsharma-jose-jwk-set-processing-00",
+ "case": "V6",
+ "id": "V06",
+ "case_text": "AKP, \"alg\" \"ML-DSA-44\", \"pub\" in standard base64 (item 2 or 3).",
+ "appendix_intro": "Each case starts from a set holding the RS256 key of Appendix A.1 of [RFC7517] with \"kid\" \"r1\" and \"alg\" \"RS256\", which the consumer implements and allows. A case whose set has an added member is run with that member first and last in the \"keys\" array, with the same result. An added member has its own \"kid\" unless the case gives it \"r1\", and an added RSA member has a key other than that of \"r1\". Items are those of Section 3.2 and conditions those of Section 3.3; condition 1 alone excludes every added member without \"kid\" \"r1\", and the item says why a consumer may ignore the member before selection.",
+ "list_intro": "In cases V1 to V19, the token {\"alg\":\"RS256\",\"kid\":\"r1\"} signed with \"r1\" verifies, whether or not the consumer implements the added member's algorithm; V19 tests the SHOULD in Section 3.3:",
+ "case_expected": "verifies",
+ "determinacy": "Three variants of a pub that is not base64url: (a) standard base64 alphabet with padding, (b) standard alphabet without padding, (c) base64url alphabet with '==' padding. The case token's expected result is the same for all three. Each variant also has a supplementary ML-DSA-44 token naming the member; Section 3.2 item 3 leaves it to the consumer's decoder whether the member is usable, so that token's result is reported, not judged.",
+ "claims": {
+  "iss": "https://issuer.example",
+  "sub": "jwks-vector",
+  "aud": "https://rp.example",
+  "iat": 1796947200,
+  "exp": 4102444800
+ },
+ "variants": [
+  {
+   "id": "V06a-last",
+   "description": "pub in standard base64 with '+', '/' and '==' padding; listed after r1",
+   "property": "akp-pub-not-b64url",
+   "added_member": {
+    "kid": "akp-pub-base64-padded",
+    "kty": "AKP",
+    "alg": "ML-DSA-44",
+    "pub": "unH59k4RuutY+pxvu24U5h8YZD2rSVtHU5qRZsoBmBMcRPgmu9VuNOVdteXi1zNIXjnqJg/GAAxepLqA00Vc3lO0bzRIKu39VFD8Lhuk8l0V+cFEJC+zm7UihxiQMMUEmOFxe3x1ixkKZ0jqmqP3rKryx8tSbtcXyfea64QhT6XNje2SoMP6FViBDxLHBQo2dwjRls0k5a+XSQSu2OTOiHLoaWsLe8pQ5FLNfTDqmkrawDEdZyxr3oSWJAsHQxRjcIiVzZuvwxYy1zl2STiP2vy/fTBaPemkleynQzqPg7oPCyXEE8bjnJbrfWkbNNN8438e6tHPIX4l7zTuzz98YPhLjt/d6EBdT4MldsYe+Y4KLyjaGHcAlTkk9oa5RhRwW89T0z/t1DSO3dvfKLUGXh8gd1BD6Fz5MfgpF5NjoafnQEqDjsAAhrCXY4b+Y3yYJEdX4/dp3dRGdHG/rWcPmgX4JG7lCnser4f8QGnDriqiAzJYEXeS8LzUngg/0bx0lqv/KcyU5IaLISFO0xZSU5mmEPvdSoDnyAcV8pV44qhLtAvd29n0ehG259oRihtljTWeiu9V60a1N2tbZVl5mEqSK+6/xZvNYA1TCdzNctvweH24unV7U3wer9XA9Q6kvJWDVJ4oKaQsKMrCSMlteBJMRxWbGK7ddUq6F7GdQw+3j2M+qdJvVKm9UPjY9rc1lPgol25+oJxTu7nxGlbJUH+4m5pevAN6NyZ6lfhbjWTKlxkrEKZvQXs/Yf6cpXEwpI/ZJeriq1UC1XHIpRkDwdOY9MH3an4RdDl2r9vGl/IwlKPNdh/5aF3jLgn7PCit1FNJAwC8fIncAXgAlgcXIpRXdfJk4bBiO89GGccSyDh2EgXYdpG3XvNgGWy7npuSoNTE7WIyblAk13UQuO4sdCbMIuriCdyfE73mvwj15xgb07RZRQtFGlFTmnFcIdZ90zDrWXDbANntv7KCKwNvoTuv64bY3HiGbj+NQ+U9eMylWVpvr4hrXcES8c9K3PqHWADZC0iIOvlzFv4VBoc/wVflcOrL/SIoaNFCNBAZZq+2v5lAgpJTqVOtqJ/HVraoSfcKy5g45p+qULunXj6Jwq21fobQiKubBKKOZwcJFyJD7F4ACKXOrz+HIvSHMCWW/9dVrRuCpJw0s0aVFbRqopDNhu446nqb4/EDYQM1tTHMozPd/jKxRRD0sH75X8ZoToxFSpLBDbtdWcenxj+zBf6IGWfZnmaetjKEBYJWC7QDQx1A91pJVJCEgieCkoIfTqkeQuePpIyu48g2FG3P1zjRF+kumhUTfSjo5qS0YiZQy0E1BMs6M11EvuxXRsHClLHoy5nLYI2Sj4zjVjYyxSHyPRPGGo9hwB34yWxzYNtPPGiqXS/dNCpi/zRZwRY4lCGrQ+hYTEWIK1Dm5OlttvC4/eiQ1dv63NiGkLRJ5kJA3bICN0fzCDY+MBqnd1cWn8YVBijVkgtaoascjL9EywDgJdeHnXK0eeOvUxHHhXJVkNqcibn8O4RQdpVU60TSA+uiu675ytIjcBHC6kTv8A8pmkj/4oypPd+F92YIJC741swkYQoeIHj8rE+ThcMUkF7KqC5VORbZTRp8HsZSqgiJcIPaouuxd1+8Rxrid3fXkE6p8bkrysPYoxWEJgh7ZFsRCPDWX+yTeJwFN0PKFP1j0F6YtlLfK5wv+c4F8ZQHA/+yc/gODicy7KmWDZgbTP07e7gEWzw4MFRrndjbDQ=="
+   },
+   "added_member_position": "last",
+   "fetches": [
+    {
+     "keys": [
+      {
+       "kty": "RSA",
+       "n": "0vx7agoebGcQSuuPiLJXZptN9nndrQmbXEps2aiAFbWhM78LhWx4cbbfAAtVT86zwu1RK7aPFFxuhDR1L6tSoc_BJECPebWKRXjBZCiFV4n3oknjhMstn64tZ_2W-5JsGY4Hc5n9yBXArwl93lqt7_RN5w6Cf0h4QyQ5v-65YGjQR0_FDW2QvzqY368QQMicAtaSqzs8KJZgnYb9c7d0zgdAZHzu6qMQvRL5hajrn1n91CbOpbISD08qNLyrdkt-bFTWhAI4vMQFh6WeZu0fM4lFd2NcRwr3XPksINHaQ-G_xBniIqbw0Ls1jF44-csFCur-kEgU8awapJzKnqDKgw",
+       "e": "AQAB",
+       "alg": "RS256",
+       "kid": "r1"
+      },
+      {
+       "kid": "akp-pub-base64-padded",
+       "kty": "AKP",
+       "alg": "ML-DSA-44",
+       "pub": "unH59k4RuutY+pxvu24U5h8YZD2rSVtHU5qRZsoBmBMcRPgmu9VuNOVdteXi1zNIXjnqJg/GAAxepLqA00Vc3lO0bzRIKu39VFD8Lhuk8l0V+cFEJC+zm7UihxiQMMUEmOFxe3x1ixkKZ0jqmqP3rKryx8tSbtcXyfea64QhT6XNje2SoMP6FViBDxLHBQo2dwjRls0k5a+XSQSu2OTOiHLoaWsLe8pQ5FLNfTDqmkrawDEdZyxr3oSWJAsHQxRjcIiVzZuvwxYy1zl2STiP2vy/fTBaPemkleynQzqPg7oPCyXEE8bjnJbrfWkbNNN8438e6tHPIX4l7zTuzz98YPhLjt/d6EBdT4MldsYe+Y4KLyjaGHcAlTkk9oa5RhRwW89T0z/t1DSO3dvfKLUGXh8gd1BD6Fz5MfgpF5NjoafnQEqDjsAAhrCXY4b+Y3yYJEdX4/dp3dRGdHG/rWcPmgX4JG7lCnser4f8QGnDriqiAzJYEXeS8LzUngg/0bx0lqv/KcyU5IaLISFO0xZSU5mmEPvdSoDnyAcV8pV44qhLtAvd29n0ehG259oRihtljTWeiu9V60a1N2tbZVl5mEqSK+6/xZvNYA1TCdzNctvweH24unV7U3wer9XA9Q6kvJWDVJ4oKaQsKMrCSMlteBJMRxWbGK7ddUq6F7GdQw+3j2M+qdJvVKm9UPjY9rc1lPgol25+oJxTu7nxGlbJUH+4m5pevAN6NyZ6lfhbjWTKlxkrEKZvQXs/Yf6cpXEwpI/ZJeriq1UC1XHIpRkDwdOY9MH3an4RdDl2r9vGl/IwlKPNdh/5aF3jLgn7PCit1FNJAwC8fIncAXgAlgcXIpRXdfJk4bBiO89GGccSyDh2EgXYdpG3XvNgGWy7npuSoNTE7WIyblAk13UQuO4sdCbMIuriCdyfE73mvwj15xgb07RZRQtFGlFTmnFcIdZ90zDrWXDbANntv7KCKwNvoTuv64bY3HiGbj+NQ+U9eMylWVpvr4hrXcES8c9K3PqHWADZC0iIOvlzFv4VBoc/wVflcOrL/SIoaNFCNBAZZq+2v5lAgpJTqVOtqJ/HVraoSfcKy5g45p+qULunXj6Jwq21fobQiKubBKKOZwcJFyJD7F4ACKXOrz+HIvSHMCWW/9dVrRuCpJw0s0aVFbRqopDNhu446nqb4/EDYQM1tTHMozPd/jKxRRD0sH75X8ZoToxFSpLBDbtdWcenxj+zBf6IGWfZnmaetjKEBYJWC7QDQx1A91pJVJCEgieCkoIfTqkeQuePpIyu48g2FG3P1zjRF+kumhUTfSjo5qS0YiZQy0E1BMs6M11EvuxXRsHClLHoy5nLYI2Sj4zjVjYyxSHyPRPGGo9hwB34yWxzYNtPPGiqXS/dNCpi/zRZwRY4lCGrQ+hYTEWIK1Dm5OlttvC4/eiQ1dv63NiGkLRJ5kJA3bICN0fzCDY+MBqnd1cWn8YVBijVkgtaoascjL9EywDgJdeHnXK0eeOvUxHHhXJVkNqcibn8O4RQdpVU60TSA+uiu675ytIjcBHC6kTv8A8pmkj/4oypPd+F92YIJC741swkYQoeIHj8rE+ThcMUkF7KqC5VORbZTRp8HsZSqgiJcIPaouuxd1+8Rxrid3fXkE6p8bkrysPYoxWEJgh7ZFsRCPDWX+yTeJwFN0PKFP1j0F6YtlLfK5wv+c4F8ZQHA/+yc/gODicy7KmWDZgbTP07e7gEWzw4MFRrndjbDQ=="
+      }
+     ]
+    }
+   ],
+   "tokens": [
+    {
+     "name": "rs256-r1-kid",
+     "role": "case",
+     "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InIxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.uxWnYMI6mJqc1t5gv8Yq7rlotvEJxxcFx9jzEU-Hx9A9S4ZbMS7zFfM3G6Q-Khq1nAn7jzHOlDKTsQ_N68EkVF0WtJaHI279e8SabAAWpuwDIfC_uAIfUez-r3vCEdwK7qCCnNtP0I01siRrfY-YE7au8yPn7g16j6ql6TjRP_gjVa0Wt17pxdnmqiqwKYzEntZD8HYFrUiMbZYkc5-1icGm0wF0BgzaV6w8GaaPPaKUmK8dWy8PHdf8rhiTGDRzuj5MM2pkhJxx0j_w0xJMi5B7E_g7Ab8HbKzy-uhI1AsLJT219SZiOSoVaw8yMGRRlASncfuoRFvKnJWGA_Tjaw",
+     "header": {
+      "alg": "RS256",
+      "kid": "r1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Appendix A: header {\"alg\":\"RS256\",\"kid\":\"r1\"}, signed with r1; a consumer that implements RS256 and follows the draft verifies it, wherever the added member is listed.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "rs256-r1-nokid",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.RkVahFaywy_5dpm8TlNlH7MmHd3HWPFtk4ylhQSgj8laz6Lj6rSIaq0r8ifDDLmKti1mhyaFYrRW0sajJ5CeXghe2qtjqJ7XLi6GcmxM5xM_guGMsQWZLzb0MVJcEvq5-ywX4tverkHCClKtwbq7QuC-nkHlMypuq-kEjOKAGHdgiDX3I3pkdQ0zVz2LUlM-iqsPnWDOjrwLRjqFltBbDlKEji9kdQscOhCwofKBnaGMINv-4jyJnaR2Wvoaqjd9tbngM8BSQX0AQXPcar9yHmmRQaENu2bfRdWxYPyqef9EknZHE8ReTqPrsJo5dYaudAIMdbmdp_HZ1aXun-k7Yg",
+     "header": {
+      "alg": "RS256"
+     },
+     "carries_kid": false,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Not in Appendix A. Section 3.3: with no kid, every usable member meeting conditions 2 to 4 is a candidate, and the consumer must not reject the JWS because one candidate failed while others remain untried. A library that rejects a JWS with more than one candidate uses the limit that Section 3.3 allows.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "mldsa44-lenient-member",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJNTC1EU0EtNDQiLCJraWQiOiJha3AtcHViLWJhc2U2NC1wYWRkZWQifQ.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.bXH4JVXwZhlZkJz2QVeUNj3GMO9hNKj8joXpgmvfrI4gSbUcZZZMIxOv1kPgcQDShzKUxxWPmVe8_OZWJDt7uwO0qA5YheWpFuru66WrVOZx1xFG1zYYbgMOwYvlBQ1OGgLTMZDp-5rDvVFBnYdmbz2dqMNzQK8ROOPISnm83UPf3cxXn-zSmR43ccF9DLMirddWL-Fz8H52K0JjEcgvGoC_V_gtbAEUFvj_WiXF7w0_Ls7Lnfsr2HHFuGh0-44TYajf7CJ4ahs0Hw1gUqqv9QW_n5B9ofTt_QzXTivpmG6DbhpNfAlFCtbE49LEh5p46ucVjkJxVlqje8nPhvrBuvpTayBF6iBOom_qguTAcg5X3cwkLLj12q_1y2HpDcXzNyhEi9isvwRkTES-uGDQuqSV5xwvnwwerg8vtbsWVkfhthNodVJ6yu7SFFhLnuyYy-hhJ3MROshzaJwJGFa13WV5d982mNxb9UxDOynQbw0lwhiznn7oompCN300qur0AJKz08w3yF6kKEey0yWmpnmvFOgs6cluvFVjhjAYs6OxeO2iZC4mzFeqqX5HfufmWWj-cJafiUDNJih0xhRRf9uIJds7o5F280uWqBE92z0v_m27Z2D0oWgFl2XSfI6yzQ1WZp9YXJpyVOG3bqXpsprHM06ByK-0BFC7_5PZffJfsicIR5q7BC-QcVnoVTruic9ujEwMONd0FDTRlucoKvfQYD2AScB60ZyJTZN-ePVXDaw3HntOlQXbaN_L1OmlJK7s1um0UHepxbf7UnS6295gtbDxc8T6pHigUNueukC5eo3keWMfUPJxmmf_ibr4sfY99t5SW7eZK23cxPo5pgdFL7tKBYQl1DT9lSAOHTn4-DBLfh2DIHcZDOp4W65BbDU_yJCKfC1zjnAK_D4vtzUzq9AMCfLNYsouxOooAaGihBzxMimMokJJVlabnQGNkrSRFInXAoqH5oL8xfsjuz5jdf8AdTXOaIy4_GwfYcxtN-Usww_Mf1v0L2kmphI-ibMh7jHs99HVxspsNnfvPJ_KjYDJKx9T9-NgUbQjD1WKJJGNDQj9-eoqyEwGDCWW71iIuTAw6-f3rWcPwz489fQ8QxYF5v0Dxc8-bSCPw-mIG7jQuH9z2iKhP9jy5NMmH9sGdn4XqeUomWpZ_PT08Ej8X7Myx0yHuYJO3_pPPoUNuhl7mTniE1C84FjGj59XpN56CdTp_lNdT93P4U23Crg9IQ3qvRu_pSsrsvzC5aWCBizTnaw7KgjGWeX4I_AvaJwoZYR8YT8L9unV4CQZkX3nfDvL41lD7uR7ipbgwl-vrDR2TQxvIo3jBTxlzyNMhLYDDzKivtiuNq5xbVP3AbzjKBMeAiBhBsb_-XlBBgqsDYW7VH1PFdMfWbEBn7SQRBcTNtfAyzBAq9g73JGeKeX5aSZ4UktZD9StvKqym4o4MmNTta426aNuPQoqChq6lomx8hc9CeJIvosOwDaRfI6SQgI3TJh90vhYzyzSnZ9_n7v51RXC7GbfiDSm6SiluGFq5f7ct_BCozpRUpQZJDxIgyGds1pChBxt4b2Atxh3EbA0zqTNk9vXD72STpAZw3fbnHqb4lAH_I2e4sx0x8dH7DcxxXoKkzm4Lib-AYCHqcx5zxjLLHUOrJvprJrv9_rpmTb3fb2Blox0JzN24NH-BqgNUJ1p5paOe0xlQ4xuPiAO5MDE4WxN-lJ8gs63C9q5bquimKQjgIg68ViSTuhZ8sfi2hC7R4C5_GsoMNFUvI38QXzECFlAf-IkRYnPIG4m8J-ov1Jttye3lVZGzIWfnQvvX-IzzfShGIzM0p-tmOR7NvjH07du7G6S_NEwVLt2_kG0dEInPc6uMAsdIP3JUqoXnfObM5Ra_MWzl6Op9mbdgWAMHi-RwNbRtAwTJQ99ajyr2fedyEDFMChjYJqMZOkY993r58n3d7zj6GXndgwv8oNqThfugBzrIm0zrdtIVa_4REVPQhxBbYpIPRIJOIpqcAf5FUt_Xn_6uBCJhdBmfPT2UwuebDCrFn4MUlyuSHMwc0LlL4C_bR7696fHVqsGr3xW1oNGGu3z3b4nOnnVdlyPB89PHx5tQDh1TQ4AlLlHxvuuD7gDGom-maAdPBREps6Jfzgt4pXsW4Y1sJlqOtgg9PTIr_UTdKs1UfsdZno2MlxSyNDEtnfZzxnxjp2e23qRFWBmLnyD2BuHqjLA0mX7RwpHDCgzXVsngoA6MNA6ycqrptUMjhUsNtrB97UcBdClbHPLl2elhBqEKplLwS5QeWT4xplHOlhEn-wXIZuRFeShQLPixriGl5trwglDB3qm-HhBw1r1HTPVqL1NM83_sBxuvYOwYBwDXdFBX8_ZPz4_4MrzU-UXBYS3CsCSRLz6otbrhCJ2ju2arcEkoCcsYwsDYMSsieFIEtnX_CLXcU3PiI_72GzwzOrdH1RW3jzbnD27bKV6DAAx8SBBmdf8fWh4b7YDZ2UJm0nszfxj8a18TZJWs6d_LTjAl3UoiqgnpgUd7OEbe1kX2eh2AwyADLD-jIqLf0QETHxfljg7WQmZWkLkv-owCLrbYymAbPOZTbq9kIDOHUOaySz80kgV6QFbhBIBvW1YfkzXH-4EJ0VCdCBK8-0ZsidexinYR4KcTo6SLgAwpr-NRLEC8HWXkKBeYEEv2Mz_YBG_U78iFgwm7b7uhwrDpeo8H0PhnpHe4csbEVZgfQJZI17lzoXMjIWAvf5FW8RgfdrpDoou6R7AI5CNKsoG_75i0Aqx-CDUSab2gTRS6OjsuSDcN488zdMFz_bwn7XbI2et4CQCJ5-A5ZUlErZX0mvSA29iTJZOnMGqQnl76u3jl_Vbvx9JJdCk966hVfgB_7tkXkYq6IbATfFt8GbizrPYdXf-QtyAsrywl9BW4gRJ15BhA_6tAEbn8yP45rJi0bf-H03nk6JuYJYYLxIIJgE3RDGhRSshut4RDt_mnWTtugtCbs51gb3RLdzhxTGCz5n3Q6Sy_scjzcz_e9AZNJ_ZeK4Ey1GmvOaXL8WC1SSkZ8uAjPPxEFfh9kJmRXQY2f-aLdF8i9HKYknXe8JcstqNdk5v463e2wITrQg2grUMJykwOEVcYXJ-mKChprnd9QAGFxgaGxxZeX-1vr_m_gIJJTJQV1licomUpqy4vdfb9hcnQUVJXV9manuLjJaxxdHU6uzxAAAAAAAAAAAAABEgMkY",
+     "header": {
+      "alg": "ML-DSA-44",
+      "kid": "akp-pub-base64-padded"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "ML-DSA-44"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Not in Appendix A. Section 3.2 item 3 makes the member unusable to a consumer that cannot decode its pub; it no longer says that standard base64 is undecodable. A strict decoder rejects the token; a consumer that implements ML-DSA-44 and decodes this form finds the member usable, and the token, which names it, verifies. The result is reported, not judged.",
+     "condition": "consumer decodes base64url strictly (RFC 7515 Section 2); a consumer whose decoder accepts this form can import the member, which is then a candidate, and the token verifies (only if it also implements ML-DSA-44)",
+     "depends_on": [
+      "strict-base64url",
+      "ML-DSA-44"
+     ],
+     "signed_with": "akp-rfc9964"
+    }
+   ]
+  },
+  {
+   "id": "V06a-first",
+   "description": "pub in standard base64 with '+', '/' and '==' padding; listed before r1",
+   "property": "akp-pub-not-b64url",
+   "added_member": {
+    "kid": "akp-pub-base64-padded",
+    "kty": "AKP",
+    "alg": "ML-DSA-44",
+    "pub": "unH59k4RuutY+pxvu24U5h8YZD2rSVtHU5qRZsoBmBMcRPgmu9VuNOVdteXi1zNIXjnqJg/GAAxepLqA00Vc3lO0bzRIKu39VFD8Lhuk8l0V+cFEJC+zm7UihxiQMMUEmOFxe3x1ixkKZ0jqmqP3rKryx8tSbtcXyfea64QhT6XNje2SoMP6FViBDxLHBQo2dwjRls0k5a+XSQSu2OTOiHLoaWsLe8pQ5FLNfTDqmkrawDEdZyxr3oSWJAsHQxRjcIiVzZuvwxYy1zl2STiP2vy/fTBaPemkleynQzqPg7oPCyXEE8bjnJbrfWkbNNN8438e6tHPIX4l7zTuzz98YPhLjt/d6EBdT4MldsYe+Y4KLyjaGHcAlTkk9oa5RhRwW89T0z/t1DSO3dvfKLUGXh8gd1BD6Fz5MfgpF5NjoafnQEqDjsAAhrCXY4b+Y3yYJEdX4/dp3dRGdHG/rWcPmgX4JG7lCnser4f8QGnDriqiAzJYEXeS8LzUngg/0bx0lqv/KcyU5IaLISFO0xZSU5mmEPvdSoDnyAcV8pV44qhLtAvd29n0ehG259oRihtljTWeiu9V60a1N2tbZVl5mEqSK+6/xZvNYA1TCdzNctvweH24unV7U3wer9XA9Q6kvJWDVJ4oKaQsKMrCSMlteBJMRxWbGK7ddUq6F7GdQw+3j2M+qdJvVKm9UPjY9rc1lPgol25+oJxTu7nxGlbJUH+4m5pevAN6NyZ6lfhbjWTKlxkrEKZvQXs/Yf6cpXEwpI/ZJeriq1UC1XHIpRkDwdOY9MH3an4RdDl2r9vGl/IwlKPNdh/5aF3jLgn7PCit1FNJAwC8fIncAXgAlgcXIpRXdfJk4bBiO89GGccSyDh2EgXYdpG3XvNgGWy7npuSoNTE7WIyblAk13UQuO4sdCbMIuriCdyfE73mvwj15xgb07RZRQtFGlFTmnFcIdZ90zDrWXDbANntv7KCKwNvoTuv64bY3HiGbj+NQ+U9eMylWVpvr4hrXcES8c9K3PqHWADZC0iIOvlzFv4VBoc/wVflcOrL/SIoaNFCNBAZZq+2v5lAgpJTqVOtqJ/HVraoSfcKy5g45p+qULunXj6Jwq21fobQiKubBKKOZwcJFyJD7F4ACKXOrz+HIvSHMCWW/9dVrRuCpJw0s0aVFbRqopDNhu446nqb4/EDYQM1tTHMozPd/jKxRRD0sH75X8ZoToxFSpLBDbtdWcenxj+zBf6IGWfZnmaetjKEBYJWC7QDQx1A91pJVJCEgieCkoIfTqkeQuePpIyu48g2FG3P1zjRF+kumhUTfSjo5qS0YiZQy0E1BMs6M11EvuxXRsHClLHoy5nLYI2Sj4zjVjYyxSHyPRPGGo9hwB34yWxzYNtPPGiqXS/dNCpi/zRZwRY4lCGrQ+hYTEWIK1Dm5OlttvC4/eiQ1dv63NiGkLRJ5kJA3bICN0fzCDY+MBqnd1cWn8YVBijVkgtaoascjL9EywDgJdeHnXK0eeOvUxHHhXJVkNqcibn8O4RQdpVU60TSA+uiu675ytIjcBHC6kTv8A8pmkj/4oypPd+F92YIJC741swkYQoeIHj8rE+ThcMUkF7KqC5VORbZTRp8HsZSqgiJcIPaouuxd1+8Rxrid3fXkE6p8bkrysPYoxWEJgh7ZFsRCPDWX+yTeJwFN0PKFP1j0F6YtlLfK5wv+c4F8ZQHA/+yc/gODicy7KmWDZgbTP07e7gEWzw4MFRrndjbDQ=="
+   },
+   "added_member_position": "first",
+   "fetches": [
+    {
+     "keys": [
+      {
+       "kid": "akp-pub-base64-padded",
+       "kty": "AKP",
+       "alg": "ML-DSA-44",
+       "pub": "unH59k4RuutY+pxvu24U5h8YZD2rSVtHU5qRZsoBmBMcRPgmu9VuNOVdteXi1zNIXjnqJg/GAAxepLqA00Vc3lO0bzRIKu39VFD8Lhuk8l0V+cFEJC+zm7UihxiQMMUEmOFxe3x1ixkKZ0jqmqP3rKryx8tSbtcXyfea64QhT6XNje2SoMP6FViBDxLHBQo2dwjRls0k5a+XSQSu2OTOiHLoaWsLe8pQ5FLNfTDqmkrawDEdZyxr3oSWJAsHQxRjcIiVzZuvwxYy1zl2STiP2vy/fTBaPemkleynQzqPg7oPCyXEE8bjnJbrfWkbNNN8438e6tHPIX4l7zTuzz98YPhLjt/d6EBdT4MldsYe+Y4KLyjaGHcAlTkk9oa5RhRwW89T0z/t1DSO3dvfKLUGXh8gd1BD6Fz5MfgpF5NjoafnQEqDjsAAhrCXY4b+Y3yYJEdX4/dp3dRGdHG/rWcPmgX4JG7lCnser4f8QGnDriqiAzJYEXeS8LzUngg/0bx0lqv/KcyU5IaLISFO0xZSU5mmEPvdSoDnyAcV8pV44qhLtAvd29n0ehG259oRihtljTWeiu9V60a1N2tbZVl5mEqSK+6/xZvNYA1TCdzNctvweH24unV7U3wer9XA9Q6kvJWDVJ4oKaQsKMrCSMlteBJMRxWbGK7ddUq6F7GdQw+3j2M+qdJvVKm9UPjY9rc1lPgol25+oJxTu7nxGlbJUH+4m5pevAN6NyZ6lfhbjWTKlxkrEKZvQXs/Yf6cpXEwpI/ZJeriq1UC1XHIpRkDwdOY9MH3an4RdDl2r9vGl/IwlKPNdh/5aF3jLgn7PCit1FNJAwC8fIncAXgAlgcXIpRXdfJk4bBiO89GGccSyDh2EgXYdpG3XvNgGWy7npuSoNTE7WIyblAk13UQuO4sdCbMIuriCdyfE73mvwj15xgb07RZRQtFGlFTmnFcIdZ90zDrWXDbANntv7KCKwNvoTuv64bY3HiGbj+NQ+U9eMylWVpvr4hrXcES8c9K3PqHWADZC0iIOvlzFv4VBoc/wVflcOrL/SIoaNFCNBAZZq+2v5lAgpJTqVOtqJ/HVraoSfcKy5g45p+qULunXj6Jwq21fobQiKubBKKOZwcJFyJD7F4ACKXOrz+HIvSHMCWW/9dVrRuCpJw0s0aVFbRqopDNhu446nqb4/EDYQM1tTHMozPd/jKxRRD0sH75X8ZoToxFSpLBDbtdWcenxj+zBf6IGWfZnmaetjKEBYJWC7QDQx1A91pJVJCEgieCkoIfTqkeQuePpIyu48g2FG3P1zjRF+kumhUTfSjo5qS0YiZQy0E1BMs6M11EvuxXRsHClLHoy5nLYI2Sj4zjVjYyxSHyPRPGGo9hwB34yWxzYNtPPGiqXS/dNCpi/zRZwRY4lCGrQ+hYTEWIK1Dm5OlttvC4/eiQ1dv63NiGkLRJ5kJA3bICN0fzCDY+MBqnd1cWn8YVBijVkgtaoascjL9EywDgJdeHnXK0eeOvUxHHhXJVkNqcibn8O4RQdpVU60TSA+uiu675ytIjcBHC6kTv8A8pmkj/4oypPd+F92YIJC741swkYQoeIHj8rE+ThcMUkF7KqC5VORbZTRp8HsZSqgiJcIPaouuxd1+8Rxrid3fXkE6p8bkrysPYoxWEJgh7ZFsRCPDWX+yTeJwFN0PKFP1j0F6YtlLfK5wv+c4F8ZQHA/+yc/gODicy7KmWDZgbTP07e7gEWzw4MFRrndjbDQ=="
+      },
+      {
+       "kty": "RSA",
+       "n": "0vx7agoebGcQSuuPiLJXZptN9nndrQmbXEps2aiAFbWhM78LhWx4cbbfAAtVT86zwu1RK7aPFFxuhDR1L6tSoc_BJECPebWKRXjBZCiFV4n3oknjhMstn64tZ_2W-5JsGY4Hc5n9yBXArwl93lqt7_RN5w6Cf0h4QyQ5v-65YGjQR0_FDW2QvzqY368QQMicAtaSqzs8KJZgnYb9c7d0zgdAZHzu6qMQvRL5hajrn1n91CbOpbISD08qNLyrdkt-bFTWhAI4vMQFh6WeZu0fM4lFd2NcRwr3XPksINHaQ-G_xBniIqbw0Ls1jF44-csFCur-kEgU8awapJzKnqDKgw",
+       "e": "AQAB",
+       "alg": "RS256",
+       "kid": "r1"
+      }
+     ]
+    }
+   ],
+   "tokens": [
+    {
+     "name": "rs256-r1-kid",
+     "role": "case",
+     "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InIxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.uxWnYMI6mJqc1t5gv8Yq7rlotvEJxxcFx9jzEU-Hx9A9S4ZbMS7zFfM3G6Q-Khq1nAn7jzHOlDKTsQ_N68EkVF0WtJaHI279e8SabAAWpuwDIfC_uAIfUez-r3vCEdwK7qCCnNtP0I01siRrfY-YE7au8yPn7g16j6ql6TjRP_gjVa0Wt17pxdnmqiqwKYzEntZD8HYFrUiMbZYkc5-1icGm0wF0BgzaV6w8GaaPPaKUmK8dWy8PHdf8rhiTGDRzuj5MM2pkhJxx0j_w0xJMi5B7E_g7Ab8HbKzy-uhI1AsLJT219SZiOSoVaw8yMGRRlASncfuoRFvKnJWGA_Tjaw",
+     "header": {
+      "alg": "RS256",
+      "kid": "r1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Appendix A: header {\"alg\":\"RS256\",\"kid\":\"r1\"}, signed with r1; a consumer that implements RS256 and follows the draft verifies it, wherever the added member is listed.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "rs256-r1-nokid",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.RkVahFaywy_5dpm8TlNlH7MmHd3HWPFtk4ylhQSgj8laz6Lj6rSIaq0r8ifDDLmKti1mhyaFYrRW0sajJ5CeXghe2qtjqJ7XLi6GcmxM5xM_guGMsQWZLzb0MVJcEvq5-ywX4tverkHCClKtwbq7QuC-nkHlMypuq-kEjOKAGHdgiDX3I3pkdQ0zVz2LUlM-iqsPnWDOjrwLRjqFltBbDlKEji9kdQscOhCwofKBnaGMINv-4jyJnaR2Wvoaqjd9tbngM8BSQX0AQXPcar9yHmmRQaENu2bfRdWxYPyqef9EknZHE8ReTqPrsJo5dYaudAIMdbmdp_HZ1aXun-k7Yg",
+     "header": {
+      "alg": "RS256"
+     },
+     "carries_kid": false,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Not in Appendix A. Section 3.3: with no kid, every usable member meeting conditions 2 to 4 is a candidate, and the consumer must not reject the JWS because one candidate failed while others remain untried. A library that rejects a JWS with more than one candidate uses the limit that Section 3.3 allows.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "mldsa44-lenient-member",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJNTC1EU0EtNDQiLCJraWQiOiJha3AtcHViLWJhc2U2NC1wYWRkZWQifQ.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.bXH4JVXwZhlZkJz2QVeUNj3GMO9hNKj8joXpgmvfrI4gSbUcZZZMIxOv1kPgcQDShzKUxxWPmVe8_OZWJDt7uwO0qA5YheWpFuru66WrVOZx1xFG1zYYbgMOwYvlBQ1OGgLTMZDp-5rDvVFBnYdmbz2dqMNzQK8ROOPISnm83UPf3cxXn-zSmR43ccF9DLMirddWL-Fz8H52K0JjEcgvGoC_V_gtbAEUFvj_WiXF7w0_Ls7Lnfsr2HHFuGh0-44TYajf7CJ4ahs0Hw1gUqqv9QW_n5B9ofTt_QzXTivpmG6DbhpNfAlFCtbE49LEh5p46ucVjkJxVlqje8nPhvrBuvpTayBF6iBOom_qguTAcg5X3cwkLLj12q_1y2HpDcXzNyhEi9isvwRkTES-uGDQuqSV5xwvnwwerg8vtbsWVkfhthNodVJ6yu7SFFhLnuyYy-hhJ3MROshzaJwJGFa13WV5d982mNxb9UxDOynQbw0lwhiznn7oompCN300qur0AJKz08w3yF6kKEey0yWmpnmvFOgs6cluvFVjhjAYs6OxeO2iZC4mzFeqqX5HfufmWWj-cJafiUDNJih0xhRRf9uIJds7o5F280uWqBE92z0v_m27Z2D0oWgFl2XSfI6yzQ1WZp9YXJpyVOG3bqXpsprHM06ByK-0BFC7_5PZffJfsicIR5q7BC-QcVnoVTruic9ujEwMONd0FDTRlucoKvfQYD2AScB60ZyJTZN-ePVXDaw3HntOlQXbaN_L1OmlJK7s1um0UHepxbf7UnS6295gtbDxc8T6pHigUNueukC5eo3keWMfUPJxmmf_ibr4sfY99t5SW7eZK23cxPo5pgdFL7tKBYQl1DT9lSAOHTn4-DBLfh2DIHcZDOp4W65BbDU_yJCKfC1zjnAK_D4vtzUzq9AMCfLNYsouxOooAaGihBzxMimMokJJVlabnQGNkrSRFInXAoqH5oL8xfsjuz5jdf8AdTXOaIy4_GwfYcxtN-Usww_Mf1v0L2kmphI-ibMh7jHs99HVxspsNnfvPJ_KjYDJKx9T9-NgUbQjD1WKJJGNDQj9-eoqyEwGDCWW71iIuTAw6-f3rWcPwz489fQ8QxYF5v0Dxc8-bSCPw-mIG7jQuH9z2iKhP9jy5NMmH9sGdn4XqeUomWpZ_PT08Ej8X7Myx0yHuYJO3_pPPoUNuhl7mTniE1C84FjGj59XpN56CdTp_lNdT93P4U23Crg9IQ3qvRu_pSsrsvzC5aWCBizTnaw7KgjGWeX4I_AvaJwoZYR8YT8L9unV4CQZkX3nfDvL41lD7uR7ipbgwl-vrDR2TQxvIo3jBTxlzyNMhLYDDzKivtiuNq5xbVP3AbzjKBMeAiBhBsb_-XlBBgqsDYW7VH1PFdMfWbEBn7SQRBcTNtfAyzBAq9g73JGeKeX5aSZ4UktZD9StvKqym4o4MmNTta426aNuPQoqChq6lomx8hc9CeJIvosOwDaRfI6SQgI3TJh90vhYzyzSnZ9_n7v51RXC7GbfiDSm6SiluGFq5f7ct_BCozpRUpQZJDxIgyGds1pChBxt4b2Atxh3EbA0zqTNk9vXD72STpAZw3fbnHqb4lAH_I2e4sx0x8dH7DcxxXoKkzm4Lib-AYCHqcx5zxjLLHUOrJvprJrv9_rpmTb3fb2Blox0JzN24NH-BqgNUJ1p5paOe0xlQ4xuPiAO5MDE4WxN-lJ8gs63C9q5bquimKQjgIg68ViSTuhZ8sfi2hC7R4C5_GsoMNFUvI38QXzECFlAf-IkRYnPIG4m8J-ov1Jttye3lVZGzIWfnQvvX-IzzfShGIzM0p-tmOR7NvjH07du7G6S_NEwVLt2_kG0dEInPc6uMAsdIP3JUqoXnfObM5Ra_MWzl6Op9mbdgWAMHi-RwNbRtAwTJQ99ajyr2fedyEDFMChjYJqMZOkY993r58n3d7zj6GXndgwv8oNqThfugBzrIm0zrdtIVa_4REVPQhxBbYpIPRIJOIpqcAf5FUt_Xn_6uBCJhdBmfPT2UwuebDCrFn4MUlyuSHMwc0LlL4C_bR7696fHVqsGr3xW1oNGGu3z3b4nOnnVdlyPB89PHx5tQDh1TQ4AlLlHxvuuD7gDGom-maAdPBREps6Jfzgt4pXsW4Y1sJlqOtgg9PTIr_UTdKs1UfsdZno2MlxSyNDEtnfZzxnxjp2e23qRFWBmLnyD2BuHqjLA0mX7RwpHDCgzXVsngoA6MNA6ycqrptUMjhUsNtrB97UcBdClbHPLl2elhBqEKplLwS5QeWT4xplHOlhEn-wXIZuRFeShQLPixriGl5trwglDB3qm-HhBw1r1HTPVqL1NM83_sBxuvYOwYBwDXdFBX8_ZPz4_4MrzU-UXBYS3CsCSRLz6otbrhCJ2ju2arcEkoCcsYwsDYMSsieFIEtnX_CLXcU3PiI_72GzwzOrdH1RW3jzbnD27bKV6DAAx8SBBmdf8fWh4b7YDZ2UJm0nszfxj8a18TZJWs6d_LTjAl3UoiqgnpgUd7OEbe1kX2eh2AwyADLD-jIqLf0QETHxfljg7WQmZWkLkv-owCLrbYymAbPOZTbq9kIDOHUOaySz80kgV6QFbhBIBvW1YfkzXH-4EJ0VCdCBK8-0ZsidexinYR4KcTo6SLgAwpr-NRLEC8HWXkKBeYEEv2Mz_YBG_U78iFgwm7b7uhwrDpeo8H0PhnpHe4csbEVZgfQJZI17lzoXMjIWAvf5FW8RgfdrpDoou6R7AI5CNKsoG_75i0Aqx-CDUSab2gTRS6OjsuSDcN488zdMFz_bwn7XbI2et4CQCJ5-A5ZUlErZX0mvSA29iTJZOnMGqQnl76u3jl_Vbvx9JJdCk966hVfgB_7tkXkYq6IbATfFt8GbizrPYdXf-QtyAsrywl9BW4gRJ15BhA_6tAEbn8yP45rJi0bf-H03nk6JuYJYYLxIIJgE3RDGhRSshut4RDt_mnWTtugtCbs51gb3RLdzhxTGCz5n3Q6Sy_scjzcz_e9AZNJ_ZeK4Ey1GmvOaXL8WC1SSkZ8uAjPPxEFfh9kJmRXQY2f-aLdF8i9HKYknXe8JcstqNdk5v463e2wITrQg2grUMJykwOEVcYXJ-mKChprnd9QAGFxgaGxxZeX-1vr_m_gIJJTJQV1licomUpqy4vdfb9hcnQUVJXV9manuLjJaxxdHU6uzxAAAAAAAAAAAAABEgMkY",
+     "header": {
+      "alg": "ML-DSA-44",
+      "kid": "akp-pub-base64-padded"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "ML-DSA-44"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Not in Appendix A. Section 3.2 item 3 makes the member unusable to a consumer that cannot decode its pub; it no longer says that standard base64 is undecodable. A strict decoder rejects the token; a consumer that implements ML-DSA-44 and decodes this form finds the member usable, and the token, which names it, verifies. The result is reported, not judged.",
+     "condition": "consumer decodes base64url strictly (RFC 7515 Section 2); a consumer whose decoder accepts this form can import the member, which is then a candidate, and the token verifies (only if it also implements ML-DSA-44)",
+     "depends_on": [
+      "strict-base64url",
+      "ML-DSA-44"
+     ],
+     "signed_with": "akp-rfc9964"
+    }
+   ]
+  },
+  {
+   "id": "V06b-last",
+   "description": "pub in standard base64 with '+' and '/', no padding; listed after r1",
+   "property": "akp-pub-not-b64url",
+   "added_member": {
+    "kid": "akp-pub-base64-nopad",
+    "kty": "AKP",
+    "alg": "ML-DSA-44",
+    "pub": "unH59k4RuutY+pxvu24U5h8YZD2rSVtHU5qRZsoBmBMcRPgmu9VuNOVdteXi1zNIXjnqJg/GAAxepLqA00Vc3lO0bzRIKu39VFD8Lhuk8l0V+cFEJC+zm7UihxiQMMUEmOFxe3x1ixkKZ0jqmqP3rKryx8tSbtcXyfea64QhT6XNje2SoMP6FViBDxLHBQo2dwjRls0k5a+XSQSu2OTOiHLoaWsLe8pQ5FLNfTDqmkrawDEdZyxr3oSWJAsHQxRjcIiVzZuvwxYy1zl2STiP2vy/fTBaPemkleynQzqPg7oPCyXEE8bjnJbrfWkbNNN8438e6tHPIX4l7zTuzz98YPhLjt/d6EBdT4MldsYe+Y4KLyjaGHcAlTkk9oa5RhRwW89T0z/t1DSO3dvfKLUGXh8gd1BD6Fz5MfgpF5NjoafnQEqDjsAAhrCXY4b+Y3yYJEdX4/dp3dRGdHG/rWcPmgX4JG7lCnser4f8QGnDriqiAzJYEXeS8LzUngg/0bx0lqv/KcyU5IaLISFO0xZSU5mmEPvdSoDnyAcV8pV44qhLtAvd29n0ehG259oRihtljTWeiu9V60a1N2tbZVl5mEqSK+6/xZvNYA1TCdzNctvweH24unV7U3wer9XA9Q6kvJWDVJ4oKaQsKMrCSMlteBJMRxWbGK7ddUq6F7GdQw+3j2M+qdJvVKm9UPjY9rc1lPgol25+oJxTu7nxGlbJUH+4m5pevAN6NyZ6lfhbjWTKlxkrEKZvQXs/Yf6cpXEwpI/ZJeriq1UC1XHIpRkDwdOY9MH3an4RdDl2r9vGl/IwlKPNdh/5aF3jLgn7PCit1FNJAwC8fIncAXgAlgcXIpRXdfJk4bBiO89GGccSyDh2EgXYdpG3XvNgGWy7npuSoNTE7WIyblAk13UQuO4sdCbMIuriCdyfE73mvwj15xgb07RZRQtFGlFTmnFcIdZ90zDrWXDbANntv7KCKwNvoTuv64bY3HiGbj+NQ+U9eMylWVpvr4hrXcES8c9K3PqHWADZC0iIOvlzFv4VBoc/wVflcOrL/SIoaNFCNBAZZq+2v5lAgpJTqVOtqJ/HVraoSfcKy5g45p+qULunXj6Jwq21fobQiKubBKKOZwcJFyJD7F4ACKXOrz+HIvSHMCWW/9dVrRuCpJw0s0aVFbRqopDNhu446nqb4/EDYQM1tTHMozPd/jKxRRD0sH75X8ZoToxFSpLBDbtdWcenxj+zBf6IGWfZnmaetjKEBYJWC7QDQx1A91pJVJCEgieCkoIfTqkeQuePpIyu48g2FG3P1zjRF+kumhUTfSjo5qS0YiZQy0E1BMs6M11EvuxXRsHClLHoy5nLYI2Sj4zjVjYyxSHyPRPGGo9hwB34yWxzYNtPPGiqXS/dNCpi/zRZwRY4lCGrQ+hYTEWIK1Dm5OlttvC4/eiQ1dv63NiGkLRJ5kJA3bICN0fzCDY+MBqnd1cWn8YVBijVkgtaoascjL9EywDgJdeHnXK0eeOvUxHHhXJVkNqcibn8O4RQdpVU60TSA+uiu675ytIjcBHC6kTv8A8pmkj/4oypPd+F92YIJC741swkYQoeIHj8rE+ThcMUkF7KqC5VORbZTRp8HsZSqgiJcIPaouuxd1+8Rxrid3fXkE6p8bkrysPYoxWEJgh7ZFsRCPDWX+yTeJwFN0PKFP1j0F6YtlLfK5wv+c4F8ZQHA/+yc/gODicy7KmWDZgbTP07e7gEWzw4MFRrndjbDQ"
+   },
+   "added_member_position": "last",
+   "fetches": [
+    {
+     "keys": [
+      {
+       "kty": "RSA",
+       "n": "0vx7agoebGcQSuuPiLJXZptN9nndrQmbXEps2aiAFbWhM78LhWx4cbbfAAtVT86zwu1RK7aPFFxuhDR1L6tSoc_BJECPebWKRXjBZCiFV4n3oknjhMstn64tZ_2W-5JsGY4Hc5n9yBXArwl93lqt7_RN5w6Cf0h4QyQ5v-65YGjQR0_FDW2QvzqY368QQMicAtaSqzs8KJZgnYb9c7d0zgdAZHzu6qMQvRL5hajrn1n91CbOpbISD08qNLyrdkt-bFTWhAI4vMQFh6WeZu0fM4lFd2NcRwr3XPksINHaQ-G_xBniIqbw0Ls1jF44-csFCur-kEgU8awapJzKnqDKgw",
+       "e": "AQAB",
+       "alg": "RS256",
+       "kid": "r1"
+      },
+      {
+       "kid": "akp-pub-base64-nopad",
+       "kty": "AKP",
+       "alg": "ML-DSA-44",
+       "pub": "unH59k4RuutY+pxvu24U5h8YZD2rSVtHU5qRZsoBmBMcRPgmu9VuNOVdteXi1zNIXjnqJg/GAAxepLqA00Vc3lO0bzRIKu39VFD8Lhuk8l0V+cFEJC+zm7UihxiQMMUEmOFxe3x1ixkKZ0jqmqP3rKryx8tSbtcXyfea64QhT6XNje2SoMP6FViBDxLHBQo2dwjRls0k5a+XSQSu2OTOiHLoaWsLe8pQ5FLNfTDqmkrawDEdZyxr3oSWJAsHQxRjcIiVzZuvwxYy1zl2STiP2vy/fTBaPemkleynQzqPg7oPCyXEE8bjnJbrfWkbNNN8438e6tHPIX4l7zTuzz98YPhLjt/d6EBdT4MldsYe+Y4KLyjaGHcAlTkk9oa5RhRwW89T0z/t1DSO3dvfKLUGXh8gd1BD6Fz5MfgpF5NjoafnQEqDjsAAhrCXY4b+Y3yYJEdX4/dp3dRGdHG/rWcPmgX4JG7lCnser4f8QGnDriqiAzJYEXeS8LzUngg/0bx0lqv/KcyU5IaLISFO0xZSU5mmEPvdSoDnyAcV8pV44qhLtAvd29n0ehG259oRihtljTWeiu9V60a1N2tbZVl5mEqSK+6/xZvNYA1TCdzNctvweH24unV7U3wer9XA9Q6kvJWDVJ4oKaQsKMrCSMlteBJMRxWbGK7ddUq6F7GdQw+3j2M+qdJvVKm9UPjY9rc1lPgol25+oJxTu7nxGlbJUH+4m5pevAN6NyZ6lfhbjWTKlxkrEKZvQXs/Yf6cpXEwpI/ZJeriq1UC1XHIpRkDwdOY9MH3an4RdDl2r9vGl/IwlKPNdh/5aF3jLgn7PCit1FNJAwC8fIncAXgAlgcXIpRXdfJk4bBiO89GGccSyDh2EgXYdpG3XvNgGWy7npuSoNTE7WIyblAk13UQuO4sdCbMIuriCdyfE73mvwj15xgb07RZRQtFGlFTmnFcIdZ90zDrWXDbANntv7KCKwNvoTuv64bY3HiGbj+NQ+U9eMylWVpvr4hrXcES8c9K3PqHWADZC0iIOvlzFv4VBoc/wVflcOrL/SIoaNFCNBAZZq+2v5lAgpJTqVOtqJ/HVraoSfcKy5g45p+qULunXj6Jwq21fobQiKubBKKOZwcJFyJD7F4ACKXOrz+HIvSHMCWW/9dVrRuCpJw0s0aVFbRqopDNhu446nqb4/EDYQM1tTHMozPd/jKxRRD0sH75X8ZoToxFSpLBDbtdWcenxj+zBf6IGWfZnmaetjKEBYJWC7QDQx1A91pJVJCEgieCkoIfTqkeQuePpIyu48g2FG3P1zjRF+kumhUTfSjo5qS0YiZQy0E1BMs6M11EvuxXRsHClLHoy5nLYI2Sj4zjVjYyxSHyPRPGGo9hwB34yWxzYNtPPGiqXS/dNCpi/zRZwRY4lCGrQ+hYTEWIK1Dm5OlttvC4/eiQ1dv63NiGkLRJ5kJA3bICN0fzCDY+MBqnd1cWn8YVBijVkgtaoascjL9EywDgJdeHnXK0eeOvUxHHhXJVkNqcibn8O4RQdpVU60TSA+uiu675ytIjcBHC6kTv8A8pmkj/4oypPd+F92YIJC741swkYQoeIHj8rE+ThcMUkF7KqC5VORbZTRp8HsZSqgiJcIPaouuxd1+8Rxrid3fXkE6p8bkrysPYoxWEJgh7ZFsRCPDWX+yTeJwFN0PKFP1j0F6YtlLfK5wv+c4F8ZQHA/+yc/gODicy7KmWDZgbTP07e7gEWzw4MFRrndjbDQ"
+      }
+     ]
+    }
+   ],
+   "tokens": [
+    {
+     "name": "rs256-r1-kid",
+     "role": "case",
+     "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InIxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.uxWnYMI6mJqc1t5gv8Yq7rlotvEJxxcFx9jzEU-Hx9A9S4ZbMS7zFfM3G6Q-Khq1nAn7jzHOlDKTsQ_N68EkVF0WtJaHI279e8SabAAWpuwDIfC_uAIfUez-r3vCEdwK7qCCnNtP0I01siRrfY-YE7au8yPn7g16j6ql6TjRP_gjVa0Wt17pxdnmqiqwKYzEntZD8HYFrUiMbZYkc5-1icGm0wF0BgzaV6w8GaaPPaKUmK8dWy8PHdf8rhiTGDRzuj5MM2pkhJxx0j_w0xJMi5B7E_g7Ab8HbKzy-uhI1AsLJT219SZiOSoVaw8yMGRRlASncfuoRFvKnJWGA_Tjaw",
+     "header": {
+      "alg": "RS256",
+      "kid": "r1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Appendix A: header {\"alg\":\"RS256\",\"kid\":\"r1\"}, signed with r1; a consumer that implements RS256 and follows the draft verifies it, wherever the added member is listed.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "rs256-r1-nokid",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.RkVahFaywy_5dpm8TlNlH7MmHd3HWPFtk4ylhQSgj8laz6Lj6rSIaq0r8ifDDLmKti1mhyaFYrRW0sajJ5CeXghe2qtjqJ7XLi6GcmxM5xM_guGMsQWZLzb0MVJcEvq5-ywX4tverkHCClKtwbq7QuC-nkHlMypuq-kEjOKAGHdgiDX3I3pkdQ0zVz2LUlM-iqsPnWDOjrwLRjqFltBbDlKEji9kdQscOhCwofKBnaGMINv-4jyJnaR2Wvoaqjd9tbngM8BSQX0AQXPcar9yHmmRQaENu2bfRdWxYPyqef9EknZHE8ReTqPrsJo5dYaudAIMdbmdp_HZ1aXun-k7Yg",
+     "header": {
+      "alg": "RS256"
+     },
+     "carries_kid": false,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Not in Appendix A. Section 3.3: with no kid, every usable member meeting conditions 2 to 4 is a candidate, and the consumer must not reject the JWS because one candidate failed while others remain untried. A library that rejects a JWS with more than one candidate uses the limit that Section 3.3 allows.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "mldsa44-lenient-member",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJNTC1EU0EtNDQiLCJraWQiOiJha3AtcHViLWJhc2U2NC1ub3BhZCJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.MaNVKVJKHH8p7E0ycfT7UFbIsaHOw9C5d5ery-6QQCHyowTtsO5VwhtrdIJ2lyYmtuIgELMvWiYkO2IvSLucEF2vyBNOcSC1RdnT3KjmdVnQMQ4_LnltAr56nmTCpCj8cUdc_yUSGORtH-sTam-xNO9WpAbB65hQ8qRDoZi_4vFixBe_1S-OG0oqXNsshlxiPHZAMNtZSsOlRcTVg-TzQwxAbjIfC7zxLPKlgYTJagIGPjNxbezQE2RE7djQI5srI3oc8DHsgrW5EXSP-VhklVaMY71n26qoJHJxjIi62043X_bzU7P5k0eBmkg5uxZNBL64jIMRPfJrrRE9VfgNfi08cgDSXgKfaCvGONeV_DdUZOihO30xbpEKnBfn-uwfoCiVBmNhXrXRu29FnQzPKCLc88GVib0IusbsAaRHP9I5zc3SPYGqJoOzZ94kUSdZ0-zvF23359bbxknlnCjuabyXQ1BaysBknJHjxwx3xkvXuBegBa4-wMe-nW7F7yidTYsAcqlhqHCFLT1FWzSV4vKXQgJAEOJLtBlYAO5ut_ArWfJTazYdtVqEeRf9TjllVGX_mdiEvt3-Q6if3dXks9IWqje4ceCHI6XzJN-hLJkXQg0PrJueWZg29WiiNXGHzMnhuG8RsNs9Vd1DK-hlVaMnoGIHuhote0xYkYDy5lsXAVkXPn__qEsacTqIA7vAKOJSldfUV_W8b_4vLw96ZBuKQlwmchS5gAx2-ZTOX2rhXeaOiUrbpE75nPDNvTAO1MVN54-t28XEFXkVvEa4EV62gUpXol0l7fqRBf2K6x1sShEH3fKKfL49KwhSHtmxGtE3IzVMow498XNGoV9jI3ii_r44GktDVoXveAT_xpraJfFtZoVX5lPaEpYWCCZhF6hBb1qO5rRmtpnNSIkB6e6npFAuXJMTKjD9oAAQb7fEuujUD3V9Ss73VpJ9UEGlTA0llQR2XBcb8kvspwZ45OgveE1PDTGZjrQFgRt8WcAimxyeASIyQ6nra9Yw6rARbG4oZwsdk5qh3toI0ciRhY6A4zg0GkdXSl1zCX8H51oo0e61I1vCJq8Jw8cppQQzEIy4xSTDhn9MF1LO996euIZRvzyAPsjTQrcRAKGF0ejLpOCXRaf9xdNKqxlQ7RS7BMiH79c-CNkwasMoiZ3YLDwA2YRwB_JaacXOvG_Oyu7SWC7-mp9xpoB3FvYwck7OjTpEihOa_SxMRgHfAp1hq7ubCWyOrbaSQhyIbYiljrw_4eMu8hMo6cnShUsWKdo_dZ6RQIDIzAqa3iQ4v8fKCV2Q0RJ97dS6chftp1vBLBcvWrjPZHHcVeC64em6VrsdWZRhnY2lpVNM-yORTo98Sbx3j07lC8EfpQ5psUWezvwJMyBldUdpkgW3LOfPdiJI8LtPXWOmN3fXcFyGNrI8bF6BZYoQEDL_tgnR9bGAtT0vcPdesl0Xk6REHqnmPB19ciNwtFCPkvJHVpQ0Jc_LYLRV4axSJ6CmOVZNXON5pELpo3FbxEudNj5C62RQAXWx0YpsSCdHpXGMiZWjUFsxD-bqFwxOWCwOkgQSMKbvM8cxD_gL3sp3-8SS6zJf61xrf-TugSod8yGyKc4TyYpR05XcvaFfElKlV9y2ErZosS5QUNOsRZi98dN8n9bJdYFAhQPKGB3zXo8rDMUhA5FXnRT2RUeGGEi3wEItnUMxj8ypCdvqKwWKw6y6JtiHpaW3XPMroLUfFnJfijac5BCTCGLVQRNdmWEJ6mQOfkgc8w5tqaLSe2MAcQjmApvCGQ9X6gAMDKXLJueba9B9u-vQuBUQAAl72GUN6tmVswqSODx_mkUrZcUmN3N5GxVMrdDfaYmqyljjHEhJkjT0ad_4ezHcy7AL4LTDAM99s2up-dyRkHwLxFsUiJoczsH34Z-t6jyuVbuSXumhL_ZF02QOcuJ0QWv3TK1FMjpnRw610wgwyzyNCyM7WcHChUVhuQw3wcWDIyZl69pNEnV8XnYsP0aQWTiGGjkS39sB38KOxe9Af7asj0Ko9iwz0kh9DExRSY57_GsAFaYjw3BsmAcGXlxQsZvnn22uwCssOCremWeEacZthKqOGWIQWsC96dfDIC6AmamuMRhhurrpa5CF-dW7g4qOKTkbhPXesVagp3rYPQXy8cg9u5-l6iTEmWYbBQchBxx7vRk0pfjPJuxski68XY0g_xwyG1x-iP8GMMgU5d8BmzTZZS3MIJWenlIdPSF19ozn4Z2OXOURvE65JxMA5RT_XUl9YPMVhzMghakiUuF1YWB4q0c6-OtvdC81Jm2kEzqw-G6sSUqK__pmxqqhT1aECYCj4yKw8VvLDAPXZKa0ORQ47z7yWsaT1kv6k-leMeC-687Y8DESyqFIO8RxNInT9lk1k2Ucmfxj9eF1vrT_7TJfVsAE32rYIzhqpH4FOC_qMPWGV1-Op6k9XkcWLmRqPsYSXFg3-4ITIaJBR77UInxzW57eM-CatSeXCqX4vD9rP5eNrU8KHWjP5hWp-XWfEpO_qtWUpCOHb3pu8NFw8fnDNfoHBj53KIR3Jx_VMrRXF7HGqRMfz5n4Xg46YXHZHSlWuqTbRYaHSu7b-rEzyReR-UctrmUCf5_SWV_uB6tN2o7feMRVLA61bvFzQeqI0nLnv7himkqHumFtReg4JMM7NhOOPg9i7jnyyMlHKfCwl06Ibp0gZJ1-EVpcvJPoNOq2q7pSGWL11A2qYLeZsZBqCUARCoGnyamMUMDiEp-ZMNl_2fnZaundwL_xt3MkxzzIraA18mSxbUzqrd91XhRUMXm8ExBx0HRBjXZ0oQai-hxA32iHwhIBF6jzjCBbHJfWK8qYHXImnbdTxNp39QGXgbNjgHrLgRRkER41bX_Q1VhYsf24A3R7XRpV4jO_YgUuG8EqPY--jb015idngADZIXEQNLWLQOKtRKJBiW-Vcw9F6JRosEoA5q8g8qm8wfW79cF3JF0pfl164Sg46J4ryKsd3XywMgG8GjGik08MssUZamJP-sBkEbV7nVpHLr1jf6H0HZuIgxZHSMxv_PXxNUzQoTgOYLk71gzHgUK3-1pREbZ1BUEnsLr2L1ShswvAf1BIhB2S_qwIFhpKXXaDlJWbq7LG1tj3-AISMTI3TlFVcYGu1ODpBS8_T4-Wn6PK4vL3Bw4oNTk7UoiLl5uqrrzB2uHkAAAAAAAAAAAAAAAAAAAAAAAAABEfKz0",
+     "header": {
+      "alg": "ML-DSA-44",
+      "kid": "akp-pub-base64-nopad"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "ML-DSA-44"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Not in Appendix A. Section 3.2 item 3 makes the member unusable to a consumer that cannot decode its pub; it no longer says that standard base64 is undecodable. A strict decoder rejects the token; a consumer that implements ML-DSA-44 and decodes this form finds the member usable, and the token, which names it, verifies. The result is reported, not judged.",
+     "condition": "consumer decodes base64url strictly (RFC 7515 Section 2); a consumer whose decoder accepts this form can import the member, which is then a candidate, and the token verifies (only if it also implements ML-DSA-44)",
+     "depends_on": [
+      "strict-base64url",
+      "ML-DSA-44"
+     ],
+     "signed_with": "akp-rfc9964"
+    }
+   ]
+  },
+  {
+   "id": "V06b-first",
+   "description": "pub in standard base64 with '+' and '/', no padding; listed before r1",
+   "property": "akp-pub-not-b64url",
+   "added_member": {
+    "kid": "akp-pub-base64-nopad",
+    "kty": "AKP",
+    "alg": "ML-DSA-44",
+    "pub": "unH59k4RuutY+pxvu24U5h8YZD2rSVtHU5qRZsoBmBMcRPgmu9VuNOVdteXi1zNIXjnqJg/GAAxepLqA00Vc3lO0bzRIKu39VFD8Lhuk8l0V+cFEJC+zm7UihxiQMMUEmOFxe3x1ixkKZ0jqmqP3rKryx8tSbtcXyfea64QhT6XNje2SoMP6FViBDxLHBQo2dwjRls0k5a+XSQSu2OTOiHLoaWsLe8pQ5FLNfTDqmkrawDEdZyxr3oSWJAsHQxRjcIiVzZuvwxYy1zl2STiP2vy/fTBaPemkleynQzqPg7oPCyXEE8bjnJbrfWkbNNN8438e6tHPIX4l7zTuzz98YPhLjt/d6EBdT4MldsYe+Y4KLyjaGHcAlTkk9oa5RhRwW89T0z/t1DSO3dvfKLUGXh8gd1BD6Fz5MfgpF5NjoafnQEqDjsAAhrCXY4b+Y3yYJEdX4/dp3dRGdHG/rWcPmgX4JG7lCnser4f8QGnDriqiAzJYEXeS8LzUngg/0bx0lqv/KcyU5IaLISFO0xZSU5mmEPvdSoDnyAcV8pV44qhLtAvd29n0ehG259oRihtljTWeiu9V60a1N2tbZVl5mEqSK+6/xZvNYA1TCdzNctvweH24unV7U3wer9XA9Q6kvJWDVJ4oKaQsKMrCSMlteBJMRxWbGK7ddUq6F7GdQw+3j2M+qdJvVKm9UPjY9rc1lPgol25+oJxTu7nxGlbJUH+4m5pevAN6NyZ6lfhbjWTKlxkrEKZvQXs/Yf6cpXEwpI/ZJeriq1UC1XHIpRkDwdOY9MH3an4RdDl2r9vGl/IwlKPNdh/5aF3jLgn7PCit1FNJAwC8fIncAXgAlgcXIpRXdfJk4bBiO89GGccSyDh2EgXYdpG3XvNgGWy7npuSoNTE7WIyblAk13UQuO4sdCbMIuriCdyfE73mvwj15xgb07RZRQtFGlFTmnFcIdZ90zDrWXDbANntv7KCKwNvoTuv64bY3HiGbj+NQ+U9eMylWVpvr4hrXcES8c9K3PqHWADZC0iIOvlzFv4VBoc/wVflcOrL/SIoaNFCNBAZZq+2v5lAgpJTqVOtqJ/HVraoSfcKy5g45p+qULunXj6Jwq21fobQiKubBKKOZwcJFyJD7F4ACKXOrz+HIvSHMCWW/9dVrRuCpJw0s0aVFbRqopDNhu446nqb4/EDYQM1tTHMozPd/jKxRRD0sH75X8ZoToxFSpLBDbtdWcenxj+zBf6IGWfZnmaetjKEBYJWC7QDQx1A91pJVJCEgieCkoIfTqkeQuePpIyu48g2FG3P1zjRF+kumhUTfSjo5qS0YiZQy0E1BMs6M11EvuxXRsHClLHoy5nLYI2Sj4zjVjYyxSHyPRPGGo9hwB34yWxzYNtPPGiqXS/dNCpi/zRZwRY4lCGrQ+hYTEWIK1Dm5OlttvC4/eiQ1dv63NiGkLRJ5kJA3bICN0fzCDY+MBqnd1cWn8YVBijVkgtaoascjL9EywDgJdeHnXK0eeOvUxHHhXJVkNqcibn8O4RQdpVU60TSA+uiu675ytIjcBHC6kTv8A8pmkj/4oypPd+F92YIJC741swkYQoeIHj8rE+ThcMUkF7KqC5VORbZTRp8HsZSqgiJcIPaouuxd1+8Rxrid3fXkE6p8bkrysPYoxWEJgh7ZFsRCPDWX+yTeJwFN0PKFP1j0F6YtlLfK5wv+c4F8ZQHA/+yc/gODicy7KmWDZgbTP07e7gEWzw4MFRrndjbDQ"
+   },
+   "added_member_position": "first",
+   "fetches": [
+    {
+     "keys": [
+      {
+       "kid": "akp-pub-base64-nopad",
+       "kty": "AKP",
+       "alg": "ML-DSA-44",
+       "pub": "unH59k4RuutY+pxvu24U5h8YZD2rSVtHU5qRZsoBmBMcRPgmu9VuNOVdteXi1zNIXjnqJg/GAAxepLqA00Vc3lO0bzRIKu39VFD8Lhuk8l0V+cFEJC+zm7UihxiQMMUEmOFxe3x1ixkKZ0jqmqP3rKryx8tSbtcXyfea64QhT6XNje2SoMP6FViBDxLHBQo2dwjRls0k5a+XSQSu2OTOiHLoaWsLe8pQ5FLNfTDqmkrawDEdZyxr3oSWJAsHQxRjcIiVzZuvwxYy1zl2STiP2vy/fTBaPemkleynQzqPg7oPCyXEE8bjnJbrfWkbNNN8438e6tHPIX4l7zTuzz98YPhLjt/d6EBdT4MldsYe+Y4KLyjaGHcAlTkk9oa5RhRwW89T0z/t1DSO3dvfKLUGXh8gd1BD6Fz5MfgpF5NjoafnQEqDjsAAhrCXY4b+Y3yYJEdX4/dp3dRGdHG/rWcPmgX4JG7lCnser4f8QGnDriqiAzJYEXeS8LzUngg/0bx0lqv/KcyU5IaLISFO0xZSU5mmEPvdSoDnyAcV8pV44qhLtAvd29n0ehG259oRihtljTWeiu9V60a1N2tbZVl5mEqSK+6/xZvNYA1TCdzNctvweH24unV7U3wer9XA9Q6kvJWDVJ4oKaQsKMrCSMlteBJMRxWbGK7ddUq6F7GdQw+3j2M+qdJvVKm9UPjY9rc1lPgol25+oJxTu7nxGlbJUH+4m5pevAN6NyZ6lfhbjWTKlxkrEKZvQXs/Yf6cpXEwpI/ZJeriq1UC1XHIpRkDwdOY9MH3an4RdDl2r9vGl/IwlKPNdh/5aF3jLgn7PCit1FNJAwC8fIncAXgAlgcXIpRXdfJk4bBiO89GGccSyDh2EgXYdpG3XvNgGWy7npuSoNTE7WIyblAk13UQuO4sdCbMIuriCdyfE73mvwj15xgb07RZRQtFGlFTmnFcIdZ90zDrWXDbANntv7KCKwNvoTuv64bY3HiGbj+NQ+U9eMylWVpvr4hrXcES8c9K3PqHWADZC0iIOvlzFv4VBoc/wVflcOrL/SIoaNFCNBAZZq+2v5lAgpJTqVOtqJ/HVraoSfcKy5g45p+qULunXj6Jwq21fobQiKubBKKOZwcJFyJD7F4ACKXOrz+HIvSHMCWW/9dVrRuCpJw0s0aVFbRqopDNhu446nqb4/EDYQM1tTHMozPd/jKxRRD0sH75X8ZoToxFSpLBDbtdWcenxj+zBf6IGWfZnmaetjKEBYJWC7QDQx1A91pJVJCEgieCkoIfTqkeQuePpIyu48g2FG3P1zjRF+kumhUTfSjo5qS0YiZQy0E1BMs6M11EvuxXRsHClLHoy5nLYI2Sj4zjVjYyxSHyPRPGGo9hwB34yWxzYNtPPGiqXS/dNCpi/zRZwRY4lCGrQ+hYTEWIK1Dm5OlttvC4/eiQ1dv63NiGkLRJ5kJA3bICN0fzCDY+MBqnd1cWn8YVBijVkgtaoascjL9EywDgJdeHnXK0eeOvUxHHhXJVkNqcibn8O4RQdpVU60TSA+uiu675ytIjcBHC6kTv8A8pmkj/4oypPd+F92YIJC741swkYQoeIHj8rE+ThcMUkF7KqC5VORbZTRp8HsZSqgiJcIPaouuxd1+8Rxrid3fXkE6p8bkrysPYoxWEJgh7ZFsRCPDWX+yTeJwFN0PKFP1j0F6YtlLfK5wv+c4F8ZQHA/+yc/gODicy7KmWDZgbTP07e7gEWzw4MFRrndjbDQ"
+      },
+      {
+       "kty": "RSA",
+       "n": "0vx7agoebGcQSuuPiLJXZptN9nndrQmbXEps2aiAFbWhM78LhWx4cbbfAAtVT86zwu1RK7aPFFxuhDR1L6tSoc_BJECPebWKRXjBZCiFV4n3oknjhMstn64tZ_2W-5JsGY4Hc5n9yBXArwl93lqt7_RN5w6Cf0h4QyQ5v-65YGjQR0_FDW2QvzqY368QQMicAtaSqzs8KJZgnYb9c7d0zgdAZHzu6qMQvRL5hajrn1n91CbOpbISD08qNLyrdkt-bFTWhAI4vMQFh6WeZu0fM4lFd2NcRwr3XPksINHaQ-G_xBniIqbw0Ls1jF44-csFCur-kEgU8awapJzKnqDKgw",
+       "e": "AQAB",
+       "alg": "RS256",
+       "kid": "r1"
+      }
+     ]
+    }
+   ],
+   "tokens": [
+    {
+     "name": "rs256-r1-kid",
+     "role": "case",
+     "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InIxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.uxWnYMI6mJqc1t5gv8Yq7rlotvEJxxcFx9jzEU-Hx9A9S4ZbMS7zFfM3G6Q-Khq1nAn7jzHOlDKTsQ_N68EkVF0WtJaHI279e8SabAAWpuwDIfC_uAIfUez-r3vCEdwK7qCCnNtP0I01siRrfY-YE7au8yPn7g16j6ql6TjRP_gjVa0Wt17pxdnmqiqwKYzEntZD8HYFrUiMbZYkc5-1icGm0wF0BgzaV6w8GaaPPaKUmK8dWy8PHdf8rhiTGDRzuj5MM2pkhJxx0j_w0xJMi5B7E_g7Ab8HbKzy-uhI1AsLJT219SZiOSoVaw8yMGRRlASncfuoRFvKnJWGA_Tjaw",
+     "header": {
+      "alg": "RS256",
+      "kid": "r1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Appendix A: header {\"alg\":\"RS256\",\"kid\":\"r1\"}, signed with r1; a consumer that implements RS256 and follows the draft verifies it, wherever the added member is listed.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "rs256-r1-nokid",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.RkVahFaywy_5dpm8TlNlH7MmHd3HWPFtk4ylhQSgj8laz6Lj6rSIaq0r8ifDDLmKti1mhyaFYrRW0sajJ5CeXghe2qtjqJ7XLi6GcmxM5xM_guGMsQWZLzb0MVJcEvq5-ywX4tverkHCClKtwbq7QuC-nkHlMypuq-kEjOKAGHdgiDX3I3pkdQ0zVz2LUlM-iqsPnWDOjrwLRjqFltBbDlKEji9kdQscOhCwofKBnaGMINv-4jyJnaR2Wvoaqjd9tbngM8BSQX0AQXPcar9yHmmRQaENu2bfRdWxYPyqef9EknZHE8ReTqPrsJo5dYaudAIMdbmdp_HZ1aXun-k7Yg",
+     "header": {
+      "alg": "RS256"
+     },
+     "carries_kid": false,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Not in Appendix A. Section 3.3: with no kid, every usable member meeting conditions 2 to 4 is a candidate, and the consumer must not reject the JWS because one candidate failed while others remain untried. A library that rejects a JWS with more than one candidate uses the limit that Section 3.3 allows.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "mldsa44-lenient-member",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJNTC1EU0EtNDQiLCJraWQiOiJha3AtcHViLWJhc2U2NC1ub3BhZCJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.MaNVKVJKHH8p7E0ycfT7UFbIsaHOw9C5d5ery-6QQCHyowTtsO5VwhtrdIJ2lyYmtuIgELMvWiYkO2IvSLucEF2vyBNOcSC1RdnT3KjmdVnQMQ4_LnltAr56nmTCpCj8cUdc_yUSGORtH-sTam-xNO9WpAbB65hQ8qRDoZi_4vFixBe_1S-OG0oqXNsshlxiPHZAMNtZSsOlRcTVg-TzQwxAbjIfC7zxLPKlgYTJagIGPjNxbezQE2RE7djQI5srI3oc8DHsgrW5EXSP-VhklVaMY71n26qoJHJxjIi62043X_bzU7P5k0eBmkg5uxZNBL64jIMRPfJrrRE9VfgNfi08cgDSXgKfaCvGONeV_DdUZOihO30xbpEKnBfn-uwfoCiVBmNhXrXRu29FnQzPKCLc88GVib0IusbsAaRHP9I5zc3SPYGqJoOzZ94kUSdZ0-zvF23359bbxknlnCjuabyXQ1BaysBknJHjxwx3xkvXuBegBa4-wMe-nW7F7yidTYsAcqlhqHCFLT1FWzSV4vKXQgJAEOJLtBlYAO5ut_ArWfJTazYdtVqEeRf9TjllVGX_mdiEvt3-Q6if3dXks9IWqje4ceCHI6XzJN-hLJkXQg0PrJueWZg29WiiNXGHzMnhuG8RsNs9Vd1DK-hlVaMnoGIHuhote0xYkYDy5lsXAVkXPn__qEsacTqIA7vAKOJSldfUV_W8b_4vLw96ZBuKQlwmchS5gAx2-ZTOX2rhXeaOiUrbpE75nPDNvTAO1MVN54-t28XEFXkVvEa4EV62gUpXol0l7fqRBf2K6x1sShEH3fKKfL49KwhSHtmxGtE3IzVMow498XNGoV9jI3ii_r44GktDVoXveAT_xpraJfFtZoVX5lPaEpYWCCZhF6hBb1qO5rRmtpnNSIkB6e6npFAuXJMTKjD9oAAQb7fEuujUD3V9Ss73VpJ9UEGlTA0llQR2XBcb8kvspwZ45OgveE1PDTGZjrQFgRt8WcAimxyeASIyQ6nra9Yw6rARbG4oZwsdk5qh3toI0ciRhY6A4zg0GkdXSl1zCX8H51oo0e61I1vCJq8Jw8cppQQzEIy4xSTDhn9MF1LO996euIZRvzyAPsjTQrcRAKGF0ejLpOCXRaf9xdNKqxlQ7RS7BMiH79c-CNkwasMoiZ3YLDwA2YRwB_JaacXOvG_Oyu7SWC7-mp9xpoB3FvYwck7OjTpEihOa_SxMRgHfAp1hq7ubCWyOrbaSQhyIbYiljrw_4eMu8hMo6cnShUsWKdo_dZ6RQIDIzAqa3iQ4v8fKCV2Q0RJ97dS6chftp1vBLBcvWrjPZHHcVeC64em6VrsdWZRhnY2lpVNM-yORTo98Sbx3j07lC8EfpQ5psUWezvwJMyBldUdpkgW3LOfPdiJI8LtPXWOmN3fXcFyGNrI8bF6BZYoQEDL_tgnR9bGAtT0vcPdesl0Xk6REHqnmPB19ciNwtFCPkvJHVpQ0Jc_LYLRV4axSJ6CmOVZNXON5pELpo3FbxEudNj5C62RQAXWx0YpsSCdHpXGMiZWjUFsxD-bqFwxOWCwOkgQSMKbvM8cxD_gL3sp3-8SS6zJf61xrf-TugSod8yGyKc4TyYpR05XcvaFfElKlV9y2ErZosS5QUNOsRZi98dN8n9bJdYFAhQPKGB3zXo8rDMUhA5FXnRT2RUeGGEi3wEItnUMxj8ypCdvqKwWKw6y6JtiHpaW3XPMroLUfFnJfijac5BCTCGLVQRNdmWEJ6mQOfkgc8w5tqaLSe2MAcQjmApvCGQ9X6gAMDKXLJueba9B9u-vQuBUQAAl72GUN6tmVswqSODx_mkUrZcUmN3N5GxVMrdDfaYmqyljjHEhJkjT0ad_4ezHcy7AL4LTDAM99s2up-dyRkHwLxFsUiJoczsH34Z-t6jyuVbuSXumhL_ZF02QOcuJ0QWv3TK1FMjpnRw610wgwyzyNCyM7WcHChUVhuQw3wcWDIyZl69pNEnV8XnYsP0aQWTiGGjkS39sB38KOxe9Af7asj0Ko9iwz0kh9DExRSY57_GsAFaYjw3BsmAcGXlxQsZvnn22uwCssOCremWeEacZthKqOGWIQWsC96dfDIC6AmamuMRhhurrpa5CF-dW7g4qOKTkbhPXesVagp3rYPQXy8cg9u5-l6iTEmWYbBQchBxx7vRk0pfjPJuxski68XY0g_xwyG1x-iP8GMMgU5d8BmzTZZS3MIJWenlIdPSF19ozn4Z2OXOURvE65JxMA5RT_XUl9YPMVhzMghakiUuF1YWB4q0c6-OtvdC81Jm2kEzqw-G6sSUqK__pmxqqhT1aECYCj4yKw8VvLDAPXZKa0ORQ47z7yWsaT1kv6k-leMeC-687Y8DESyqFIO8RxNInT9lk1k2Ucmfxj9eF1vrT_7TJfVsAE32rYIzhqpH4FOC_qMPWGV1-Op6k9XkcWLmRqPsYSXFg3-4ITIaJBR77UInxzW57eM-CatSeXCqX4vD9rP5eNrU8KHWjP5hWp-XWfEpO_qtWUpCOHb3pu8NFw8fnDNfoHBj53KIR3Jx_VMrRXF7HGqRMfz5n4Xg46YXHZHSlWuqTbRYaHSu7b-rEzyReR-UctrmUCf5_SWV_uB6tN2o7feMRVLA61bvFzQeqI0nLnv7himkqHumFtReg4JMM7NhOOPg9i7jnyyMlHKfCwl06Ibp0gZJ1-EVpcvJPoNOq2q7pSGWL11A2qYLeZsZBqCUARCoGnyamMUMDiEp-ZMNl_2fnZaundwL_xt3MkxzzIraA18mSxbUzqrd91XhRUMXm8ExBx0HRBjXZ0oQai-hxA32iHwhIBF6jzjCBbHJfWK8qYHXImnbdTxNp39QGXgbNjgHrLgRRkER41bX_Q1VhYsf24A3R7XRpV4jO_YgUuG8EqPY--jb015idngADZIXEQNLWLQOKtRKJBiW-Vcw9F6JRosEoA5q8g8qm8wfW79cF3JF0pfl164Sg46J4ryKsd3XywMgG8GjGik08MssUZamJP-sBkEbV7nVpHLr1jf6H0HZuIgxZHSMxv_PXxNUzQoTgOYLk71gzHgUK3-1pREbZ1BUEnsLr2L1ShswvAf1BIhB2S_qwIFhpKXXaDlJWbq7LG1tj3-AISMTI3TlFVcYGu1ODpBS8_T4-Wn6PK4vL3Bw4oNTk7UoiLl5uqrrzB2uHkAAAAAAAAAAAAAAAAAAAAAAAAABEfKz0",
+     "header": {
+      "alg": "ML-DSA-44",
+      "kid": "akp-pub-base64-nopad"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "ML-DSA-44"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Not in Appendix A. Section 3.2 item 3 makes the member unusable to a consumer that cannot decode its pub; it no longer says that standard base64 is undecodable. A strict decoder rejects the token; a consumer that implements ML-DSA-44 and decodes this form finds the member usable, and the token, which names it, verifies. The result is reported, not judged.",
+     "condition": "consumer decodes base64url strictly (RFC 7515 Section 2); a consumer whose decoder accepts this form can import the member, which is then a candidate, and the token verifies (only if it also implements ML-DSA-44)",
+     "depends_on": [
+      "strict-base64url",
+      "ML-DSA-44"
+     ],
+     "signed_with": "akp-rfc9964"
+    }
+   ]
+  },
+  {
+   "id": "V06c-last",
+   "description": "pub in base64url alphabet with '==' padding; listed after r1",
+   "property": "akp-pub-not-b64url",
+   "added_member": {
+    "kid": "akp-pub-base64url-padded",
+    "kty": "AKP",
+    "alg": "ML-DSA-44",
+    "pub": "unH59k4RuutY-pxvu24U5h8YZD2rSVtHU5qRZsoBmBMcRPgmu9VuNOVdteXi1zNIXjnqJg_GAAxepLqA00Vc3lO0bzRIKu39VFD8Lhuk8l0V-cFEJC-zm7UihxiQMMUEmOFxe3x1ixkKZ0jqmqP3rKryx8tSbtcXyfea64QhT6XNje2SoMP6FViBDxLHBQo2dwjRls0k5a-XSQSu2OTOiHLoaWsLe8pQ5FLNfTDqmkrawDEdZyxr3oSWJAsHQxRjcIiVzZuvwxYy1zl2STiP2vy_fTBaPemkleynQzqPg7oPCyXEE8bjnJbrfWkbNNN8438e6tHPIX4l7zTuzz98YPhLjt_d6EBdT4MldsYe-Y4KLyjaGHcAlTkk9oa5RhRwW89T0z_t1DSO3dvfKLUGXh8gd1BD6Fz5MfgpF5NjoafnQEqDjsAAhrCXY4b-Y3yYJEdX4_dp3dRGdHG_rWcPmgX4JG7lCnser4f8QGnDriqiAzJYEXeS8LzUngg_0bx0lqv_KcyU5IaLISFO0xZSU5mmEPvdSoDnyAcV8pV44qhLtAvd29n0ehG259oRihtljTWeiu9V60a1N2tbZVl5mEqSK-6_xZvNYA1TCdzNctvweH24unV7U3wer9XA9Q6kvJWDVJ4oKaQsKMrCSMlteBJMRxWbGK7ddUq6F7GdQw-3j2M-qdJvVKm9UPjY9rc1lPgol25-oJxTu7nxGlbJUH-4m5pevAN6NyZ6lfhbjWTKlxkrEKZvQXs_Yf6cpXEwpI_ZJeriq1UC1XHIpRkDwdOY9MH3an4RdDl2r9vGl_IwlKPNdh_5aF3jLgn7PCit1FNJAwC8fIncAXgAlgcXIpRXdfJk4bBiO89GGccSyDh2EgXYdpG3XvNgGWy7npuSoNTE7WIyblAk13UQuO4sdCbMIuriCdyfE73mvwj15xgb07RZRQtFGlFTmnFcIdZ90zDrWXDbANntv7KCKwNvoTuv64bY3HiGbj-NQ-U9eMylWVpvr4hrXcES8c9K3PqHWADZC0iIOvlzFv4VBoc_wVflcOrL_SIoaNFCNBAZZq-2v5lAgpJTqVOtqJ_HVraoSfcKy5g45p-qULunXj6Jwq21fobQiKubBKKOZwcJFyJD7F4ACKXOrz-HIvSHMCWW_9dVrRuCpJw0s0aVFbRqopDNhu446nqb4_EDYQM1tTHMozPd_jKxRRD0sH75X8ZoToxFSpLBDbtdWcenxj-zBf6IGWfZnmaetjKEBYJWC7QDQx1A91pJVJCEgieCkoIfTqkeQuePpIyu48g2FG3P1zjRF-kumhUTfSjo5qS0YiZQy0E1BMs6M11EvuxXRsHClLHoy5nLYI2Sj4zjVjYyxSHyPRPGGo9hwB34yWxzYNtPPGiqXS_dNCpi_zRZwRY4lCGrQ-hYTEWIK1Dm5OlttvC4_eiQ1dv63NiGkLRJ5kJA3bICN0fzCDY-MBqnd1cWn8YVBijVkgtaoascjL9EywDgJdeHnXK0eeOvUxHHhXJVkNqcibn8O4RQdpVU60TSA-uiu675ytIjcBHC6kTv8A8pmkj_4oypPd-F92YIJC741swkYQoeIHj8rE-ThcMUkF7KqC5VORbZTRp8HsZSqgiJcIPaouuxd1-8Rxrid3fXkE6p8bkrysPYoxWEJgh7ZFsRCPDWX-yTeJwFN0PKFP1j0F6YtlLfK5wv-c4F8ZQHA_-yc_gODicy7KmWDZgbTP07e7gEWzw4MFRrndjbDQ=="
+   },
+   "added_member_position": "last",
+   "fetches": [
+    {
+     "keys": [
+      {
+       "kty": "RSA",
+       "n": "0vx7agoebGcQSuuPiLJXZptN9nndrQmbXEps2aiAFbWhM78LhWx4cbbfAAtVT86zwu1RK7aPFFxuhDR1L6tSoc_BJECPebWKRXjBZCiFV4n3oknjhMstn64tZ_2W-5JsGY4Hc5n9yBXArwl93lqt7_RN5w6Cf0h4QyQ5v-65YGjQR0_FDW2QvzqY368QQMicAtaSqzs8KJZgnYb9c7d0zgdAZHzu6qMQvRL5hajrn1n91CbOpbISD08qNLyrdkt-bFTWhAI4vMQFh6WeZu0fM4lFd2NcRwr3XPksINHaQ-G_xBniIqbw0Ls1jF44-csFCur-kEgU8awapJzKnqDKgw",
+       "e": "AQAB",
+       "alg": "RS256",
+       "kid": "r1"
+      },
+      {
+       "kid": "akp-pub-base64url-padded",
+       "kty": "AKP",
+       "alg": "ML-DSA-44",
+       "pub": "unH59k4RuutY-pxvu24U5h8YZD2rSVtHU5qRZsoBmBMcRPgmu9VuNOVdteXi1zNIXjnqJg_GAAxepLqA00Vc3lO0bzRIKu39VFD8Lhuk8l0V-cFEJC-zm7UihxiQMMUEmOFxe3x1ixkKZ0jqmqP3rKryx8tSbtcXyfea64QhT6XNje2SoMP6FViBDxLHBQo2dwjRls0k5a-XSQSu2OTOiHLoaWsLe8pQ5FLNfTDqmkrawDEdZyxr3oSWJAsHQxRjcIiVzZuvwxYy1zl2STiP2vy_fTBaPemkleynQzqPg7oPCyXEE8bjnJbrfWkbNNN8438e6tHPIX4l7zTuzz98YPhLjt_d6EBdT4MldsYe-Y4KLyjaGHcAlTkk9oa5RhRwW89T0z_t1DSO3dvfKLUGXh8gd1BD6Fz5MfgpF5NjoafnQEqDjsAAhrCXY4b-Y3yYJEdX4_dp3dRGdHG_rWcPmgX4JG7lCnser4f8QGnDriqiAzJYEXeS8LzUngg_0bx0lqv_KcyU5IaLISFO0xZSU5mmEPvdSoDnyAcV8pV44qhLtAvd29n0ehG259oRihtljTWeiu9V60a1N2tbZVl5mEqSK-6_xZvNYA1TCdzNctvweH24unV7U3wer9XA9Q6kvJWDVJ4oKaQsKMrCSMlteBJMRxWbGK7ddUq6F7GdQw-3j2M-qdJvVKm9UPjY9rc1lPgol25-oJxTu7nxGlbJUH-4m5pevAN6NyZ6lfhbjWTKlxkrEKZvQXs_Yf6cpXEwpI_ZJeriq1UC1XHIpRkDwdOY9MH3an4RdDl2r9vGl_IwlKPNdh_5aF3jLgn7PCit1FNJAwC8fIncAXgAlgcXIpRXdfJk4bBiO89GGccSyDh2EgXYdpG3XvNgGWy7npuSoNTE7WIyblAk13UQuO4sdCbMIuriCdyfE73mvwj15xgb07RZRQtFGlFTmnFcIdZ90zDrWXDbANntv7KCKwNvoTuv64bY3HiGbj-NQ-U9eMylWVpvr4hrXcES8c9K3PqHWADZC0iIOvlzFv4VBoc_wVflcOrL_SIoaNFCNBAZZq-2v5lAgpJTqVOtqJ_HVraoSfcKy5g45p-qULunXj6Jwq21fobQiKubBKKOZwcJFyJD7F4ACKXOrz-HIvSHMCWW_9dVrRuCpJw0s0aVFbRqopDNhu446nqb4_EDYQM1tTHMozPd_jKxRRD0sH75X8ZoToxFSpLBDbtdWcenxj-zBf6IGWfZnmaetjKEBYJWC7QDQx1A91pJVJCEgieCkoIfTqkeQuePpIyu48g2FG3P1zjRF-kumhUTfSjo5qS0YiZQy0E1BMs6M11EvuxXRsHClLHoy5nLYI2Sj4zjVjYyxSHyPRPGGo9hwB34yWxzYNtPPGiqXS_dNCpi_zRZwRY4lCGrQ-hYTEWIK1Dm5OlttvC4_eiQ1dv63NiGkLRJ5kJA3bICN0fzCDY-MBqnd1cWn8YVBijVkgtaoascjL9EywDgJdeHnXK0eeOvUxHHhXJVkNqcibn8O4RQdpVU60TSA-uiu675ytIjcBHC6kTv8A8pmkj_4oypPd-F92YIJC741swkYQoeIHj8rE-ThcMUkF7KqC5VORbZTRp8HsZSqgiJcIPaouuxd1-8Rxrid3fXkE6p8bkrysPYoxWEJgh7ZFsRCPDWX-yTeJwFN0PKFP1j0F6YtlLfK5wv-c4F8ZQHA_-yc_gODicy7KmWDZgbTP07e7gEWzw4MFRrndjbDQ=="
+      }
+     ]
+    }
+   ],
+   "tokens": [
+    {
+     "name": "rs256-r1-kid",
+     "role": "case",
+     "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InIxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.uxWnYMI6mJqc1t5gv8Yq7rlotvEJxxcFx9jzEU-Hx9A9S4ZbMS7zFfM3G6Q-Khq1nAn7jzHOlDKTsQ_N68EkVF0WtJaHI279e8SabAAWpuwDIfC_uAIfUez-r3vCEdwK7qCCnNtP0I01siRrfY-YE7au8yPn7g16j6ql6TjRP_gjVa0Wt17pxdnmqiqwKYzEntZD8HYFrUiMbZYkc5-1icGm0wF0BgzaV6w8GaaPPaKUmK8dWy8PHdf8rhiTGDRzuj5MM2pkhJxx0j_w0xJMi5B7E_g7Ab8HbKzy-uhI1AsLJT219SZiOSoVaw8yMGRRlASncfuoRFvKnJWGA_Tjaw",
+     "header": {
+      "alg": "RS256",
+      "kid": "r1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Appendix A: header {\"alg\":\"RS256\",\"kid\":\"r1\"}, signed with r1; a consumer that implements RS256 and follows the draft verifies it, wherever the added member is listed.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "rs256-r1-nokid",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.RkVahFaywy_5dpm8TlNlH7MmHd3HWPFtk4ylhQSgj8laz6Lj6rSIaq0r8ifDDLmKti1mhyaFYrRW0sajJ5CeXghe2qtjqJ7XLi6GcmxM5xM_guGMsQWZLzb0MVJcEvq5-ywX4tverkHCClKtwbq7QuC-nkHlMypuq-kEjOKAGHdgiDX3I3pkdQ0zVz2LUlM-iqsPnWDOjrwLRjqFltBbDlKEji9kdQscOhCwofKBnaGMINv-4jyJnaR2Wvoaqjd9tbngM8BSQX0AQXPcar9yHmmRQaENu2bfRdWxYPyqef9EknZHE8ReTqPrsJo5dYaudAIMdbmdp_HZ1aXun-k7Yg",
+     "header": {
+      "alg": "RS256"
+     },
+     "carries_kid": false,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Not in Appendix A. Section 3.3: with no kid, every usable member meeting conditions 2 to 4 is a candidate, and the consumer must not reject the JWS because one candidate failed while others remain untried. A library that rejects a JWS with more than one candidate uses the limit that Section 3.3 allows.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "mldsa44-lenient-member",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJNTC1EU0EtNDQiLCJraWQiOiJha3AtcHViLWJhc2U2NHVybC1wYWRkZWQifQ.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.BeRBmOEKMiCbENQ1oCrD0zacp2J4LcAgqMueZZ7NBFw2YBjb_QBZ-QtKIscajhPvp0VQJ7MpEM_C62LTaxcqhkVyF24IpIZaUoZjo3Op4GEEE7naQTJv5FTCOXfyLF18Qi7gYzLZr2qHC7Rc9Y7HkHmbI6jySfe9DB0xWPKAaaB2JhNJoDSYTNeTw14pgI5KLoPojy8OzfGPJEnW7S2c8NkBlLzMhh0T5MZ9TxSow9w5WkiRm8HIRV-EwsxkVk917Ww9B6Aqmx8ak3WDJLyI9DuLACiRIj3eSjGJIj7J1dhh0fipYwP3BvztkR_t45QJdoR4WAz_5OD1DnjSLBpEWz2TodPHdyOV6E1Od_ietNs9eMZRJGnv4lYmUT_jsbVq6e8WhdAfBnOwAXRwHra-_TpNllNTECVdEd5worXYBLouaRkojnbJb_Jos8DQfno_Lpy7Rwv9BEGxLm7rziun_btnUZ1knCRMMt8mh7zGRy3OgbzMMU2O7QS6_qYp7G9o_kHkrNMz1FzZx8zvNQDVkAvBzzt1qWFJh_d2xt1RsUfBdpaFhbIhd707iQPZ8M9oBEXsMYMZVOgHMB2s0cNaluc3yfZozHEDSqgCgWZnYLDcdTaaxydS9VTBtYIs2ZvVKf12HqaPSW5yiiAZ8SRfveMz2-SqbGJkKFIVmNlujPKTMXGdkN2Cjy6rzsnBIxpLmwWYZ6PvYzk1Nxg_TVywxi1yZvHJDyTHajMnalpEfuEl4emIcxxR3ACZwTsgV_KIc5KmeM2sf4LZ97tChnYGtfrxY8jBbsqbV_xTyX7vOWMDjp0D3T4qWbW70jrNVxn7uxZ6b8maTdvFeAFZDG1CaeAzTM99lvP0CdVTXYIGQMO5twQhZUEpvFA5qwLhZS18-ATlxUwBUzH1iv4dSiBy2kkCls4wWOKNjjLQRjodamJ-gLBb6Jp0Y4Bbukzv70FQdjnVrs0mr2sqXg7hRgw9L8JL4BrGxnBHu_3Hozu0iTg0AUIhVgsdx1H8F1BcPilrPr7XYp3q1ZhUml57FOLPruKxrTByKJ49aCwP129zGrJ0uDwoZoQ9NLTw9v3alZHqELLFGmsihGUmi4t-soJKLMxoOHz-dTDBJgnECGRw6oPCz4jT6atBYixuOmRBLtr-elLKpnhq06nS0349QgdISO3u4NtGxZAe-s7L0ryV4lNYGcOiA4tpzcn018TGr1prNAiBPOk1aDKpeSIictf_0Evtb4WHoxERKAccxidXB9Rl7yhiC_31KdQ2IOrOO4mFIlq_9c5Turif5TNFHmT468UjXpRy22V0TMwnkz1rJsFyQQDWZehlNYyYRdI_BWt6Su6wIi4mKOoP-IPQs_5eqWpplr8aaB5AoXdn2vH77MsbC7N-0GTZutH5Gxhsij8a8nMmHLuy28Egio67mXrUwMa2Ry0xHsiB9smlUiO6PnGeedM3KNdP9Tal5vsLGshyGd3hoBkK0e2LZ8zZpoNG9aGqPQwH2-9HJPZwxSpsCmhgMB0Vr8I5O5j3fIGdvop6fAr9q0Xgi3L8HH8CA3OTlP95Vu7PqmlCyKQChANclB4lIVZYfhuO3dQZEVkoPuvsm-7BgefID90a8U92ivWUzPDcqpO1UVObZotzTfGwbEKxFS0osbQIBjekwPLeauRGSdbDSsUClFVQrMqQA6_BMTDYAqAj99iJzTVG19WAVf4EY1r0qj9bwltLrlckmGMCSEsdJ69Dwb3n5HNYklEuBptA-QJp3ApQHSH4VsGVv2iqXTbo41Xc7AWBDILb0Sq7anmq9CvKcODqnlybsp2RnozTxwlx8peXH-Ej6N5MVr7ATWcH1AoV3iFSn9QebDEUYgIVW1n7FNP4XmzfZu5U0kRxMgyJjHxmUnqGjHh9x7gchzWHGozzAthFQMT2FRbXvJwKcAiPk8ZwCh0q6RtQTldnd3K-g7_i011tK2TXQ_X2-AI_gUNTPwQ2kn2OYv1Af10ZHl-3VghU8OowGodmXypT5CdMzD1UnUYx-eJXSMa0grjkQ1AZAzooQzMOO5XV6pBGBBpJFWDcT6X-O_mwUHXH8Z63cafKpehaoNyf2b0qFraKA1u7CdKtpRAY1Rdx8eqO6yXM_36_m3ztC_ZVznUbb5JV1xk3_3QdqRaJdUb1jM9-me5GPkG9O6ESNiynAtpnAD6fwoi-9bOR2ruWmN5aum6ycCXbXeBQsiVt1ne-E4LMw2jS6TlNOUtGEpmCOIhQGmWjXh0fcSKvsm9NMBtw1Sbz9tRLkmFYbvZo3PmsP8dQ-H780jSOJHL84gwhI2TpS3XyiGy9TUKOYs0J87SShI39ABrgue0uQ5YCdzlCuG5cfcCE5hLFDvyOvQ6JCfefSyb5-pE70kGdBjtczc8FkPU0PPMq9nvkcxIhjpmX3qXeww3VZsU7vBHt4JoeeZ6Q1aI3MeaWfeoLSWDV6FfVDrFJresNF7_bOgnNdZWDR8VuJoM47H6jIEYfi_L7T7u95x6MNXDe8_2U_xcdl_6ZOIa9B-3r_hHgzCfFmib78S2wOv-51tt4nxF5YRVLR54WeCixTDHLmBpmuZN-3FAV1TEkvA5gpGf4W0J3l00JedLtSe79x1E0GGv9jwHBhec7JXxUDXxgMux-yqOz1wMiBP2W1C1OH8YteG0VtR92Oy_tQinP3TZMFKkocioio8yqtHxaBx3SF8unrWVPTfUNVKnzuGMWeBHn8ZhU2JP0QfagdgUylRfbOAgGjLt07fNkc_KywiwbUPeRnrDhbQqzJnh-Oj5KN2JjfseFjTNBnzJygfZ0VhYgYwJ2WnoOEs0pW6jNhBMa8ENSjq37M9BW4R_q-DxNHJVx1q925aaccloJr3VRcBPKUN9-MSMR2XArRPm2zu5aFwwIvZDYETvprKywrODJHCqxFhDHRod0ZsuqrBqtdqPqTWt5WoK6dZUt_1A9cQdbIrBGFetEae7Up9s3WhNxfYYAhMyFEmQ3F7Eyemll7ycITUhQrtgpqXSyBctRsEHSSHmkMhJG2lRECaCYoqbBlmt3evdxqISQ6-a-KHJ0t4JLumgkHKBvS5GDUXLI6ZtD4oi--6WNOqPtJKWv-tCFBUU4inYclUAKEhkpKy5AVGd8gZWWmp2kvsjq7O4VHiMoOkhafIWYp7Le5Q4tLj4_TWt5fYGNueDq7A0OGB1DREhTWImMlbPP09_iAAAAAAAAAAAAAAAAABUjMkM",
+     "header": {
+      "alg": "ML-DSA-44",
+      "kid": "akp-pub-base64url-padded"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "ML-DSA-44"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Not in Appendix A. Section 3.2 item 3 makes the member unusable to a consumer that cannot decode its pub; it no longer says that standard base64 is undecodable. A strict decoder rejects the token; a consumer that implements ML-DSA-44 and decodes this form finds the member usable, and the token, which names it, verifies. The result is reported, not judged.",
+     "condition": "consumer decodes base64url strictly (RFC 7515 Section 2); a consumer whose decoder accepts this form can import the member, which is then a candidate, and the token verifies (only if it also implements ML-DSA-44)",
+     "depends_on": [
+      "strict-base64url",
+      "ML-DSA-44"
+     ],
+     "signed_with": "akp-rfc9964"
+    }
+   ]
+  },
+  {
+   "id": "V06c-first",
+   "description": "pub in base64url alphabet with '==' padding; listed before r1",
+   "property": "akp-pub-not-b64url",
+   "added_member": {
+    "kid": "akp-pub-base64url-padded",
+    "kty": "AKP",
+    "alg": "ML-DSA-44",
+    "pub": "unH59k4RuutY-pxvu24U5h8YZD2rSVtHU5qRZsoBmBMcRPgmu9VuNOVdteXi1zNIXjnqJg_GAAxepLqA00Vc3lO0bzRIKu39VFD8Lhuk8l0V-cFEJC-zm7UihxiQMMUEmOFxe3x1ixkKZ0jqmqP3rKryx8tSbtcXyfea64QhT6XNje2SoMP6FViBDxLHBQo2dwjRls0k5a-XSQSu2OTOiHLoaWsLe8pQ5FLNfTDqmkrawDEdZyxr3oSWJAsHQxRjcIiVzZuvwxYy1zl2STiP2vy_fTBaPemkleynQzqPg7oPCyXEE8bjnJbrfWkbNNN8438e6tHPIX4l7zTuzz98YPhLjt_d6EBdT4MldsYe-Y4KLyjaGHcAlTkk9oa5RhRwW89T0z_t1DSO3dvfKLUGXh8gd1BD6Fz5MfgpF5NjoafnQEqDjsAAhrCXY4b-Y3yYJEdX4_dp3dRGdHG_rWcPmgX4JG7lCnser4f8QGnDriqiAzJYEXeS8LzUngg_0bx0lqv_KcyU5IaLISFO0xZSU5mmEPvdSoDnyAcV8pV44qhLtAvd29n0ehG259oRihtljTWeiu9V60a1N2tbZVl5mEqSK-6_xZvNYA1TCdzNctvweH24unV7U3wer9XA9Q6kvJWDVJ4oKaQsKMrCSMlteBJMRxWbGK7ddUq6F7GdQw-3j2M-qdJvVKm9UPjY9rc1lPgol25-oJxTu7nxGlbJUH-4m5pevAN6NyZ6lfhbjWTKlxkrEKZvQXs_Yf6cpXEwpI_ZJeriq1UC1XHIpRkDwdOY9MH3an4RdDl2r9vGl_IwlKPNdh_5aF3jLgn7PCit1FNJAwC8fIncAXgAlgcXIpRXdfJk4bBiO89GGccSyDh2EgXYdpG3XvNgGWy7npuSoNTE7WIyblAk13UQuO4sdCbMIuriCdyfE73mvwj15xgb07RZRQtFGlFTmnFcIdZ90zDrWXDbANntv7KCKwNvoTuv64bY3HiGbj-NQ-U9eMylWVpvr4hrXcES8c9K3PqHWADZC0iIOvlzFv4VBoc_wVflcOrL_SIoaNFCNBAZZq-2v5lAgpJTqVOtqJ_HVraoSfcKy5g45p-qULunXj6Jwq21fobQiKubBKKOZwcJFyJD7F4ACKXOrz-HIvSHMCWW_9dVrRuCpJw0s0aVFbRqopDNhu446nqb4_EDYQM1tTHMozPd_jKxRRD0sH75X8ZoToxFSpLBDbtdWcenxj-zBf6IGWfZnmaetjKEBYJWC7QDQx1A91pJVJCEgieCkoIfTqkeQuePpIyu48g2FG3P1zjRF-kumhUTfSjo5qS0YiZQy0E1BMs6M11EvuxXRsHClLHoy5nLYI2Sj4zjVjYyxSHyPRPGGo9hwB34yWxzYNtPPGiqXS_dNCpi_zRZwRY4lCGrQ-hYTEWIK1Dm5OlttvC4_eiQ1dv63NiGkLRJ5kJA3bICN0fzCDY-MBqnd1cWn8YVBijVkgtaoascjL9EywDgJdeHnXK0eeOvUxHHhXJVkNqcibn8O4RQdpVU60TSA-uiu675ytIjcBHC6kTv8A8pmkj_4oypPd-F92YIJC741swkYQoeIHj8rE-ThcMUkF7KqC5VORbZTRp8HsZSqgiJcIPaouuxd1-8Rxrid3fXkE6p8bkrysPYoxWEJgh7ZFsRCPDWX-yTeJwFN0PKFP1j0F6YtlLfK5wv-c4F8ZQHA_-yc_gODicy7KmWDZgbTP07e7gEWzw4MFRrndjbDQ=="
+   },
+   "added_member_position": "first",
+   "fetches": [
+    {
+     "keys": [
+      {
+       "kid": "akp-pub-base64url-padded",
+       "kty": "AKP",
+       "alg": "ML-DSA-44",
+       "pub": "unH59k4RuutY-pxvu24U5h8YZD2rSVtHU5qRZsoBmBMcRPgmu9VuNOVdteXi1zNIXjnqJg_GAAxepLqA00Vc3lO0bzRIKu39VFD8Lhuk8l0V-cFEJC-zm7UihxiQMMUEmOFxe3x1ixkKZ0jqmqP3rKryx8tSbtcXyfea64QhT6XNje2SoMP6FViBDxLHBQo2dwjRls0k5a-XSQSu2OTOiHLoaWsLe8pQ5FLNfTDqmkrawDEdZyxr3oSWJAsHQxRjcIiVzZuvwxYy1zl2STiP2vy_fTBaPemkleynQzqPg7oPCyXEE8bjnJbrfWkbNNN8438e6tHPIX4l7zTuzz98YPhLjt_d6EBdT4MldsYe-Y4KLyjaGHcAlTkk9oa5RhRwW89T0z_t1DSO3dvfKLUGXh8gd1BD6Fz5MfgpF5NjoafnQEqDjsAAhrCXY4b-Y3yYJEdX4_dp3dRGdHG_rWcPmgX4JG7lCnser4f8QGnDriqiAzJYEXeS8LzUngg_0bx0lqv_KcyU5IaLISFO0xZSU5mmEPvdSoDnyAcV8pV44qhLtAvd29n0ehG259oRihtljTWeiu9V60a1N2tbZVl5mEqSK-6_xZvNYA1TCdzNctvweH24unV7U3wer9XA9Q6kvJWDVJ4oKaQsKMrCSMlteBJMRxWbGK7ddUq6F7GdQw-3j2M-qdJvVKm9UPjY9rc1lPgol25-oJxTu7nxGlbJUH-4m5pevAN6NyZ6lfhbjWTKlxkrEKZvQXs_Yf6cpXEwpI_ZJeriq1UC1XHIpRkDwdOY9MH3an4RdDl2r9vGl_IwlKPNdh_5aF3jLgn7PCit1FNJAwC8fIncAXgAlgcXIpRXdfJk4bBiO89GGccSyDh2EgXYdpG3XvNgGWy7npuSoNTE7WIyblAk13UQuO4sdCbMIuriCdyfE73mvwj15xgb07RZRQtFGlFTmnFcIdZ90zDrWXDbANntv7KCKwNvoTuv64bY3HiGbj-NQ-U9eMylWVpvr4hrXcES8c9K3PqHWADZC0iIOvlzFv4VBoc_wVflcOrL_SIoaNFCNBAZZq-2v5lAgpJTqVOtqJ_HVraoSfcKy5g45p-qULunXj6Jwq21fobQiKubBKKOZwcJFyJD7F4ACKXOrz-HIvSHMCWW_9dVrRuCpJw0s0aVFbRqopDNhu446nqb4_EDYQM1tTHMozPd_jKxRRD0sH75X8ZoToxFSpLBDbtdWcenxj-zBf6IGWfZnmaetjKEBYJWC7QDQx1A91pJVJCEgieCkoIfTqkeQuePpIyu48g2FG3P1zjRF-kumhUTfSjo5qS0YiZQy0E1BMs6M11EvuxXRsHClLHoy5nLYI2Sj4zjVjYyxSHyPRPGGo9hwB34yWxzYNtPPGiqXS_dNCpi_zRZwRY4lCGrQ-hYTEWIK1Dm5OlttvC4_eiQ1dv63NiGkLRJ5kJA3bICN0fzCDY-MBqnd1cWn8YVBijVkgtaoascjL9EywDgJdeHnXK0eeOvUxHHhXJVkNqcibn8O4RQdpVU60TSA-uiu675ytIjcBHC6kTv8A8pmkj_4oypPd-F92YIJC741swkYQoeIHj8rE-ThcMUkF7KqC5VORbZTRp8HsZSqgiJcIPaouuxd1-8Rxrid3fXkE6p8bkrysPYoxWEJgh7ZFsRCPDWX-yTeJwFN0PKFP1j0F6YtlLfK5wv-c4F8ZQHA_-yc_gODicy7KmWDZgbTP07e7gEWzw4MFRrndjbDQ=="
+      },
+      {
+       "kty": "RSA",
+       "n": "0vx7agoebGcQSuuPiLJXZptN9nndrQmbXEps2aiAFbWhM78LhWx4cbbfAAtVT86zwu1RK7aPFFxuhDR1L6tSoc_BJECPebWKRXjBZCiFV4n3oknjhMstn64tZ_2W-5JsGY4Hc5n9yBXArwl93lqt7_RN5w6Cf0h4QyQ5v-65YGjQR0_FDW2QvzqY368QQMicAtaSqzs8KJZgnYb9c7d0zgdAZHzu6qMQvRL5hajrn1n91CbOpbISD08qNLyrdkt-bFTWhAI4vMQFh6WeZu0fM4lFd2NcRwr3XPksINHaQ-G_xBniIqbw0Ls1jF44-csFCur-kEgU8awapJzKnqDKgw",
+       "e": "AQAB",
+       "alg": "RS256",
+       "kid": "r1"
+      }
+     ]
+    }
+   ],
+   "tokens": [
+    {
+     "name": "rs256-r1-kid",
+     "role": "case",
+     "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InIxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.uxWnYMI6mJqc1t5gv8Yq7rlotvEJxxcFx9jzEU-Hx9A9S4ZbMS7zFfM3G6Q-Khq1nAn7jzHOlDKTsQ_N68EkVF0WtJaHI279e8SabAAWpuwDIfC_uAIfUez-r3vCEdwK7qCCnNtP0I01siRrfY-YE7au8yPn7g16j6ql6TjRP_gjVa0Wt17pxdnmqiqwKYzEntZD8HYFrUiMbZYkc5-1icGm0wF0BgzaV6w8GaaPPaKUmK8dWy8PHdf8rhiTGDRzuj5MM2pkhJxx0j_w0xJMi5B7E_g7Ab8HbKzy-uhI1AsLJT219SZiOSoVaw8yMGRRlASncfuoRFvKnJWGA_Tjaw",
+     "header": {
+      "alg": "RS256",
+      "kid": "r1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Appendix A: header {\"alg\":\"RS256\",\"kid\":\"r1\"}, signed with r1; a consumer that implements RS256 and follows the draft verifies it, wherever the added member is listed.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "rs256-r1-nokid",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.RkVahFaywy_5dpm8TlNlH7MmHd3HWPFtk4ylhQSgj8laz6Lj6rSIaq0r8ifDDLmKti1mhyaFYrRW0sajJ5CeXghe2qtjqJ7XLi6GcmxM5xM_guGMsQWZLzb0MVJcEvq5-ywX4tverkHCClKtwbq7QuC-nkHlMypuq-kEjOKAGHdgiDX3I3pkdQ0zVz2LUlM-iqsPnWDOjrwLRjqFltBbDlKEji9kdQscOhCwofKBnaGMINv-4jyJnaR2Wvoaqjd9tbngM8BSQX0AQXPcar9yHmmRQaENu2bfRdWxYPyqef9EknZHE8ReTqPrsJo5dYaudAIMdbmdp_HZ1aXun-k7Yg",
+     "header": {
+      "alg": "RS256"
+     },
+     "carries_kid": false,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Not in Appendix A. Section 3.3: with no kid, every usable member meeting conditions 2 to 4 is a candidate, and the consumer must not reject the JWS because one candidate failed while others remain untried. A library that rejects a JWS with more than one candidate uses the limit that Section 3.3 allows.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "mldsa44-lenient-member",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJNTC1EU0EtNDQiLCJraWQiOiJha3AtcHViLWJhc2U2NHVybC1wYWRkZWQifQ.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.BeRBmOEKMiCbENQ1oCrD0zacp2J4LcAgqMueZZ7NBFw2YBjb_QBZ-QtKIscajhPvp0VQJ7MpEM_C62LTaxcqhkVyF24IpIZaUoZjo3Op4GEEE7naQTJv5FTCOXfyLF18Qi7gYzLZr2qHC7Rc9Y7HkHmbI6jySfe9DB0xWPKAaaB2JhNJoDSYTNeTw14pgI5KLoPojy8OzfGPJEnW7S2c8NkBlLzMhh0T5MZ9TxSow9w5WkiRm8HIRV-EwsxkVk917Ww9B6Aqmx8ak3WDJLyI9DuLACiRIj3eSjGJIj7J1dhh0fipYwP3BvztkR_t45QJdoR4WAz_5OD1DnjSLBpEWz2TodPHdyOV6E1Od_ietNs9eMZRJGnv4lYmUT_jsbVq6e8WhdAfBnOwAXRwHra-_TpNllNTECVdEd5worXYBLouaRkojnbJb_Jos8DQfno_Lpy7Rwv9BEGxLm7rziun_btnUZ1knCRMMt8mh7zGRy3OgbzMMU2O7QS6_qYp7G9o_kHkrNMz1FzZx8zvNQDVkAvBzzt1qWFJh_d2xt1RsUfBdpaFhbIhd707iQPZ8M9oBEXsMYMZVOgHMB2s0cNaluc3yfZozHEDSqgCgWZnYLDcdTaaxydS9VTBtYIs2ZvVKf12HqaPSW5yiiAZ8SRfveMz2-SqbGJkKFIVmNlujPKTMXGdkN2Cjy6rzsnBIxpLmwWYZ6PvYzk1Nxg_TVywxi1yZvHJDyTHajMnalpEfuEl4emIcxxR3ACZwTsgV_KIc5KmeM2sf4LZ97tChnYGtfrxY8jBbsqbV_xTyX7vOWMDjp0D3T4qWbW70jrNVxn7uxZ6b8maTdvFeAFZDG1CaeAzTM99lvP0CdVTXYIGQMO5twQhZUEpvFA5qwLhZS18-ATlxUwBUzH1iv4dSiBy2kkCls4wWOKNjjLQRjodamJ-gLBb6Jp0Y4Bbukzv70FQdjnVrs0mr2sqXg7hRgw9L8JL4BrGxnBHu_3Hozu0iTg0AUIhVgsdx1H8F1BcPilrPr7XYp3q1ZhUml57FOLPruKxrTByKJ49aCwP129zGrJ0uDwoZoQ9NLTw9v3alZHqELLFGmsihGUmi4t-soJKLMxoOHz-dTDBJgnECGRw6oPCz4jT6atBYixuOmRBLtr-elLKpnhq06nS0349QgdISO3u4NtGxZAe-s7L0ryV4lNYGcOiA4tpzcn018TGr1prNAiBPOk1aDKpeSIictf_0Evtb4WHoxERKAccxidXB9Rl7yhiC_31KdQ2IOrOO4mFIlq_9c5Turif5TNFHmT468UjXpRy22V0TMwnkz1rJsFyQQDWZehlNYyYRdI_BWt6Su6wIi4mKOoP-IPQs_5eqWpplr8aaB5AoXdn2vH77MsbC7N-0GTZutH5Gxhsij8a8nMmHLuy28Egio67mXrUwMa2Ry0xHsiB9smlUiO6PnGeedM3KNdP9Tal5vsLGshyGd3hoBkK0e2LZ8zZpoNG9aGqPQwH2-9HJPZwxSpsCmhgMB0Vr8I5O5j3fIGdvop6fAr9q0Xgi3L8HH8CA3OTlP95Vu7PqmlCyKQChANclB4lIVZYfhuO3dQZEVkoPuvsm-7BgefID90a8U92ivWUzPDcqpO1UVObZotzTfGwbEKxFS0osbQIBjekwPLeauRGSdbDSsUClFVQrMqQA6_BMTDYAqAj99iJzTVG19WAVf4EY1r0qj9bwltLrlckmGMCSEsdJ69Dwb3n5HNYklEuBptA-QJp3ApQHSH4VsGVv2iqXTbo41Xc7AWBDILb0Sq7anmq9CvKcODqnlybsp2RnozTxwlx8peXH-Ej6N5MVr7ATWcH1AoV3iFSn9QebDEUYgIVW1n7FNP4XmzfZu5U0kRxMgyJjHxmUnqGjHh9x7gchzWHGozzAthFQMT2FRbXvJwKcAiPk8ZwCh0q6RtQTldnd3K-g7_i011tK2TXQ_X2-AI_gUNTPwQ2kn2OYv1Af10ZHl-3VghU8OowGodmXypT5CdMzD1UnUYx-eJXSMa0grjkQ1AZAzooQzMOO5XV6pBGBBpJFWDcT6X-O_mwUHXH8Z63cafKpehaoNyf2b0qFraKA1u7CdKtpRAY1Rdx8eqO6yXM_36_m3ztC_ZVznUbb5JV1xk3_3QdqRaJdUb1jM9-me5GPkG9O6ESNiynAtpnAD6fwoi-9bOR2ruWmN5aum6ycCXbXeBQsiVt1ne-E4LMw2jS6TlNOUtGEpmCOIhQGmWjXh0fcSKvsm9NMBtw1Sbz9tRLkmFYbvZo3PmsP8dQ-H780jSOJHL84gwhI2TpS3XyiGy9TUKOYs0J87SShI39ABrgue0uQ5YCdzlCuG5cfcCE5hLFDvyOvQ6JCfefSyb5-pE70kGdBjtczc8FkPU0PPMq9nvkcxIhjpmX3qXeww3VZsU7vBHt4JoeeZ6Q1aI3MeaWfeoLSWDV6FfVDrFJresNF7_bOgnNdZWDR8VuJoM47H6jIEYfi_L7T7u95x6MNXDe8_2U_xcdl_6ZOIa9B-3r_hHgzCfFmib78S2wOv-51tt4nxF5YRVLR54WeCixTDHLmBpmuZN-3FAV1TEkvA5gpGf4W0J3l00JedLtSe79x1E0GGv9jwHBhec7JXxUDXxgMux-yqOz1wMiBP2W1C1OH8YteG0VtR92Oy_tQinP3TZMFKkocioio8yqtHxaBx3SF8unrWVPTfUNVKnzuGMWeBHn8ZhU2JP0QfagdgUylRfbOAgGjLt07fNkc_KywiwbUPeRnrDhbQqzJnh-Oj5KN2JjfseFjTNBnzJygfZ0VhYgYwJ2WnoOEs0pW6jNhBMa8ENSjq37M9BW4R_q-DxNHJVx1q925aaccloJr3VRcBPKUN9-MSMR2XArRPm2zu5aFwwIvZDYETvprKywrODJHCqxFhDHRod0ZsuqrBqtdqPqTWt5WoK6dZUt_1A9cQdbIrBGFetEae7Up9s3WhNxfYYAhMyFEmQ3F7Eyemll7ycITUhQrtgpqXSyBctRsEHSSHmkMhJG2lRECaCYoqbBlmt3evdxqISQ6-a-KHJ0t4JLumgkHKBvS5GDUXLI6ZtD4oi--6WNOqPtJKWv-tCFBUU4inYclUAKEhkpKy5AVGd8gZWWmp2kvsjq7O4VHiMoOkhafIWYp7Le5Q4tLj4_TWt5fYGNueDq7A0OGB1DREhTWImMlbPP09_iAAAAAAAAAAAAAAAAABUjMkM",
+     "header": {
+      "alg": "ML-DSA-44",
+      "kid": "akp-pub-base64url-padded"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "ML-DSA-44"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Not in Appendix A. Section 3.2 item 3 makes the member unusable to a consumer that cannot decode its pub; it no longer says that standard base64 is undecodable. A strict decoder rejects the token; a consumer that implements ML-DSA-44 and decodes this form finds the member usable, and the token, which names it, verifies. The result is reported, not judged.",
+     "condition": "consumer decodes base64url strictly (RFC 7515 Section 2); a consumer whose decoder accepts this form can import the member, which is then a candidate, and the token verifies (only if it also implements ML-DSA-44)",
+     "depends_on": [
+      "strict-base64url",
+      "ML-DSA-44"
+     ],
+     "signed_with": "akp-rfc9964"
+    }
+   ]
+  }
+ ]
+}

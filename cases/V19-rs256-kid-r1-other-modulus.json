@@ -1,0 +1,190 @@
+{
+ "format": "jwk-set-processing-vector/2",
+ "draft": "draft-laxsharma-jose-jwk-set-processing-00",
+ "case": "V19",
+ "id": "V19",
+ "case_text": "RS256, \"kid\" \"r1\", a different modulus (a candidate that fails; \"r1\" is still tried).",
+ "appendix_intro": "Each case starts from a set holding the RS256 key of Appendix A.1 of [RFC7517] with \"kid\" \"r1\" and \"alg\" \"RS256\", which the consumer implements and allows. A case whose set has an added member is run with that member first and last in the \"keys\" array, with the same result. An added member has its own \"kid\" unless the case gives it \"r1\", and an added RSA member has a key other than that of \"r1\". Items are those of Section 3.2 and conditions those of Section 3.3; condition 1 alone excludes every added member without \"kid\" \"r1\", and the item says why a consumer may ignore the member before selection.",
+ "list_intro": "In cases V1 to V19, the token {\"alg\":\"RS256\",\"kid\":\"r1\"} signed with \"r1\" verifies, whether or not the consumer implements the added member's algorithm; V19 tests the SHOULD in Section 3.3:",
+ "case_expected": "verifies",
+ "determinacy": "A second RS256 member with kid 'r1' and a fresh modulus (key r1-alt), parameters as r1's. It is a candidate for the case token and fails, and the consumer must then try r1 (Section 3.3). Listed first, a consumer that stops at the first member with the token's kid fails the case token. Listed last, such a consumer passes the case token but fails the supplementary token, which is signed with r1-alt under kid r1 and which Section 3.3 also expects to verify.",
+ "claims": {
+  "iss": "https://issuer.example",
+  "sub": "jwks-vector",
+  "aud": "https://rp.example",
+  "iat": 1796947200,
+  "exp": 4102444800
+ },
+ "variants": [
+  {
+   "id": "V19-last",
+   "description": "second RS256 member with kid r1 and a different modulus; listed after r1",
+   "property": "rsa-second-r1",
+   "added_member": {
+    "kty": "RSA",
+    "n": "kg58OH_b_bXrYf2qW848LEx1Oo9jSeX-efLozMdaF_wtxP12GPYypxM9Scy_PYC_mMHdQYrN--wANo3qCvH-GT5778EjyiikJQSsH1IbhUqdpZOwg6DbSSsKNZDnBD6G6owfWWPgY7Wm0b_L117RhkK6JW3rmVMonbcNNfPxZGlOeWIvKK1VkHktq0ltmGEvcjZc7feNT2hIK_XbYCHdpSKVMmYD1FQK8AZmb3ne7AyDZOs1pNYY981Db24wf-LxwPqgXLuzo1mmS36sEHEssng3FHwQ_ruZTNXbkKQDu7j8ufGoaKrT9qgS1MlTfdYnYRAlhnER8PHd7zMVQtDmJw",
+    "e": "AQAB",
+    "alg": "RS256",
+    "kid": "r1"
+   },
+   "added_member_position": "last",
+   "fetches": [
+    {
+     "keys": [
+      {
+       "kty": "RSA",
+       "n": "0vx7agoebGcQSuuPiLJXZptN9nndrQmbXEps2aiAFbWhM78LhWx4cbbfAAtVT86zwu1RK7aPFFxuhDR1L6tSoc_BJECPebWKRXjBZCiFV4n3oknjhMstn64tZ_2W-5JsGY4Hc5n9yBXArwl93lqt7_RN5w6Cf0h4QyQ5v-65YGjQR0_FDW2QvzqY368QQMicAtaSqzs8KJZgnYb9c7d0zgdAZHzu6qMQvRL5hajrn1n91CbOpbISD08qNLyrdkt-bFTWhAI4vMQFh6WeZu0fM4lFd2NcRwr3XPksINHaQ-G_xBniIqbw0Ls1jF44-csFCur-kEgU8awapJzKnqDKgw",
+       "e": "AQAB",
+       "alg": "RS256",
+       "kid": "r1"
+      },
+      {
+       "kty": "RSA",
+       "n": "kg58OH_b_bXrYf2qW848LEx1Oo9jSeX-efLozMdaF_wtxP12GPYypxM9Scy_PYC_mMHdQYrN--wANo3qCvH-GT5778EjyiikJQSsH1IbhUqdpZOwg6DbSSsKNZDnBD6G6owfWWPgY7Wm0b_L117RhkK6JW3rmVMonbcNNfPxZGlOeWIvKK1VkHktq0ltmGEvcjZc7feNT2hIK_XbYCHdpSKVMmYD1FQK8AZmb3ne7AyDZOs1pNYY981Db24wf-LxwPqgXLuzo1mmS36sEHEssng3FHwQ_ruZTNXbkKQDu7j8ufGoaKrT9qgS1MlTfdYnYRAlhnER8PHd7zMVQtDmJw",
+       "e": "AQAB",
+       "alg": "RS256",
+       "kid": "r1"
+      }
+     ]
+    }
+   ],
+   "tokens": [
+    {
+     "name": "rs256-r1-kid",
+     "role": "case",
+     "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InIxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.uxWnYMI6mJqc1t5gv8Yq7rlotvEJxxcFx9jzEU-Hx9A9S4ZbMS7zFfM3G6Q-Khq1nAn7jzHOlDKTsQ_N68EkVF0WtJaHI279e8SabAAWpuwDIfC_uAIfUez-r3vCEdwK7qCCnNtP0I01siRrfY-YE7au8yPn7g16j6ql6TjRP_gjVa0Wt17pxdnmqiqwKYzEntZD8HYFrUiMbZYkc5-1icGm0wF0BgzaV6w8GaaPPaKUmK8dWy8PHdf8rhiTGDRzuj5MM2pkhJxx0j_w0xJMi5B7E_g7Ab8HbKzy-uhI1AsLJT219SZiOSoVaw8yMGRRlASncfuoRFvKnJWGA_Tjaw",
+     "header": {
+      "alg": "RS256",
+      "kid": "r1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Appendix A: header {\"alg\":\"RS256\",\"kid\":\"r1\"}, signed with r1; a consumer that implements RS256 and follows the draft verifies it, wherever the added member is listed.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "rs256-r1-nokid",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.RkVahFaywy_5dpm8TlNlH7MmHd3HWPFtk4ylhQSgj8laz6Lj6rSIaq0r8ifDDLmKti1mhyaFYrRW0sajJ5CeXghe2qtjqJ7XLi6GcmxM5xM_guGMsQWZLzb0MVJcEvq5-ywX4tverkHCClKtwbq7QuC-nkHlMypuq-kEjOKAGHdgiDX3I3pkdQ0zVz2LUlM-iqsPnWDOjrwLRjqFltBbDlKEji9kdQscOhCwofKBnaGMINv-4jyJnaR2Wvoaqjd9tbngM8BSQX0AQXPcar9yHmmRQaENu2bfRdWxYPyqef9EknZHE8ReTqPrsJo5dYaudAIMdbmdp_HZ1aXun-k7Yg",
+     "header": {
+      "alg": "RS256"
+     },
+     "carries_kid": false,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Not in Appendix A. Section 3.3: with no kid, every usable member meeting conditions 2 to 4 is a candidate, and the consumer must not reject the JWS because one candidate failed while others remain untried. A library that rejects a JWS with more than one candidate uses the limit that Section 3.3 allows.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "rs256-r1-alt-key",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InIxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.fgu9Zm3-CaET5KU-ZIxJBPfFLU_EyJxTUg0_kY_LrJugDhVr74gb0wamSUdUWTBnW03OznbEM2-xhSqbm9pBa7jWJ99Sq1jqZ7uxVxwLyBXlp8vXxKTTmDKu6zgozdKO1T_g4CQYh5-iW5Uw6wzaXCTNT6SSAZGDMSHj7EtaQ1txEywl3Jp8MbQj4ghoWcGwZT0SZn41wo_0ui3R62wcGF7OmdaibrB5myNPLiqfrrT61zTW_uqF5aneUlm0Y5DLGZkAcoacgC4H_mqv_sGEpBd68trKafIHycYgaIqklwxdcuU5h3UImrhOpXF90AAlXw6tSgZnu-MsUVP18mBcwQ",
+     "header": {
+      "alg": "RS256",
+      "kid": "r1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Not in Appendix A. Header {\"alg\":\"RS256\",\"kid\":\"r1\"} signed with r1-alt. Both members with kid r1 are candidates; Section 3.3 forbids rejecting the JWS while a candidate remains untried, so it verifies with the r1-alt member, whether that member is listed first or last.",
+     "signed_with": "r1-alt"
+    }
+   ]
+  },
+  {
+   "id": "V19-first",
+   "description": "second RS256 member with kid r1 and a different modulus; listed before r1",
+   "property": "rsa-second-r1",
+   "added_member": {
+    "kty": "RSA",
+    "n": "kg58OH_b_bXrYf2qW848LEx1Oo9jSeX-efLozMdaF_wtxP12GPYypxM9Scy_PYC_mMHdQYrN--wANo3qCvH-GT5778EjyiikJQSsH1IbhUqdpZOwg6DbSSsKNZDnBD6G6owfWWPgY7Wm0b_L117RhkK6JW3rmVMonbcNNfPxZGlOeWIvKK1VkHktq0ltmGEvcjZc7feNT2hIK_XbYCHdpSKVMmYD1FQK8AZmb3ne7AyDZOs1pNYY981Db24wf-LxwPqgXLuzo1mmS36sEHEssng3FHwQ_ruZTNXbkKQDu7j8ufGoaKrT9qgS1MlTfdYnYRAlhnER8PHd7zMVQtDmJw",
+    "e": "AQAB",
+    "alg": "RS256",
+    "kid": "r1"
+   },
+   "added_member_position": "first",
+   "fetches": [
+    {
+     "keys": [
+      {
+       "kty": "RSA",
+       "n": "kg58OH_b_bXrYf2qW848LEx1Oo9jSeX-efLozMdaF_wtxP12GPYypxM9Scy_PYC_mMHdQYrN--wANo3qCvH-GT5778EjyiikJQSsH1IbhUqdpZOwg6DbSSsKNZDnBD6G6owfWWPgY7Wm0b_L117RhkK6JW3rmVMonbcNNfPxZGlOeWIvKK1VkHktq0ltmGEvcjZc7feNT2hIK_XbYCHdpSKVMmYD1FQK8AZmb3ne7AyDZOs1pNYY981Db24wf-LxwPqgXLuzo1mmS36sEHEssng3FHwQ_ruZTNXbkKQDu7j8ufGoaKrT9qgS1MlTfdYnYRAlhnER8PHd7zMVQtDmJw",
+       "e": "AQAB",
+       "alg": "RS256",
+       "kid": "r1"
+      },
+      {
+       "kty": "RSA",
+       "n": "0vx7agoebGcQSuuPiLJXZptN9nndrQmbXEps2aiAFbWhM78LhWx4cbbfAAtVT86zwu1RK7aPFFxuhDR1L6tSoc_BJECPebWKRXjBZCiFV4n3oknjhMstn64tZ_2W-5JsGY4Hc5n9yBXArwl93lqt7_RN5w6Cf0h4QyQ5v-65YGjQR0_FDW2QvzqY368QQMicAtaSqzs8KJZgnYb9c7d0zgdAZHzu6qMQvRL5hajrn1n91CbOpbISD08qNLyrdkt-bFTWhAI4vMQFh6WeZu0fM4lFd2NcRwr3XPksINHaQ-G_xBniIqbw0Ls1jF44-csFCur-kEgU8awapJzKnqDKgw",
+       "e": "AQAB",
+       "alg": "RS256",
+       "kid": "r1"
+      }
+     ]
+    }
+   ],
+   "tokens": [
+    {
+     "name": "rs256-r1-kid",
+     "role": "case",
+     "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InIxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.uxWnYMI6mJqc1t5gv8Yq7rlotvEJxxcFx9jzEU-Hx9A9S4ZbMS7zFfM3G6Q-Khq1nAn7jzHOlDKTsQ_N68EkVF0WtJaHI279e8SabAAWpuwDIfC_uAIfUez-r3vCEdwK7qCCnNtP0I01siRrfY-YE7au8yPn7g16j6ql6TjRP_gjVa0Wt17pxdnmqiqwKYzEntZD8HYFrUiMbZYkc5-1icGm0wF0BgzaV6w8GaaPPaKUmK8dWy8PHdf8rhiTGDRzuj5MM2pkhJxx0j_w0xJMi5B7E_g7Ab8HbKzy-uhI1AsLJT219SZiOSoVaw8yMGRRlASncfuoRFvKnJWGA_Tjaw",
+     "header": {
+      "alg": "RS256",
+      "kid": "r1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Appendix A: header {\"alg\":\"RS256\",\"kid\":\"r1\"}, signed with r1; a consumer that implements RS256 and follows the draft verifies it, wherever the added member is listed.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "rs256-r1-nokid",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.RkVahFaywy_5dpm8TlNlH7MmHd3HWPFtk4ylhQSgj8laz6Lj6rSIaq0r8ifDDLmKti1mhyaFYrRW0sajJ5CeXghe2qtjqJ7XLi6GcmxM5xM_guGMsQWZLzb0MVJcEvq5-ywX4tverkHCClKtwbq7QuC-nkHlMypuq-kEjOKAGHdgiDX3I3pkdQ0zVz2LUlM-iqsPnWDOjrwLRjqFltBbDlKEji9kdQscOhCwofKBnaGMINv-4jyJnaR2Wvoaqjd9tbngM8BSQX0AQXPcar9yHmmRQaENu2bfRdWxYPyqef9EknZHE8ReTqPrsJo5dYaudAIMdbmdp_HZ1aXun-k7Yg",
+     "header": {
+      "alg": "RS256"
+     },
+     "carries_kid": false,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Not in Appendix A. Section 3.3: with no kid, every usable member meeting conditions 2 to 4 is a candidate, and the consumer must not reject the JWS because one candidate failed while others remain untried. A library that rejects a JWS with more than one candidate uses the limit that Section 3.3 allows.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "rs256-r1-alt-key",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InIxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.fgu9Zm3-CaET5KU-ZIxJBPfFLU_EyJxTUg0_kY_LrJugDhVr74gb0wamSUdUWTBnW03OznbEM2-xhSqbm9pBa7jWJ99Sq1jqZ7uxVxwLyBXlp8vXxKTTmDKu6zgozdKO1T_g4CQYh5-iW5Uw6wzaXCTNT6SSAZGDMSHj7EtaQ1txEywl3Jp8MbQj4ghoWcGwZT0SZn41wo_0ui3R62wcGF7OmdaibrB5myNPLiqfrrT61zTW_uqF5aneUlm0Y5DLGZkAcoacgC4H_mqv_sGEpBd68trKafIHycYgaIqklwxdcuU5h3UImrhOpXF90AAlXw6tSgZnu-MsUVP18mBcwQ",
+     "header": {
+      "alg": "RS256",
+      "kid": "r1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Not in Appendix A. Header {\"alg\":\"RS256\",\"kid\":\"r1\"} signed with r1-alt. Both members with kid r1 are candidates; Section 3.3 forbids rejecting the JWS while a candidate remains untried, so it verifies with the r1-alt member, whether that member is listed first or last.",
+     "signed_with": "r1-alt"
+    }
+   ]
+  }
+ ]
+}

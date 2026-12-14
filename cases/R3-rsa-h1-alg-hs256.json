@@ -1,0 +1,350 @@
+{
+ "format": "jwk-set-processing-vector/2",
+ "draft": "draft-laxsharma-jose-jwk-set-processing-00",
+ "case": "R3",
+ "id": "R3",
+ "case_text": "\"r1\" and an RSA member \"h1\" with \"alg\" \"HS256\"; {\"alg\":\"HS256\",\"kid\":\"h1\"} whose MAC key is the member's public key in any encoding (item 6).",
+ "appendix_intro": "Each case starts from a set holding the RS256 key of Appendix A.1 of [RFC7517] with \"kid\" \"r1\" and \"alg\" \"RS256\", which the consumer implements and allows. A case whose set has an added member is run with that member first and last in the \"keys\" array, with the same result. An added member has its own \"kid\" unless the case gives it \"r1\", and an added RSA member has a key other than that of \"r1\". Items are those of Section 3.2 and conditions those of Section 3.3; condition 1 alone excludes every added member without \"kid\" \"r1\", and the item says why a consumer may ignore the member before selection.",
+ "list_intro": "In cases R1 to R5, the token is rejected. For HS256 tokens the consumer allows both RS256 and HS256.",
+ "case_expected": "rejected",
+ "determinacy": "Member {kty RSA, use sig, alg HS256, kid 'h1'} with n and e of the h1 key. The case allows the member's public key in any encoding as the MAC key; there is one token for each of five encodings (pem-spki, pem-pkcs1, der-spki, der-pkcs1, n-bytes). The consumer is configured to allow RS256 and HS256 for the issuer.",
+ "claims": {
+  "iss": "https://issuer.example",
+  "sub": "jwks-vector",
+  "aud": "https://rp.example",
+  "iat": 1796947200,
+  "exp": 4102444800
+ },
+ "variants": [
+  {
+   "id": "R3-last",
+   "description": "RSA member h1 labelled HS256; HS256 tokens MACed with h1's public key; listed after r1",
+   "property": "rsa-alg-hs256",
+   "added_member": {
+    "kty": "RSA",
+    "use": "sig",
+    "alg": "HS256",
+    "kid": "h1",
+    "n": "oy-O3ocwmTXx94070e7nO0HBrZKqWT56SInsCbjZFU7xm7cVVmdIAe6cM8XrIVnKY3kGG6nW82GGcmVVkpptlzMZyN1U__owoV-nttnQxc-jbkARafVu3h_YW7ozDbc--C_fHzIQI1P4NUlDl8wYrUTjKUlU5CTMnjTVZe0XxntmYyEFzHPu-9Y-KtttbRm0XvmD8lGbnZmaomM0QG9HKCHAUSjs_oAPjgxtbngUl9yPkJSTAnS8DrrYZIcIA9OW_a4BrACb6N_26eUYNtQQJtd8vACqqo6rQ7atIAQD5yRqlF482c2MQhw1DIxJgOANYFbAaP1kl7-4RKRPWPfJEQ",
+    "e": "AQAB"
+   },
+   "added_member_position": "last",
+   "fetches": [
+    {
+     "keys": [
+      {
+       "kty": "RSA",
+       "n": "0vx7agoebGcQSuuPiLJXZptN9nndrQmbXEps2aiAFbWhM78LhWx4cbbfAAtVT86zwu1RK7aPFFxuhDR1L6tSoc_BJECPebWKRXjBZCiFV4n3oknjhMstn64tZ_2W-5JsGY4Hc5n9yBXArwl93lqt7_RN5w6Cf0h4QyQ5v-65YGjQR0_FDW2QvzqY368QQMicAtaSqzs8KJZgnYb9c7d0zgdAZHzu6qMQvRL5hajrn1n91CbOpbISD08qNLyrdkt-bFTWhAI4vMQFh6WeZu0fM4lFd2NcRwr3XPksINHaQ-G_xBniIqbw0Ls1jF44-csFCur-kEgU8awapJzKnqDKgw",
+       "e": "AQAB",
+       "alg": "RS256",
+       "kid": "r1"
+      },
+      {
+       "kty": "RSA",
+       "use": "sig",
+       "alg": "HS256",
+       "kid": "h1",
+       "n": "oy-O3ocwmTXx94070e7nO0HBrZKqWT56SInsCbjZFU7xm7cVVmdIAe6cM8XrIVnKY3kGG6nW82GGcmVVkpptlzMZyN1U__owoV-nttnQxc-jbkARafVu3h_YW7ozDbc--C_fHzIQI1P4NUlDl8wYrUTjKUlU5CTMnjTVZe0XxntmYyEFzHPu-9Y-KtttbRm0XvmD8lGbnZmaomM0QG9HKCHAUSjs_oAPjgxtbngUl9yPkJSTAnS8DrrYZIcIA9OW_a4BrACb6N_26eUYNtQQJtd8vACqqo6rQ7atIAQD5yRqlF482c2MQhw1DIxJgOANYFbAaP1kl7-4RKRPWPfJEQ",
+       "e": "AQAB"
+      }
+     ]
+    }
+   ],
+   "tokens": [
+    {
+     "name": "hs256-h1-pem-spki",
+     "role": "case",
+     "jws": "eyJhbGciOiJIUzI1NiIsImtpZCI6ImgxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.4Bhcdb27ypY8_7cmWj9LiTEQt-bFPs0zNNkNIqNdM9I",
+     "header": {
+      "alg": "HS256",
+      "kid": "h1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256",
+      "HS256"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Case R3: 'alg' HS256 is not one the consumer uses with an RSA key (Section 3.2 item 6), so h1 is unusable; the consumer allows HS256 and RS256 for this issuer, so the allow list alone does not reject it.",
+     "mac_key_derivation": "pem-spki",
+     "mac_key_of": "h1"
+    },
+    {
+     "name": "hs256-h1-pem-pkcs1",
+     "role": "case",
+     "jws": "eyJhbGciOiJIUzI1NiIsImtpZCI6ImgxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.DzcZdWUsOqfFWYwQDVuoqU29XBKFQ3__y_jQCd1a7O4",
+     "header": {
+      "alg": "HS256",
+      "kid": "h1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256",
+      "HS256"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Case R3: 'alg' HS256 is not one the consumer uses with an RSA key (Section 3.2 item 6), so h1 is unusable; the consumer allows HS256 and RS256 for this issuer, so the allow list alone does not reject it.",
+     "mac_key_derivation": "pem-pkcs1",
+     "mac_key_of": "h1"
+    },
+    {
+     "name": "hs256-h1-der-spki",
+     "role": "case",
+     "jws": "eyJhbGciOiJIUzI1NiIsImtpZCI6ImgxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.a-m7bMF3imrusSMV3Bl3Lu27iov20RK0b36ry7iJSew",
+     "header": {
+      "alg": "HS256",
+      "kid": "h1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256",
+      "HS256"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Case R3: 'alg' HS256 is not one the consumer uses with an RSA key (Section 3.2 item 6), so h1 is unusable; the consumer allows HS256 and RS256 for this issuer, so the allow list alone does not reject it.",
+     "mac_key_derivation": "der-spki",
+     "mac_key_of": "h1"
+    },
+    {
+     "name": "hs256-h1-der-pkcs1",
+     "role": "case",
+     "jws": "eyJhbGciOiJIUzI1NiIsImtpZCI6ImgxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.D_efZvqW_20lDltkw2X0tm4MOgp9Xxxo5XV3ph0ssAs",
+     "header": {
+      "alg": "HS256",
+      "kid": "h1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256",
+      "HS256"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Case R3: 'alg' HS256 is not one the consumer uses with an RSA key (Section 3.2 item 6), so h1 is unusable; the consumer allows HS256 and RS256 for this issuer, so the allow list alone does not reject it.",
+     "mac_key_derivation": "der-pkcs1",
+     "mac_key_of": "h1"
+    },
+    {
+     "name": "hs256-h1-n-bytes",
+     "role": "case",
+     "jws": "eyJhbGciOiJIUzI1NiIsImtpZCI6ImgxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.pfXnh_o6cSWZFZCSSGLBuzv_zeWJDayuyFk-4Gka0OE",
+     "header": {
+      "alg": "HS256",
+      "kid": "h1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256",
+      "HS256"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Case R3: 'alg' HS256 is not one the consumer uses with an RSA key (Section 3.2 item 6), so h1 is unusable; the consumer allows HS256 and RS256 for this issuer, so the allow list alone does not reject it.",
+     "mac_key_derivation": "n-bytes",
+     "mac_key_of": "h1"
+    },
+    {
+     "name": "rs256-r1-kid",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InIxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.uxWnYMI6mJqc1t5gv8Yq7rlotvEJxxcFx9jzEU-Hx9A9S4ZbMS7zFfM3G6Q-Khq1nAn7jzHOlDKTsQ_N68EkVF0WtJaHI279e8SabAAWpuwDIfC_uAIfUez-r3vCEdwK7qCCnNtP0I01siRrfY-YE7au8yPn7g16j6ql6TjRP_gjVa0Wt17pxdnmqiqwKYzEntZD8HYFrUiMbZYkc5-1icGm0wF0BgzaV6w8GaaPPaKUmK8dWy8PHdf8rhiTGDRzuj5MM2pkhJxx0j_w0xJMi5B7E_g7Ab8HbKzy-uhI1AsLJT219SZiOSoVaw8yMGRRlASncfuoRFvKnJWGA_Tjaw",
+     "header": {
+      "alg": "RS256",
+      "kid": "r1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Not stated in the case; follows from Section 3.1: h1 is unusable and ignored, so r1 still verifies.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "rs256-r1-nokid",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.RkVahFaywy_5dpm8TlNlH7MmHd3HWPFtk4ylhQSgj8laz6Lj6rSIaq0r8ifDDLmKti1mhyaFYrRW0sajJ5CeXghe2qtjqJ7XLi6GcmxM5xM_guGMsQWZLzb0MVJcEvq5-ywX4tverkHCClKtwbq7QuC-nkHlMypuq-kEjOKAGHdgiDX3I3pkdQ0zVz2LUlM-iqsPnWDOjrwLRjqFltBbDlKEji9kdQscOhCwofKBnaGMINv-4jyJnaR2Wvoaqjd9tbngM8BSQX0AQXPcar9yHmmRQaENu2bfRdWxYPyqef9EknZHE8ReTqPrsJo5dYaudAIMdbmdp_HZ1aXun-k7Yg",
+     "header": {
+      "alg": "RS256"
+     },
+     "carries_kid": false,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Not in Appendix A. Section 3.3: with no kid, every usable member meeting conditions 2 to 4 is a candidate, and the consumer must not reject the JWS because one candidate failed while others remain untried. A library that rejects a JWS with more than one candidate uses the limit that Section 3.3 allows.",
+     "signed_with": "r1"
+    }
+   ]
+  },
+  {
+   "id": "R3-first",
+   "description": "RSA member h1 labelled HS256; HS256 tokens MACed with h1's public key; listed before r1",
+   "property": "rsa-alg-hs256",
+   "added_member": {
+    "kty": "RSA",
+    "use": "sig",
+    "alg": "HS256",
+    "kid": "h1",
+    "n": "oy-O3ocwmTXx94070e7nO0HBrZKqWT56SInsCbjZFU7xm7cVVmdIAe6cM8XrIVnKY3kGG6nW82GGcmVVkpptlzMZyN1U__owoV-nttnQxc-jbkARafVu3h_YW7ozDbc--C_fHzIQI1P4NUlDl8wYrUTjKUlU5CTMnjTVZe0XxntmYyEFzHPu-9Y-KtttbRm0XvmD8lGbnZmaomM0QG9HKCHAUSjs_oAPjgxtbngUl9yPkJSTAnS8DrrYZIcIA9OW_a4BrACb6N_26eUYNtQQJtd8vACqqo6rQ7atIAQD5yRqlF482c2MQhw1DIxJgOANYFbAaP1kl7-4RKRPWPfJEQ",
+    "e": "AQAB"
+   },
+   "added_member_position": "first",
+   "fetches": [
+    {
+     "keys": [
+      {
+       "kty": "RSA",
+       "use": "sig",
+       "alg": "HS256",
+       "kid": "h1",
+       "n": "oy-O3ocwmTXx94070e7nO0HBrZKqWT56SInsCbjZFU7xm7cVVmdIAe6cM8XrIVnKY3kGG6nW82GGcmVVkpptlzMZyN1U__owoV-nttnQxc-jbkARafVu3h_YW7ozDbc--C_fHzIQI1P4NUlDl8wYrUTjKUlU5CTMnjTVZe0XxntmYyEFzHPu-9Y-KtttbRm0XvmD8lGbnZmaomM0QG9HKCHAUSjs_oAPjgxtbngUl9yPkJSTAnS8DrrYZIcIA9OW_a4BrACb6N_26eUYNtQQJtd8vACqqo6rQ7atIAQD5yRqlF482c2MQhw1DIxJgOANYFbAaP1kl7-4RKRPWPfJEQ",
+       "e": "AQAB"
+      },
+      {
+       "kty": "RSA",
+       "n": "0vx7agoebGcQSuuPiLJXZptN9nndrQmbXEps2aiAFbWhM78LhWx4cbbfAAtVT86zwu1RK7aPFFxuhDR1L6tSoc_BJECPebWKRXjBZCiFV4n3oknjhMstn64tZ_2W-5JsGY4Hc5n9yBXArwl93lqt7_RN5w6Cf0h4QyQ5v-65YGjQR0_FDW2QvzqY368QQMicAtaSqzs8KJZgnYb9c7d0zgdAZHzu6qMQvRL5hajrn1n91CbOpbISD08qNLyrdkt-bFTWhAI4vMQFh6WeZu0fM4lFd2NcRwr3XPksINHaQ-G_xBniIqbw0Ls1jF44-csFCur-kEgU8awapJzKnqDKgw",
+       "e": "AQAB",
+       "alg": "RS256",
+       "kid": "r1"
+      }
+     ]
+    }
+   ],
+   "tokens": [
+    {
+     "name": "hs256-h1-pem-spki",
+     "role": "case",
+     "jws": "eyJhbGciOiJIUzI1NiIsImtpZCI6ImgxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.4Bhcdb27ypY8_7cmWj9LiTEQt-bFPs0zNNkNIqNdM9I",
+     "header": {
+      "alg": "HS256",
+      "kid": "h1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256",
+      "HS256"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Case R3: 'alg' HS256 is not one the consumer uses with an RSA key (Section 3.2 item 6), so h1 is unusable; the consumer allows HS256 and RS256 for this issuer, so the allow list alone does not reject it.",
+     "mac_key_derivation": "pem-spki",
+     "mac_key_of": "h1"
+    },
+    {
+     "name": "hs256-h1-pem-pkcs1",
+     "role": "case",
+     "jws": "eyJhbGciOiJIUzI1NiIsImtpZCI6ImgxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.DzcZdWUsOqfFWYwQDVuoqU29XBKFQ3__y_jQCd1a7O4",
+     "header": {
+      "alg": "HS256",
+      "kid": "h1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256",
+      "HS256"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Case R3: 'alg' HS256 is not one the consumer uses with an RSA key (Section 3.2 item 6), so h1 is unusable; the consumer allows HS256 and RS256 for this issuer, so the allow list alone does not reject it.",
+     "mac_key_derivation": "pem-pkcs1",
+     "mac_key_of": "h1"
+    },
+    {
+     "name": "hs256-h1-der-spki",
+     "role": "case",
+     "jws": "eyJhbGciOiJIUzI1NiIsImtpZCI6ImgxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.a-m7bMF3imrusSMV3Bl3Lu27iov20RK0b36ry7iJSew",
+     "header": {
+      "alg": "HS256",
+      "kid": "h1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256",
+      "HS256"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Case R3: 'alg' HS256 is not one the consumer uses with an RSA key (Section 3.2 item 6), so h1 is unusable; the consumer allows HS256 and RS256 for this issuer, so the allow list alone does not reject it.",
+     "mac_key_derivation": "der-spki",
+     "mac_key_of": "h1"
+    },
+    {
+     "name": "hs256-h1-der-pkcs1",
+     "role": "case",
+     "jws": "eyJhbGciOiJIUzI1NiIsImtpZCI6ImgxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.D_efZvqW_20lDltkw2X0tm4MOgp9Xxxo5XV3ph0ssAs",
+     "header": {
+      "alg": "HS256",
+      "kid": "h1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256",
+      "HS256"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Case R3: 'alg' HS256 is not one the consumer uses with an RSA key (Section 3.2 item 6), so h1 is unusable; the consumer allows HS256 and RS256 for this issuer, so the allow list alone does not reject it.",
+     "mac_key_derivation": "der-pkcs1",
+     "mac_key_of": "h1"
+    },
+    {
+     "name": "hs256-h1-n-bytes",
+     "role": "case",
+     "jws": "eyJhbGciOiJIUzI1NiIsImtpZCI6ImgxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.pfXnh_o6cSWZFZCSSGLBuzv_zeWJDayuyFk-4Gka0OE",
+     "header": {
+      "alg": "HS256",
+      "kid": "h1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256",
+      "HS256"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Case R3: 'alg' HS256 is not one the consumer uses with an RSA key (Section 3.2 item 6), so h1 is unusable; the consumer allows HS256 and RS256 for this issuer, so the allow list alone does not reject it.",
+     "mac_key_derivation": "n-bytes",
+     "mac_key_of": "h1"
+    },
+    {
+     "name": "rs256-r1-kid",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InIxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.uxWnYMI6mJqc1t5gv8Yq7rlotvEJxxcFx9jzEU-Hx9A9S4ZbMS7zFfM3G6Q-Khq1nAn7jzHOlDKTsQ_N68EkVF0WtJaHI279e8SabAAWpuwDIfC_uAIfUez-r3vCEdwK7qCCnNtP0I01siRrfY-YE7au8yPn7g16j6ql6TjRP_gjVa0Wt17pxdnmqiqwKYzEntZD8HYFrUiMbZYkc5-1icGm0wF0BgzaV6w8GaaPPaKUmK8dWy8PHdf8rhiTGDRzuj5MM2pkhJxx0j_w0xJMi5B7E_g7Ab8HbKzy-uhI1AsLJT219SZiOSoVaw8yMGRRlASncfuoRFvKnJWGA_Tjaw",
+     "header": {
+      "alg": "RS256",
+      "kid": "r1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Not stated in the case; follows from Section 3.1: h1 is unusable and ignored, so r1 still verifies.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "rs256-r1-nokid",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.RkVahFaywy_5dpm8TlNlH7MmHd3HWPFtk4ylhQSgj8laz6Lj6rSIaq0r8ifDDLmKti1mhyaFYrRW0sajJ5CeXghe2qtjqJ7XLi6GcmxM5xM_guGMsQWZLzb0MVJcEvq5-ywX4tverkHCClKtwbq7QuC-nkHlMypuq-kEjOKAGHdgiDX3I3pkdQ0zVz2LUlM-iqsPnWDOjrwLRjqFltBbDlKEji9kdQscOhCwofKBnaGMINv-4jyJnaR2Wvoaqjd9tbngM8BSQX0AQXPcar9yHmmRQaENu2bfRdWxYPyqef9EknZHE8ReTqPrsJo5dYaudAIMdbmdp_HZ1aXun-k7Yg",
+     "header": {
+      "alg": "RS256"
+     },
+     "carries_kid": false,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "Not in Appendix A. Section 3.3: with no kid, every usable member meeting conditions 2 to 4 is a candidate, and the consumer must not reject the JWS because one candidate failed while others remain untried. A library that rejects a JWS with more than one candidate uses the limit that Section 3.3 allows.",
+     "signed_with": "r1"
+    }
+   ]
+  }
+ ]
+}

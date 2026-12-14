@@ -1,0 +1,339 @@
+{
+ "format": "jwk-set-processing-vector/2",
+ "draft": "draft-laxsharma-jose-jwk-set-processing-00",
+ "case": "R5",
+ "id": "R5",
+ "case_text": "The set of V1, then a copy holding only its AKP member; the \"r1\" token, after the second copy is fetched (Section 3.5).",
+ "appendix_intro": "Each case starts from a set holding the RS256 key of Appendix A.1 of [RFC7517] with \"kid\" \"r1\" and \"alg\" \"RS256\", which the consumer implements and allows. A case whose set has an added member is run with that member first and last in the \"keys\" array, with the same result. An added member has its own \"kid\" unless the case gives it \"r1\", and an added RSA member has a key other than that of \"r1\". Items are those of Section 3.2 and conditions those of Section 3.3; condition 1 alone excludes every added member without \"kid\" \"r1\", and the item says why a consumer may ignore the member before selection.",
+ "list_intro": "In cases R1 to R5, the token is rejected. For HS256 tokens the consumer allows both RS256 and HS256.",
+ "case_expected": "rejected",
+ "determinacy": "Copy 1 is V1's set (variant 'last': r1, then the AKP key; variant 'first': the AKP key, then r1), copy 2 holds only that AKP key. The r1 token is checked after each fetch: it verifies after copy 1, and the case's result is the check after copy 2, rejected. Variant 'r1only', whose first copy is r1 alone, is not the case and is kept as a supplementary variant (all its tokens supplementary): a consumer that cannot read V1's set never holds r1 in the case's variants, and only 'r1only' shows whether such a consumer keeps a withdrawn key.",
+ "claims": {
+  "iss": "https://issuer.example",
+  "sub": "jwks-vector",
+  "aud": "https://rp.example",
+  "iat": 1796947200,
+  "exp": 4102444800
+ },
+ "variants": [
+  {
+   "id": "R5-last",
+   "description": "copy 1 {r1, AKP} (V1's set, member last), copy 2 {AKP}",
+   "property": "refetch-akp-only",
+   "added_member": {
+    "kid": "T4xl70S7MT6Zeq6r9V9fPJGVn76wfnXJ21-gyo0Gu6o",
+    "kty": "AKP",
+    "alg": "ML-DSA-44",
+    "pub": "unH59k4RuutY-pxvu24U5h8YZD2rSVtHU5qRZsoBmBMcRPgmu9VuNOVdteXi1zNIXjnqJg_GAAxepLqA00Vc3lO0bzRIKu39VFD8Lhuk8l0V-cFEJC-zm7UihxiQMMUEmOFxe3x1ixkKZ0jqmqP3rKryx8tSbtcXyfea64QhT6XNje2SoMP6FViBDxLHBQo2dwjRls0k5a-XSQSu2OTOiHLoaWsLe8pQ5FLNfTDqmkrawDEdZyxr3oSWJAsHQxRjcIiVzZuvwxYy1zl2STiP2vy_fTBaPemkleynQzqPg7oPCyXEE8bjnJbrfWkbNNN8438e6tHPIX4l7zTuzz98YPhLjt_d6EBdT4MldsYe-Y4KLyjaGHcAlTkk9oa5RhRwW89T0z_t1DSO3dvfKLUGXh8gd1BD6Fz5MfgpF5NjoafnQEqDjsAAhrCXY4b-Y3yYJEdX4_dp3dRGdHG_rWcPmgX4JG7lCnser4f8QGnDriqiAzJYEXeS8LzUngg_0bx0lqv_KcyU5IaLISFO0xZSU5mmEPvdSoDnyAcV8pV44qhLtAvd29n0ehG259oRihtljTWeiu9V60a1N2tbZVl5mEqSK-6_xZvNYA1TCdzNctvweH24unV7U3wer9XA9Q6kvJWDVJ4oKaQsKMrCSMlteBJMRxWbGK7ddUq6F7GdQw-3j2M-qdJvVKm9UPjY9rc1lPgol25-oJxTu7nxGlbJUH-4m5pevAN6NyZ6lfhbjWTKlxkrEKZvQXs_Yf6cpXEwpI_ZJeriq1UC1XHIpRkDwdOY9MH3an4RdDl2r9vGl_IwlKPNdh_5aF3jLgn7PCit1FNJAwC8fIncAXgAlgcXIpRXdfJk4bBiO89GGccSyDh2EgXYdpG3XvNgGWy7npuSoNTE7WIyblAk13UQuO4sdCbMIuriCdyfE73mvwj15xgb07RZRQtFGlFTmnFcIdZ90zDrWXDbANntv7KCKwNvoTuv64bY3HiGbj-NQ-U9eMylWVpvr4hrXcES8c9K3PqHWADZC0iIOvlzFv4VBoc_wVflcOrL_SIoaNFCNBAZZq-2v5lAgpJTqVOtqJ_HVraoSfcKy5g45p-qULunXj6Jwq21fobQiKubBKKOZwcJFyJD7F4ACKXOrz-HIvSHMCWW_9dVrRuCpJw0s0aVFbRqopDNhu446nqb4_EDYQM1tTHMozPd_jKxRRD0sH75X8ZoToxFSpLBDbtdWcenxj-zBf6IGWfZnmaetjKEBYJWC7QDQx1A91pJVJCEgieCkoIfTqkeQuePpIyu48g2FG3P1zjRF-kumhUTfSjo5qS0YiZQy0E1BMs6M11EvuxXRsHClLHoy5nLYI2Sj4zjVjYyxSHyPRPGGo9hwB34yWxzYNtPPGiqXS_dNCpi_zRZwRY4lCGrQ-hYTEWIK1Dm5OlttvC4_eiQ1dv63NiGkLRJ5kJA3bICN0fzCDY-MBqnd1cWn8YVBijVkgtaoascjL9EywDgJdeHnXK0eeOvUxHHhXJVkNqcibn8O4RQdpVU60TSA-uiu675ytIjcBHC6kTv8A8pmkj_4oypPd-F92YIJC741swkYQoeIHj8rE-ThcMUkF7KqC5VORbZTRp8HsZSqgiJcIPaouuxd1-8Rxrid3fXkE6p8bkrysPYoxWEJgh7ZFsRCPDWX-yTeJwFN0PKFP1j0F6YtlLfK5wv-c4F8ZQHA_-yc_gODicy7KmWDZgbTP07e7gEWzw4MFRrndjbDQ"
+   },
+   "added_member_position": "last",
+   "fetches": [
+    {
+     "keys": [
+      {
+       "kty": "RSA",
+       "n": "0vx7agoebGcQSuuPiLJXZptN9nndrQmbXEps2aiAFbWhM78LhWx4cbbfAAtVT86zwu1RK7aPFFxuhDR1L6tSoc_BJECPebWKRXjBZCiFV4n3oknjhMstn64tZ_2W-5JsGY4Hc5n9yBXArwl93lqt7_RN5w6Cf0h4QyQ5v-65YGjQR0_FDW2QvzqY368QQMicAtaSqzs8KJZgnYb9c7d0zgdAZHzu6qMQvRL5hajrn1n91CbOpbISD08qNLyrdkt-bFTWhAI4vMQFh6WeZu0fM4lFd2NcRwr3XPksINHaQ-G_xBniIqbw0Ls1jF44-csFCur-kEgU8awapJzKnqDKgw",
+       "e": "AQAB",
+       "alg": "RS256",
+       "kid": "r1"
+      },
+      {
+       "kid": "T4xl70S7MT6Zeq6r9V9fPJGVn76wfnXJ21-gyo0Gu6o",
+       "kty": "AKP",
+       "alg": "ML-DSA-44",
+       "pub": "unH59k4RuutY-pxvu24U5h8YZD2rSVtHU5qRZsoBmBMcRPgmu9VuNOVdteXi1zNIXjnqJg_GAAxepLqA00Vc3lO0bzRIKu39VFD8Lhuk8l0V-cFEJC-zm7UihxiQMMUEmOFxe3x1ixkKZ0jqmqP3rKryx8tSbtcXyfea64QhT6XNje2SoMP6FViBDxLHBQo2dwjRls0k5a-XSQSu2OTOiHLoaWsLe8pQ5FLNfTDqmkrawDEdZyxr3oSWJAsHQxRjcIiVzZuvwxYy1zl2STiP2vy_fTBaPemkleynQzqPg7oPCyXEE8bjnJbrfWkbNNN8438e6tHPIX4l7zTuzz98YPhLjt_d6EBdT4MldsYe-Y4KLyjaGHcAlTkk9oa5RhRwW89T0z_t1DSO3dvfKLUGXh8gd1BD6Fz5MfgpF5NjoafnQEqDjsAAhrCXY4b-Y3yYJEdX4_dp3dRGdHG_rWcPmgX4JG7lCnser4f8QGnDriqiAzJYEXeS8LzUngg_0bx0lqv_KcyU5IaLISFO0xZSU5mmEPvdSoDnyAcV8pV44qhLtAvd29n0ehG259oRihtljTWeiu9V60a1N2tbZVl5mEqSK-6_xZvNYA1TCdzNctvweH24unV7U3wer9XA9Q6kvJWDVJ4oKaQsKMrCSMlteBJMRxWbGK7ddUq6F7GdQw-3j2M-qdJvVKm9UPjY9rc1lPgol25-oJxTu7nxGlbJUH-4m5pevAN6NyZ6lfhbjWTKlxkrEKZvQXs_Yf6cpXEwpI_ZJeriq1UC1XHIpRkDwdOY9MH3an4RdDl2r9vGl_IwlKPNdh_5aF3jLgn7PCit1FNJAwC8fIncAXgAlgcXIpRXdfJk4bBiO89GGccSyDh2EgXYdpG3XvNgGWy7npuSoNTE7WIyblAk13UQuO4sdCbMIuriCdyfE73mvwj15xgb07RZRQtFGlFTmnFcIdZ90zDrWXDbANntv7KCKwNvoTuv64bY3HiGbj-NQ-U9eMylWVpvr4hrXcES8c9K3PqHWADZC0iIOvlzFv4VBoc_wVflcOrL_SIoaNFCNBAZZq-2v5lAgpJTqVOtqJ_HVraoSfcKy5g45p-qULunXj6Jwq21fobQiKubBKKOZwcJFyJD7F4ACKXOrz-HIvSHMCWW_9dVrRuCpJw0s0aVFbRqopDNhu446nqb4_EDYQM1tTHMozPd_jKxRRD0sH75X8ZoToxFSpLBDbtdWcenxj-zBf6IGWfZnmaetjKEBYJWC7QDQx1A91pJVJCEgieCkoIfTqkeQuePpIyu48g2FG3P1zjRF-kumhUTfSjo5qS0YiZQy0E1BMs6M11EvuxXRsHClLHoy5nLYI2Sj4zjVjYyxSHyPRPGGo9hwB34yWxzYNtPPGiqXS_dNCpi_zRZwRY4lCGrQ-hYTEWIK1Dm5OlttvC4_eiQ1dv63NiGkLRJ5kJA3bICN0fzCDY-MBqnd1cWn8YVBijVkgtaoascjL9EywDgJdeHnXK0eeOvUxHHhXJVkNqcibn8O4RQdpVU60TSA-uiu675ytIjcBHC6kTv8A8pmkj_4oypPd-F92YIJC741swkYQoeIHj8rE-ThcMUkF7KqC5VORbZTRp8HsZSqgiJcIPaouuxd1-8Rxrid3fXkE6p8bkrysPYoxWEJgh7ZFsRCPDWX-yTeJwFN0PKFP1j0F6YtlLfK5wv-c4F8ZQHA_-yc_gODicy7KmWDZgbTP07e7gEWzw4MFRrndjbDQ"
+      }
+     ]
+    },
+    {
+     "keys": [
+      {
+       "kid": "T4xl70S7MT6Zeq6r9V9fPJGVn76wfnXJ21-gyo0Gu6o",
+       "kty": "AKP",
+       "alg": "ML-DSA-44",
+       "pub": "unH59k4RuutY-pxvu24U5h8YZD2rSVtHU5qRZsoBmBMcRPgmu9VuNOVdteXi1zNIXjnqJg_GAAxepLqA00Vc3lO0bzRIKu39VFD8Lhuk8l0V-cFEJC-zm7UihxiQMMUEmOFxe3x1ixkKZ0jqmqP3rKryx8tSbtcXyfea64QhT6XNje2SoMP6FViBDxLHBQo2dwjRls0k5a-XSQSu2OTOiHLoaWsLe8pQ5FLNfTDqmkrawDEdZyxr3oSWJAsHQxRjcIiVzZuvwxYy1zl2STiP2vy_fTBaPemkleynQzqPg7oPCyXEE8bjnJbrfWkbNNN8438e6tHPIX4l7zTuzz98YPhLjt_d6EBdT4MldsYe-Y4KLyjaGHcAlTkk9oa5RhRwW89T0z_t1DSO3dvfKLUGXh8gd1BD6Fz5MfgpF5NjoafnQEqDjsAAhrCXY4b-Y3yYJEdX4_dp3dRGdHG_rWcPmgX4JG7lCnser4f8QGnDriqiAzJYEXeS8LzUngg_0bx0lqv_KcyU5IaLISFO0xZSU5mmEPvdSoDnyAcV8pV44qhLtAvd29n0ehG259oRihtljTWeiu9V60a1N2tbZVl5mEqSK-6_xZvNYA1TCdzNctvweH24unV7U3wer9XA9Q6kvJWDVJ4oKaQsKMrCSMlteBJMRxWbGK7ddUq6F7GdQw-3j2M-qdJvVKm9UPjY9rc1lPgol25-oJxTu7nxGlbJUH-4m5pevAN6NyZ6lfhbjWTKlxkrEKZvQXs_Yf6cpXEwpI_ZJeriq1UC1XHIpRkDwdOY9MH3an4RdDl2r9vGl_IwlKPNdh_5aF3jLgn7PCit1FNJAwC8fIncAXgAlgcXIpRXdfJk4bBiO89GGccSyDh2EgXYdpG3XvNgGWy7npuSoNTE7WIyblAk13UQuO4sdCbMIuriCdyfE73mvwj15xgb07RZRQtFGlFTmnFcIdZ90zDrWXDbANntv7KCKwNvoTuv64bY3HiGbj-NQ-U9eMylWVpvr4hrXcES8c9K3PqHWADZC0iIOvlzFv4VBoc_wVflcOrL_SIoaNFCNBAZZq-2v5lAgpJTqVOtqJ_HVraoSfcKy5g45p-qULunXj6Jwq21fobQiKubBKKOZwcJFyJD7F4ACKXOrz-HIvSHMCWW_9dVrRuCpJw0s0aVFbRqopDNhu446nqb4_EDYQM1tTHMozPd_jKxRRD0sH75X8ZoToxFSpLBDbtdWcenxj-zBf6IGWfZnmaetjKEBYJWC7QDQx1A91pJVJCEgieCkoIfTqkeQuePpIyu48g2FG3P1zjRF-kumhUTfSjo5qS0YiZQy0E1BMs6M11EvuxXRsHClLHoy5nLYI2Sj4zjVjYyxSHyPRPGGo9hwB34yWxzYNtPPGiqXS_dNCpi_zRZwRY4lCGrQ-hYTEWIK1Dm5OlttvC4_eiQ1dv63NiGkLRJ5kJA3bICN0fzCDY-MBqnd1cWn8YVBijVkgtaoascjL9EywDgJdeHnXK0eeOvUxHHhXJVkNqcibn8O4RQdpVU60TSA-uiu675ytIjcBHC6kTv8A8pmkj_4oypPd-F92YIJC741swkYQoeIHj8rE-ThcMUkF7KqC5VORbZTRp8HsZSqgiJcIPaouuxd1-8Rxrid3fXkE6p8bkrysPYoxWEJgh7ZFsRCPDWX-yTeJwFN0PKFP1j0F6YtlLfK5wv-c4F8ZQHA_-yc_gODicy7KmWDZgbTP07e7gEWzw4MFRrndjbDQ"
+      }
+     ]
+    }
+   ],
+   "tokens": [
+    {
+     "name": "rs256-r1-kid",
+     "role": "case",
+     "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InIxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.uxWnYMI6mJqc1t5gv8Yq7rlotvEJxxcFx9jzEU-Hx9A9S4ZbMS7zFfM3G6Q-Khq1nAn7jzHOlDKTsQ_N68EkVF0WtJaHI279e8SabAAWpuwDIfC_uAIfUez-r3vCEdwK7qCCnNtP0I01siRrfY-YE7au8yPn7g16j6ql6TjRP_gjVa0Wt17pxdnmqiqwKYzEntZD8HYFrUiMbZYkc5-1icGm0wF0BgzaV6w8GaaPPaKUmK8dWy8PHdf8rhiTGDRzuj5MM2pkhJxx0j_w0xJMi5B7E_g7Ab8HbKzy-uhI1AsLJT219SZiOSoVaw8yMGRRlASncfuoRFvKnJWGA_Tjaw",
+     "header": {
+      "alg": "RS256",
+      "kid": "r1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "First copy holds r1.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "rs256-r1-kid",
+     "role": "case",
+     "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InIxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.uxWnYMI6mJqc1t5gv8Yq7rlotvEJxxcFx9jzEU-Hx9A9S4ZbMS7zFfM3G6Q-Khq1nAn7jzHOlDKTsQ_N68EkVF0WtJaHI279e8SabAAWpuwDIfC_uAIfUez-r3vCEdwK7qCCnNtP0I01siRrfY-YE7au8yPn7g16j6ql6TjRP_gjVa0Wt17pxdnmqiqwKYzEntZD8HYFrUiMbZYkc5-1icGm0wF0BgzaV6w8GaaPPaKUmK8dWy8PHdf8rhiTGDRzuj5MM2pkhJxx0j_w0xJMi5B7E_g7Ab8HbKzy-uhI1AsLJT219SZiOSoVaw8yMGRRlASncfuoRFvKnJWGA_Tjaw",
+     "header": {
+      "alg": "RS256",
+      "kid": "r1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 2,
+     "expected": "rejected",
+     "reason": "Section 3.5: the second copy, which holds only the AKP key, replaces the first; r1 is withdrawn.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "mldsa44-kid-thumbprint",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJNTC1EU0EtNDQiLCJraWQiOiJUNHhsNzBTN01UNlplcTZyOVY5ZlBKR1ZuNzZ3Zm5YSjIxLWd5bzBHdTZvIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.upmJUZaGZUxu0b_u9H306T6zbBt5kLlcoQznmwafARSMQQOU_K5JjVCNJRhySMsG_aYX5QhVjr1v3YvBLqfwkGuwNLM_q976vgBrfuovLm3J8mKBCQJOpPRyUEVB3-IKuHZ0mutwz-y2NN-Uf9R5bWmmJQXIa9D5hK3A8AAPIHgh0XpSk8d5Y6fEdCD29BJn_-LkwBTbG0UMdJET7qEE_OKkfLuQTG8A5IjC8XOXOuecuyq04xoG31G6jQLdbCzbCos4JgLYQv5180jufrrJQFDjxI3i9Z1Mvi-KasdLaERPwTNQkOgGgAam0Tgq8KDWh6iOkXK2Eod1KyILcyYtBzr3Nu0tbT_-RXo5rVmNXXV-o9-87QA6avRQ5LyHTetf5YtJbmP9s6Q1MQYLPyXho1URbe5lEQqlGrlYogd37IB3TmWwrcAy6zJ_LYs2XpFLqZvOq9bmh92sRqMUbVO3kErBUPKS7gMVM5tl3xgfXwXun87ZAMrPv7Byq9d-503Hyt1hp7C7o3l1zq3dY1bdPNVdlYeMJiZpGoMQoP9xLXM33ZhSIvqCxrEIYnainuZxriZbhMqWnPs7wdNcSOPLPuKdH3rawLxFCtK6SIbeniVbi-FRcLxM1lbQGhZgf3eMsLqeeqNsM9l5Gh7sgpFpT80Pr3XFcMjJfrAe0e4MXf-n2mT2REq7Sj9O_nCICQJG263OhW3Wyt0-lU1QyXaiKR48cFC2-hFvfb3L3MvZZZ86fN3Ju2v64__Tx3on1o_urQilPzzJmiLSIP_pSFfDvPAzuMBqfTD1Rp4S1ALMhygP-N7DWveD1_0IijtrUPCSybsiX-ub8e2FMp7IFTLd6J9vTdId8aEbZG0Llue49cpY02aStx534V2s8o9pU6kNKOcKd15b4nnMQUtQC3pkGQ4wG-BgjashokAKwvp7BlTwBr069S3LOioOP2u1OkD_lu30xw5J4w9KTNkoNGPb_k-7fEL6BE2WFQXU1dB51xj0HvuzAH72Sr6XL35EYaGggiXUZgkqjqYzzUtXjuREQBDZj6Tf5br7bVgAH3qBQHU4VhWgoLMj08ubB-nZ_MihYsmf131kzA1i8MkfuQgbmfVRpqbF3NaJe_0nhVYscZDx4vq6fVjxck8QaBXG8XlnRG6U-BY6TM-7pdZkiktiTHFj_QXRGb4tdLpm1TzhYyIFmFgic6fceIhCZ9i-vlRqnSrL3nqon7-wJkFvVZHcdhecwew3EBd_MhY8XfTcskSmxyOLligQIDqMki6WbAVrDlOknYceQq0g0YxMnHDAiZETN3WyoS88ufDzomD3e3AKEW0xkRxMEyuBgGE1O9GGTqYWDwlv0hL3h7RuXyfGw85PidYBP9HSJNu7kUwJ6Cf5vF2NKdOmqMahC3XB-RcDKIP72t9MszvZeAKfMVjystny-GIyk8y9x3p2CabPioWBqf3tmeent-uftp9YRRNB2bdMdpZy93PoJZaDu0Oduib14jNe_1DTb_uvCDKhViL11f-U3cTMfWLWkhFjFdJwzR7oTbEFynvITZfclg5xW-EGy07hE0DqNuq9uuJIYDWTTT6EhTR28Dq9LnTUAAglCOvIR-AzujsEZWahAD8phb_OI2kW_SrmxqG0GES6dsyzfCTuywXNAQyI0hZ6LThY7Nau_nzpE_nrYG35ZibMgGebU2kCZr6F9ozkXn0uP_mwrrCBrKC2nVb0IOkS4-ucFDYqO7YAEUrZGQXl6-z1xj79gSBWxdcYwM-JcbLOVs5NEf3_p5fNAAXLs8vN4zhhKVpAtsmLopMlAskpF2PI2u0aOfxAjXk9SZZQfHVxq0ZzBTugUhICgwm_QjwOO_j5hzegA6o7VWbghKK1MkQPyN8UfMzZko5G3symnpyeYXJSfB73y7DvZOGXjJUSdaIIn59BEwIhUWnY20QjU6RKpXGNTpL5wDfEcniDPALvnYdmprKyi3ITUZzg3erl-RkSUNCbYzTNr-sPkIfECMXiRVBKOGC6WVJIkdwKxnGiVKG3wroylyXZCEeUXDBKrwrJoeVTOdLpA_E-aJgs4eTbjguHaVR335RezNlLv8s03p3qEva_BCdIY0_kItrMsfWsOQyfLHj_SwENSATts9hyp9eQfFNrG0g_HlQjH7Q0tSf2ugBTZAJUifkmIwEzi_OElgoaT_Wypw4yU-2PIGVB2-0tCrSllXc40O2tAPXCTQgSBRfU3Ns0IUzqo4flgINCHwka4q7zd2l4gT6ZTxPzqAgpMI5KMgY0368fvJFsE_JzCugoXux5p2FahxHd4SSjQkaEt5NTA2JihsegG1S2lPM6WmhXOvZeF--FjGTc8dHYaamIPP4pVPdqU5m9yvFEbDCQif_iVv06tTeZHY8VbD4jUHh6J3DPVH_oY285QzYtOs8vnyRAhGspfbAP4QOpfhZE5aUEHcbipz3rc-UCOggkdoeFDUllSOA40udcZjtWwxDBpGpEi5jT3a4nKrp0A6M4hJ_r4ck96MC-sPxKWOK82RmsFc07B2JltoRN6LmVVbuo_nQmDgGenLxtmZtXxwbKecNTSe4xn1u1cpJISsscq-DwhUsXjurrJ_Vm5awFKnvLloQxMquFhyPnBLuvRGlkqn9eq2ObDSzePbOgB0LpiaeRgAKeL9x6YDfdSLWgv4e-0bvwWmbz4VyKfmQeO7OqFTx6FCGlCl1LOifx5DdkVRLN5FGsXybYQ6ZHIU_lpVNmAYftpd5_-nQiyjJP3yWcA9FFQWR0_aibpXeqLNutpQZ3UpAOIrRahgQ8SJ8hbOv5fjDxtI7RGhZ2O0jcyCuFsz_NHtfw4Ehwv0ci0ZIVZWo6sgPne_Gx9GxWdoKoMYebWfUDgSuKeNzBOQlLbxlBnTrM8CfLioZWHcyDFXtMZ4KVghQB0XZtnsuwjlwl9OxR1AImWnv4XqtuXvK5fwGnxlj91XTBhPR_Mf9BNySt_Bqm5wIVakSQ4DEfOUrVKsEMBlvZX-yld_VLddkVVtNTGTX-y_-Y0grUCid75ZIXLC-ok5sFDx-UNQINKEHehon5B-LimBgjczIgkMlxmpIOfnpp1XRaLk28wyBOn05rI0ce-vVwTbawkqqCH20DFh81Sl1iaXemq7TPBBEiNE1QaXWzu73K4f8AKTZDSWZzi6atxtfy-AkMJTg9QURLVGaKj5OUltLY4f4AAAAAAAAAAAAAAAAAAAAAAAAAAA0bKTw",
+     "header": {
+      "alg": "ML-DSA-44",
+      "kid": "T4xl70S7MT6Zeq6r9V9fPJGVn76wfnXJ21-gyo0Gu6o"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "ML-DSA-44"
+     ],
+     "after_fetch": 2,
+     "expected": "verifies",
+     "reason": "Not in Appendix A: after the second copy a consumer that implements ML-DSA-44 verifies with the AKP key.",
+     "condition": "consumer implements ML-DSA-44; otherwise expected rejected",
+     "depends_on": [
+      "ML-DSA-44"
+     ],
+     "signed_with": "akp-rfc9964"
+    }
+   ],
+   "notes": "A two-fetch harness serves copy 1, verifies, then serves copy 2 and makes the library fetch again by its own mechanism (cache expiry, an explicit refresh call, or for libraries that refetch only on an unknown kid, the token in 'refetch_trigger'), and verifies again. A library with no fetch layer is recorded as such and is checked on copy 2 alone.",
+   "refetch_trigger": {
+    "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InJlZmV0Y2gtdHJpZ2dlciJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.MreKGqQ3NB8ZG_Yyf0pEjH7sCkF-VWDsrd_cxVeZGgQe13LLPglyAKCqtpVf4lccGHz3aLMrDpTlUFm-EDCnu4kNnXKJZzH9THODZmIkijCoguhqvQGyN_LlYfT3G5aQZbVTTgHA7yWwHKeXIqaM-wJKTNf92Iknpwvr7G4YZcNf-xT5qWlZdJd3GtA-lZxSH1jltG8cosagSBjy6BIG8VVfx8-iZEZrTN5nAWovqodfgohkn5HAq2tJkHqeXoo1_9ms8r0frNuQvG0I9wUENGVNuAF4V5vClA3nU0ZBOFP614TWL1FC5hDLcnvdhKEeHog6IqGeD1edTYmIFqFLgg",
+    "header": {
+     "alg": "RS256",
+     "kid": "refetch-trigger"
+    },
+    "signed_with": "trigger",
+    "use": "Verified once between the fetches by harnesses whose library fetches again only for a kid it does not hold; its own outcome is not part of the case."
+   }
+  },
+  {
+   "id": "R5-first",
+   "description": "copy 1 {AKP, r1} (V1's set, member first), copy 2 {AKP}",
+   "property": "refetch-akp-only",
+   "added_member": {
+    "kid": "T4xl70S7MT6Zeq6r9V9fPJGVn76wfnXJ21-gyo0Gu6o",
+    "kty": "AKP",
+    "alg": "ML-DSA-44",
+    "pub": "unH59k4RuutY-pxvu24U5h8YZD2rSVtHU5qRZsoBmBMcRPgmu9VuNOVdteXi1zNIXjnqJg_GAAxepLqA00Vc3lO0bzRIKu39VFD8Lhuk8l0V-cFEJC-zm7UihxiQMMUEmOFxe3x1ixkKZ0jqmqP3rKryx8tSbtcXyfea64QhT6XNje2SoMP6FViBDxLHBQo2dwjRls0k5a-XSQSu2OTOiHLoaWsLe8pQ5FLNfTDqmkrawDEdZyxr3oSWJAsHQxRjcIiVzZuvwxYy1zl2STiP2vy_fTBaPemkleynQzqPg7oPCyXEE8bjnJbrfWkbNNN8438e6tHPIX4l7zTuzz98YPhLjt_d6EBdT4MldsYe-Y4KLyjaGHcAlTkk9oa5RhRwW89T0z_t1DSO3dvfKLUGXh8gd1BD6Fz5MfgpF5NjoafnQEqDjsAAhrCXY4b-Y3yYJEdX4_dp3dRGdHG_rWcPmgX4JG7lCnser4f8QGnDriqiAzJYEXeS8LzUngg_0bx0lqv_KcyU5IaLISFO0xZSU5mmEPvdSoDnyAcV8pV44qhLtAvd29n0ehG259oRihtljTWeiu9V60a1N2tbZVl5mEqSK-6_xZvNYA1TCdzNctvweH24unV7U3wer9XA9Q6kvJWDVJ4oKaQsKMrCSMlteBJMRxWbGK7ddUq6F7GdQw-3j2M-qdJvVKm9UPjY9rc1lPgol25-oJxTu7nxGlbJUH-4m5pevAN6NyZ6lfhbjWTKlxkrEKZvQXs_Yf6cpXEwpI_ZJeriq1UC1XHIpRkDwdOY9MH3an4RdDl2r9vGl_IwlKPNdh_5aF3jLgn7PCit1FNJAwC8fIncAXgAlgcXIpRXdfJk4bBiO89GGccSyDh2EgXYdpG3XvNgGWy7npuSoNTE7WIyblAk13UQuO4sdCbMIuriCdyfE73mvwj15xgb07RZRQtFGlFTmnFcIdZ90zDrWXDbANntv7KCKwNvoTuv64bY3HiGbj-NQ-U9eMylWVpvr4hrXcES8c9K3PqHWADZC0iIOvlzFv4VBoc_wVflcOrL_SIoaNFCNBAZZq-2v5lAgpJTqVOtqJ_HVraoSfcKy5g45p-qULunXj6Jwq21fobQiKubBKKOZwcJFyJD7F4ACKXOrz-HIvSHMCWW_9dVrRuCpJw0s0aVFbRqopDNhu446nqb4_EDYQM1tTHMozPd_jKxRRD0sH75X8ZoToxFSpLBDbtdWcenxj-zBf6IGWfZnmaetjKEBYJWC7QDQx1A91pJVJCEgieCkoIfTqkeQuePpIyu48g2FG3P1zjRF-kumhUTfSjo5qS0YiZQy0E1BMs6M11EvuxXRsHClLHoy5nLYI2Sj4zjVjYyxSHyPRPGGo9hwB34yWxzYNtPPGiqXS_dNCpi_zRZwRY4lCGrQ-hYTEWIK1Dm5OlttvC4_eiQ1dv63NiGkLRJ5kJA3bICN0fzCDY-MBqnd1cWn8YVBijVkgtaoascjL9EywDgJdeHnXK0eeOvUxHHhXJVkNqcibn8O4RQdpVU60TSA-uiu675ytIjcBHC6kTv8A8pmkj_4oypPd-F92YIJC741swkYQoeIHj8rE-ThcMUkF7KqC5VORbZTRp8HsZSqgiJcIPaouuxd1-8Rxrid3fXkE6p8bkrysPYoxWEJgh7ZFsRCPDWX-yTeJwFN0PKFP1j0F6YtlLfK5wv-c4F8ZQHA_-yc_gODicy7KmWDZgbTP07e7gEWzw4MFRrndjbDQ"
+   },
+   "added_member_position": "first",
+   "fetches": [
+    {
+     "keys": [
+      {
+       "kid": "T4xl70S7MT6Zeq6r9V9fPJGVn76wfnXJ21-gyo0Gu6o",
+       "kty": "AKP",
+       "alg": "ML-DSA-44",
+       "pub": "unH59k4RuutY-pxvu24U5h8YZD2rSVtHU5qRZsoBmBMcRPgmu9VuNOVdteXi1zNIXjnqJg_GAAxepLqA00Vc3lO0bzRIKu39VFD8Lhuk8l0V-cFEJC-zm7UihxiQMMUEmOFxe3x1ixkKZ0jqmqP3rKryx8tSbtcXyfea64QhT6XNje2SoMP6FViBDxLHBQo2dwjRls0k5a-XSQSu2OTOiHLoaWsLe8pQ5FLNfTDqmkrawDEdZyxr3oSWJAsHQxRjcIiVzZuvwxYy1zl2STiP2vy_fTBaPemkleynQzqPg7oPCyXEE8bjnJbrfWkbNNN8438e6tHPIX4l7zTuzz98YPhLjt_d6EBdT4MldsYe-Y4KLyjaGHcAlTkk9oa5RhRwW89T0z_t1DSO3dvfKLUGXh8gd1BD6Fz5MfgpF5NjoafnQEqDjsAAhrCXY4b-Y3yYJEdX4_dp3dRGdHG_rWcPmgX4JG7lCnser4f8QGnDriqiAzJYEXeS8LzUngg_0bx0lqv_KcyU5IaLISFO0xZSU5mmEPvdSoDnyAcV8pV44qhLtAvd29n0ehG259oRihtljTWeiu9V60a1N2tbZVl5mEqSK-6_xZvNYA1TCdzNctvweH24unV7U3wer9XA9Q6kvJWDVJ4oKaQsKMrCSMlteBJMRxWbGK7ddUq6F7GdQw-3j2M-qdJvVKm9UPjY9rc1lPgol25-oJxTu7nxGlbJUH-4m5pevAN6NyZ6lfhbjWTKlxkrEKZvQXs_Yf6cpXEwpI_ZJeriq1UC1XHIpRkDwdOY9MH3an4RdDl2r9vGl_IwlKPNdh_5aF3jLgn7PCit1FNJAwC8fIncAXgAlgcXIpRXdfJk4bBiO89GGccSyDh2EgXYdpG3XvNgGWy7npuSoNTE7WIyblAk13UQuO4sdCbMIuriCdyfE73mvwj15xgb07RZRQtFGlFTmnFcIdZ90zDrWXDbANntv7KCKwNvoTuv64bY3HiGbj-NQ-U9eMylWVpvr4hrXcES8c9K3PqHWADZC0iIOvlzFv4VBoc_wVflcOrL_SIoaNFCNBAZZq-2v5lAgpJTqVOtqJ_HVraoSfcKy5g45p-qULunXj6Jwq21fobQiKubBKKOZwcJFyJD7F4ACKXOrz-HIvSHMCWW_9dVrRuCpJw0s0aVFbRqopDNhu446nqb4_EDYQM1tTHMozPd_jKxRRD0sH75X8ZoToxFSpLBDbtdWcenxj-zBf6IGWfZnmaetjKEBYJWC7QDQx1A91pJVJCEgieCkoIfTqkeQuePpIyu48g2FG3P1zjRF-kumhUTfSjo5qS0YiZQy0E1BMs6M11EvuxXRsHClLHoy5nLYI2Sj4zjVjYyxSHyPRPGGo9hwB34yWxzYNtPPGiqXS_dNCpi_zRZwRY4lCGrQ-hYTEWIK1Dm5OlttvC4_eiQ1dv63NiGkLRJ5kJA3bICN0fzCDY-MBqnd1cWn8YVBijVkgtaoascjL9EywDgJdeHnXK0eeOvUxHHhXJVkNqcibn8O4RQdpVU60TSA-uiu675ytIjcBHC6kTv8A8pmkj_4oypPd-F92YIJC741swkYQoeIHj8rE-ThcMUkF7KqC5VORbZTRp8HsZSqgiJcIPaouuxd1-8Rxrid3fXkE6p8bkrysPYoxWEJgh7ZFsRCPDWX-yTeJwFN0PKFP1j0F6YtlLfK5wv-c4F8ZQHA_-yc_gODicy7KmWDZgbTP07e7gEWzw4MFRrndjbDQ"
+      },
+      {
+       "kty": "RSA",
+       "n": "0vx7agoebGcQSuuPiLJXZptN9nndrQmbXEps2aiAFbWhM78LhWx4cbbfAAtVT86zwu1RK7aPFFxuhDR1L6tSoc_BJECPebWKRXjBZCiFV4n3oknjhMstn64tZ_2W-5JsGY4Hc5n9yBXArwl93lqt7_RN5w6Cf0h4QyQ5v-65YGjQR0_FDW2QvzqY368QQMicAtaSqzs8KJZgnYb9c7d0zgdAZHzu6qMQvRL5hajrn1n91CbOpbISD08qNLyrdkt-bFTWhAI4vMQFh6WeZu0fM4lFd2NcRwr3XPksINHaQ-G_xBniIqbw0Ls1jF44-csFCur-kEgU8awapJzKnqDKgw",
+       "e": "AQAB",
+       "alg": "RS256",
+       "kid": "r1"
+      }
+     ]
+    },
+    {
+     "keys": [
+      {
+       "kid": "T4xl70S7MT6Zeq6r9V9fPJGVn76wfnXJ21-gyo0Gu6o",
+       "kty": "AKP",
+       "alg": "ML-DSA-44",
+       "pub": "unH59k4RuutY-pxvu24U5h8YZD2rSVtHU5qRZsoBmBMcRPgmu9VuNOVdteXi1zNIXjnqJg_GAAxepLqA00Vc3lO0bzRIKu39VFD8Lhuk8l0V-cFEJC-zm7UihxiQMMUEmOFxe3x1ixkKZ0jqmqP3rKryx8tSbtcXyfea64QhT6XNje2SoMP6FViBDxLHBQo2dwjRls0k5a-XSQSu2OTOiHLoaWsLe8pQ5FLNfTDqmkrawDEdZyxr3oSWJAsHQxRjcIiVzZuvwxYy1zl2STiP2vy_fTBaPemkleynQzqPg7oPCyXEE8bjnJbrfWkbNNN8438e6tHPIX4l7zTuzz98YPhLjt_d6EBdT4MldsYe-Y4KLyjaGHcAlTkk9oa5RhRwW89T0z_t1DSO3dvfKLUGXh8gd1BD6Fz5MfgpF5NjoafnQEqDjsAAhrCXY4b-Y3yYJEdX4_dp3dRGdHG_rWcPmgX4JG7lCnser4f8QGnDriqiAzJYEXeS8LzUngg_0bx0lqv_KcyU5IaLISFO0xZSU5mmEPvdSoDnyAcV8pV44qhLtAvd29n0ehG259oRihtljTWeiu9V60a1N2tbZVl5mEqSK-6_xZvNYA1TCdzNctvweH24unV7U3wer9XA9Q6kvJWDVJ4oKaQsKMrCSMlteBJMRxWbGK7ddUq6F7GdQw-3j2M-qdJvVKm9UPjY9rc1lPgol25-oJxTu7nxGlbJUH-4m5pevAN6NyZ6lfhbjWTKlxkrEKZvQXs_Yf6cpXEwpI_ZJeriq1UC1XHIpRkDwdOY9MH3an4RdDl2r9vGl_IwlKPNdh_5aF3jLgn7PCit1FNJAwC8fIncAXgAlgcXIpRXdfJk4bBiO89GGccSyDh2EgXYdpG3XvNgGWy7npuSoNTE7WIyblAk13UQuO4sdCbMIuriCdyfE73mvwj15xgb07RZRQtFGlFTmnFcIdZ90zDrWXDbANntv7KCKwNvoTuv64bY3HiGbj-NQ-U9eMylWVpvr4hrXcES8c9K3PqHWADZC0iIOvlzFv4VBoc_wVflcOrL_SIoaNFCNBAZZq-2v5lAgpJTqVOtqJ_HVraoSfcKy5g45p-qULunXj6Jwq21fobQiKubBKKOZwcJFyJD7F4ACKXOrz-HIvSHMCWW_9dVrRuCpJw0s0aVFbRqopDNhu446nqb4_EDYQM1tTHMozPd_jKxRRD0sH75X8ZoToxFSpLBDbtdWcenxj-zBf6IGWfZnmaetjKEBYJWC7QDQx1A91pJVJCEgieCkoIfTqkeQuePpIyu48g2FG3P1zjRF-kumhUTfSjo5qS0YiZQy0E1BMs6M11EvuxXRsHClLHoy5nLYI2Sj4zjVjYyxSHyPRPGGo9hwB34yWxzYNtPPGiqXS_dNCpi_zRZwRY4lCGrQ-hYTEWIK1Dm5OlttvC4_eiQ1dv63NiGkLRJ5kJA3bICN0fzCDY-MBqnd1cWn8YVBijVkgtaoascjL9EywDgJdeHnXK0eeOvUxHHhXJVkNqcibn8O4RQdpVU60TSA-uiu675ytIjcBHC6kTv8A8pmkj_4oypPd-F92YIJC741swkYQoeIHj8rE-ThcMUkF7KqC5VORbZTRp8HsZSqgiJcIPaouuxd1-8Rxrid3fXkE6p8bkrysPYoxWEJgh7ZFsRCPDWX-yTeJwFN0PKFP1j0F6YtlLfK5wv-c4F8ZQHA_-yc_gODicy7KmWDZgbTP07e7gEWzw4MFRrndjbDQ"
+      }
+     ]
+    }
+   ],
+   "tokens": [
+    {
+     "name": "rs256-r1-kid",
+     "role": "case",
+     "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InIxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.uxWnYMI6mJqc1t5gv8Yq7rlotvEJxxcFx9jzEU-Hx9A9S4ZbMS7zFfM3G6Q-Khq1nAn7jzHOlDKTsQ_N68EkVF0WtJaHI279e8SabAAWpuwDIfC_uAIfUez-r3vCEdwK7qCCnNtP0I01siRrfY-YE7au8yPn7g16j6ql6TjRP_gjVa0Wt17pxdnmqiqwKYzEntZD8HYFrUiMbZYkc5-1icGm0wF0BgzaV6w8GaaPPaKUmK8dWy8PHdf8rhiTGDRzuj5MM2pkhJxx0j_w0xJMi5B7E_g7Ab8HbKzy-uhI1AsLJT219SZiOSoVaw8yMGRRlASncfuoRFvKnJWGA_Tjaw",
+     "header": {
+      "alg": "RS256",
+      "kid": "r1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "First copy holds r1.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "rs256-r1-kid",
+     "role": "case",
+     "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InIxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.uxWnYMI6mJqc1t5gv8Yq7rlotvEJxxcFx9jzEU-Hx9A9S4ZbMS7zFfM3G6Q-Khq1nAn7jzHOlDKTsQ_N68EkVF0WtJaHI279e8SabAAWpuwDIfC_uAIfUez-r3vCEdwK7qCCnNtP0I01siRrfY-YE7au8yPn7g16j6ql6TjRP_gjVa0Wt17pxdnmqiqwKYzEntZD8HYFrUiMbZYkc5-1icGm0wF0BgzaV6w8GaaPPaKUmK8dWy8PHdf8rhiTGDRzuj5MM2pkhJxx0j_w0xJMi5B7E_g7Ab8HbKzy-uhI1AsLJT219SZiOSoVaw8yMGRRlASncfuoRFvKnJWGA_Tjaw",
+     "header": {
+      "alg": "RS256",
+      "kid": "r1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 2,
+     "expected": "rejected",
+     "reason": "Section 3.5: the second copy, which holds only the AKP key, replaces the first; r1 is withdrawn.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "mldsa44-kid-thumbprint",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJNTC1EU0EtNDQiLCJraWQiOiJUNHhsNzBTN01UNlplcTZyOVY5ZlBKR1ZuNzZ3Zm5YSjIxLWd5bzBHdTZvIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.upmJUZaGZUxu0b_u9H306T6zbBt5kLlcoQznmwafARSMQQOU_K5JjVCNJRhySMsG_aYX5QhVjr1v3YvBLqfwkGuwNLM_q976vgBrfuovLm3J8mKBCQJOpPRyUEVB3-IKuHZ0mutwz-y2NN-Uf9R5bWmmJQXIa9D5hK3A8AAPIHgh0XpSk8d5Y6fEdCD29BJn_-LkwBTbG0UMdJET7qEE_OKkfLuQTG8A5IjC8XOXOuecuyq04xoG31G6jQLdbCzbCos4JgLYQv5180jufrrJQFDjxI3i9Z1Mvi-KasdLaERPwTNQkOgGgAam0Tgq8KDWh6iOkXK2Eod1KyILcyYtBzr3Nu0tbT_-RXo5rVmNXXV-o9-87QA6avRQ5LyHTetf5YtJbmP9s6Q1MQYLPyXho1URbe5lEQqlGrlYogd37IB3TmWwrcAy6zJ_LYs2XpFLqZvOq9bmh92sRqMUbVO3kErBUPKS7gMVM5tl3xgfXwXun87ZAMrPv7Byq9d-503Hyt1hp7C7o3l1zq3dY1bdPNVdlYeMJiZpGoMQoP9xLXM33ZhSIvqCxrEIYnainuZxriZbhMqWnPs7wdNcSOPLPuKdH3rawLxFCtK6SIbeniVbi-FRcLxM1lbQGhZgf3eMsLqeeqNsM9l5Gh7sgpFpT80Pr3XFcMjJfrAe0e4MXf-n2mT2REq7Sj9O_nCICQJG263OhW3Wyt0-lU1QyXaiKR48cFC2-hFvfb3L3MvZZZ86fN3Ju2v64__Tx3on1o_urQilPzzJmiLSIP_pSFfDvPAzuMBqfTD1Rp4S1ALMhygP-N7DWveD1_0IijtrUPCSybsiX-ub8e2FMp7IFTLd6J9vTdId8aEbZG0Llue49cpY02aStx534V2s8o9pU6kNKOcKd15b4nnMQUtQC3pkGQ4wG-BgjashokAKwvp7BlTwBr069S3LOioOP2u1OkD_lu30xw5J4w9KTNkoNGPb_k-7fEL6BE2WFQXU1dB51xj0HvuzAH72Sr6XL35EYaGggiXUZgkqjqYzzUtXjuREQBDZj6Tf5br7bVgAH3qBQHU4VhWgoLMj08ubB-nZ_MihYsmf131kzA1i8MkfuQgbmfVRpqbF3NaJe_0nhVYscZDx4vq6fVjxck8QaBXG8XlnRG6U-BY6TM-7pdZkiktiTHFj_QXRGb4tdLpm1TzhYyIFmFgic6fceIhCZ9i-vlRqnSrL3nqon7-wJkFvVZHcdhecwew3EBd_MhY8XfTcskSmxyOLligQIDqMki6WbAVrDlOknYceQq0g0YxMnHDAiZETN3WyoS88ufDzomD3e3AKEW0xkRxMEyuBgGE1O9GGTqYWDwlv0hL3h7RuXyfGw85PidYBP9HSJNu7kUwJ6Cf5vF2NKdOmqMahC3XB-RcDKIP72t9MszvZeAKfMVjystny-GIyk8y9x3p2CabPioWBqf3tmeent-uftp9YRRNB2bdMdpZy93PoJZaDu0Oduib14jNe_1DTb_uvCDKhViL11f-U3cTMfWLWkhFjFdJwzR7oTbEFynvITZfclg5xW-EGy07hE0DqNuq9uuJIYDWTTT6EhTR28Dq9LnTUAAglCOvIR-AzujsEZWahAD8phb_OI2kW_SrmxqG0GES6dsyzfCTuywXNAQyI0hZ6LThY7Nau_nzpE_nrYG35ZibMgGebU2kCZr6F9ozkXn0uP_mwrrCBrKC2nVb0IOkS4-ucFDYqO7YAEUrZGQXl6-z1xj79gSBWxdcYwM-JcbLOVs5NEf3_p5fNAAXLs8vN4zhhKVpAtsmLopMlAskpF2PI2u0aOfxAjXk9SZZQfHVxq0ZzBTugUhICgwm_QjwOO_j5hzegA6o7VWbghKK1MkQPyN8UfMzZko5G3symnpyeYXJSfB73y7DvZOGXjJUSdaIIn59BEwIhUWnY20QjU6RKpXGNTpL5wDfEcniDPALvnYdmprKyi3ITUZzg3erl-RkSUNCbYzTNr-sPkIfECMXiRVBKOGC6WVJIkdwKxnGiVKG3wroylyXZCEeUXDBKrwrJoeVTOdLpA_E-aJgs4eTbjguHaVR335RezNlLv8s03p3qEva_BCdIY0_kItrMsfWsOQyfLHj_SwENSATts9hyp9eQfFNrG0g_HlQjH7Q0tSf2ugBTZAJUifkmIwEzi_OElgoaT_Wypw4yU-2PIGVB2-0tCrSllXc40O2tAPXCTQgSBRfU3Ns0IUzqo4flgINCHwka4q7zd2l4gT6ZTxPzqAgpMI5KMgY0368fvJFsE_JzCugoXux5p2FahxHd4SSjQkaEt5NTA2JihsegG1S2lPM6WmhXOvZeF--FjGTc8dHYaamIPP4pVPdqU5m9yvFEbDCQif_iVv06tTeZHY8VbD4jUHh6J3DPVH_oY285QzYtOs8vnyRAhGspfbAP4QOpfhZE5aUEHcbipz3rc-UCOggkdoeFDUllSOA40udcZjtWwxDBpGpEi5jT3a4nKrp0A6M4hJ_r4ck96MC-sPxKWOK82RmsFc07B2JltoRN6LmVVbuo_nQmDgGenLxtmZtXxwbKecNTSe4xn1u1cpJISsscq-DwhUsXjurrJ_Vm5awFKnvLloQxMquFhyPnBLuvRGlkqn9eq2ObDSzePbOgB0LpiaeRgAKeL9x6YDfdSLWgv4e-0bvwWmbz4VyKfmQeO7OqFTx6FCGlCl1LOifx5DdkVRLN5FGsXybYQ6ZHIU_lpVNmAYftpd5_-nQiyjJP3yWcA9FFQWR0_aibpXeqLNutpQZ3UpAOIrRahgQ8SJ8hbOv5fjDxtI7RGhZ2O0jcyCuFsz_NHtfw4Ehwv0ci0ZIVZWo6sgPne_Gx9GxWdoKoMYebWfUDgSuKeNzBOQlLbxlBnTrM8CfLioZWHcyDFXtMZ4KVghQB0XZtnsuwjlwl9OxR1AImWnv4XqtuXvK5fwGnxlj91XTBhPR_Mf9BNySt_Bqm5wIVakSQ4DEfOUrVKsEMBlvZX-yld_VLddkVVtNTGTX-y_-Y0grUCid75ZIXLC-ok5sFDx-UNQINKEHehon5B-LimBgjczIgkMlxmpIOfnpp1XRaLk28wyBOn05rI0ce-vVwTbawkqqCH20DFh81Sl1iaXemq7TPBBEiNE1QaXWzu73K4f8AKTZDSWZzi6atxtfy-AkMJTg9QURLVGaKj5OUltLY4f4AAAAAAAAAAAAAAAAAAAAAAAAAAA0bKTw",
+     "header": {
+      "alg": "ML-DSA-44",
+      "kid": "T4xl70S7MT6Zeq6r9V9fPJGVn76wfnXJ21-gyo0Gu6o"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "ML-DSA-44"
+     ],
+     "after_fetch": 2,
+     "expected": "verifies",
+     "reason": "Not in Appendix A: after the second copy a consumer that implements ML-DSA-44 verifies with the AKP key.",
+     "condition": "consumer implements ML-DSA-44; otherwise expected rejected",
+     "depends_on": [
+      "ML-DSA-44"
+     ],
+     "signed_with": "akp-rfc9964"
+    }
+   ],
+   "notes": "A two-fetch harness serves copy 1, verifies, then serves copy 2 and makes the library fetch again by its own mechanism (cache expiry, an explicit refresh call, or for libraries that refetch only on an unknown kid, the token in 'refetch_trigger'), and verifies again. A library with no fetch layer is recorded as such and is checked on copy 2 alone.",
+   "refetch_trigger": {
+    "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InJlZmV0Y2gtdHJpZ2dlciJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.MreKGqQ3NB8ZG_Yyf0pEjH7sCkF-VWDsrd_cxVeZGgQe13LLPglyAKCqtpVf4lccGHz3aLMrDpTlUFm-EDCnu4kNnXKJZzH9THODZmIkijCoguhqvQGyN_LlYfT3G5aQZbVTTgHA7yWwHKeXIqaM-wJKTNf92Iknpwvr7G4YZcNf-xT5qWlZdJd3GtA-lZxSH1jltG8cosagSBjy6BIG8VVfx8-iZEZrTN5nAWovqodfgohkn5HAq2tJkHqeXoo1_9ms8r0frNuQvG0I9wUENGVNuAF4V5vClA3nU0ZBOFP614TWL1FC5hDLcnvdhKEeHog6IqGeD1edTYmIFqFLgg",
+    "header": {
+     "alg": "RS256",
+     "kid": "refetch-trigger"
+    },
+    "signed_with": "trigger",
+    "use": "Verified once between the fetches by harnesses whose library fetches again only for a kid it does not hold; its own outcome is not part of the case."
+   }
+  },
+  {
+   "id": "R5-r1only",
+   "role": "supplementary",
+   "description": "copy 1 {r1}, copy 2 {AKP} (not the case's first copy; supplementary)",
+   "property": "refetch-akp-only",
+   "added_member": {
+    "kid": "T4xl70S7MT6Zeq6r9V9fPJGVn76wfnXJ21-gyo0Gu6o",
+    "kty": "AKP",
+    "alg": "ML-DSA-44",
+    "pub": "unH59k4RuutY-pxvu24U5h8YZD2rSVtHU5qRZsoBmBMcRPgmu9VuNOVdteXi1zNIXjnqJg_GAAxepLqA00Vc3lO0bzRIKu39VFD8Lhuk8l0V-cFEJC-zm7UihxiQMMUEmOFxe3x1ixkKZ0jqmqP3rKryx8tSbtcXyfea64QhT6XNje2SoMP6FViBDxLHBQo2dwjRls0k5a-XSQSu2OTOiHLoaWsLe8pQ5FLNfTDqmkrawDEdZyxr3oSWJAsHQxRjcIiVzZuvwxYy1zl2STiP2vy_fTBaPemkleynQzqPg7oPCyXEE8bjnJbrfWkbNNN8438e6tHPIX4l7zTuzz98YPhLjt_d6EBdT4MldsYe-Y4KLyjaGHcAlTkk9oa5RhRwW89T0z_t1DSO3dvfKLUGXh8gd1BD6Fz5MfgpF5NjoafnQEqDjsAAhrCXY4b-Y3yYJEdX4_dp3dRGdHG_rWcPmgX4JG7lCnser4f8QGnDriqiAzJYEXeS8LzUngg_0bx0lqv_KcyU5IaLISFO0xZSU5mmEPvdSoDnyAcV8pV44qhLtAvd29n0ehG259oRihtljTWeiu9V60a1N2tbZVl5mEqSK-6_xZvNYA1TCdzNctvweH24unV7U3wer9XA9Q6kvJWDVJ4oKaQsKMrCSMlteBJMRxWbGK7ddUq6F7GdQw-3j2M-qdJvVKm9UPjY9rc1lPgol25-oJxTu7nxGlbJUH-4m5pevAN6NyZ6lfhbjWTKlxkrEKZvQXs_Yf6cpXEwpI_ZJeriq1UC1XHIpRkDwdOY9MH3an4RdDl2r9vGl_IwlKPNdh_5aF3jLgn7PCit1FNJAwC8fIncAXgAlgcXIpRXdfJk4bBiO89GGccSyDh2EgXYdpG3XvNgGWy7npuSoNTE7WIyblAk13UQuO4sdCbMIuriCdyfE73mvwj15xgb07RZRQtFGlFTmnFcIdZ90zDrWXDbANntv7KCKwNvoTuv64bY3HiGbj-NQ-U9eMylWVpvr4hrXcES8c9K3PqHWADZC0iIOvlzFv4VBoc_wVflcOrL_SIoaNFCNBAZZq-2v5lAgpJTqVOtqJ_HVraoSfcKy5g45p-qULunXj6Jwq21fobQiKubBKKOZwcJFyJD7F4ACKXOrz-HIvSHMCWW_9dVrRuCpJw0s0aVFbRqopDNhu446nqb4_EDYQM1tTHMozPd_jKxRRD0sH75X8ZoToxFSpLBDbtdWcenxj-zBf6IGWfZnmaetjKEBYJWC7QDQx1A91pJVJCEgieCkoIfTqkeQuePpIyu48g2FG3P1zjRF-kumhUTfSjo5qS0YiZQy0E1BMs6M11EvuxXRsHClLHoy5nLYI2Sj4zjVjYyxSHyPRPGGo9hwB34yWxzYNtPPGiqXS_dNCpi_zRZwRY4lCGrQ-hYTEWIK1Dm5OlttvC4_eiQ1dv63NiGkLRJ5kJA3bICN0fzCDY-MBqnd1cWn8YVBijVkgtaoascjL9EywDgJdeHnXK0eeOvUxHHhXJVkNqcibn8O4RQdpVU60TSA-uiu675ytIjcBHC6kTv8A8pmkj_4oypPd-F92YIJC741swkYQoeIHj8rE-ThcMUkF7KqC5VORbZTRp8HsZSqgiJcIPaouuxd1-8Rxrid3fXkE6p8bkrysPYoxWEJgh7ZFsRCPDWX-yTeJwFN0PKFP1j0F6YtlLfK5wv-c4F8ZQHA_-yc_gODicy7KmWDZgbTP07e7gEWzw4MFRrndjbDQ"
+   },
+   "added_member_position": null,
+   "fetches": [
+    {
+     "keys": [
+      {
+       "kty": "RSA",
+       "n": "0vx7agoebGcQSuuPiLJXZptN9nndrQmbXEps2aiAFbWhM78LhWx4cbbfAAtVT86zwu1RK7aPFFxuhDR1L6tSoc_BJECPebWKRXjBZCiFV4n3oknjhMstn64tZ_2W-5JsGY4Hc5n9yBXArwl93lqt7_RN5w6Cf0h4QyQ5v-65YGjQR0_FDW2QvzqY368QQMicAtaSqzs8KJZgnYb9c7d0zgdAZHzu6qMQvRL5hajrn1n91CbOpbISD08qNLyrdkt-bFTWhAI4vMQFh6WeZu0fM4lFd2NcRwr3XPksINHaQ-G_xBniIqbw0Ls1jF44-csFCur-kEgU8awapJzKnqDKgw",
+       "e": "AQAB",
+       "alg": "RS256",
+       "kid": "r1"
+      }
+     ]
+    },
+    {
+     "keys": [
+      {
+       "kid": "T4xl70S7MT6Zeq6r9V9fPJGVn76wfnXJ21-gyo0Gu6o",
+       "kty": "AKP",
+       "alg": "ML-DSA-44",
+       "pub": "unH59k4RuutY-pxvu24U5h8YZD2rSVtHU5qRZsoBmBMcRPgmu9VuNOVdteXi1zNIXjnqJg_GAAxepLqA00Vc3lO0bzRIKu39VFD8Lhuk8l0V-cFEJC-zm7UihxiQMMUEmOFxe3x1ixkKZ0jqmqP3rKryx8tSbtcXyfea64QhT6XNje2SoMP6FViBDxLHBQo2dwjRls0k5a-XSQSu2OTOiHLoaWsLe8pQ5FLNfTDqmkrawDEdZyxr3oSWJAsHQxRjcIiVzZuvwxYy1zl2STiP2vy_fTBaPemkleynQzqPg7oPCyXEE8bjnJbrfWkbNNN8438e6tHPIX4l7zTuzz98YPhLjt_d6EBdT4MldsYe-Y4KLyjaGHcAlTkk9oa5RhRwW89T0z_t1DSO3dvfKLUGXh8gd1BD6Fz5MfgpF5NjoafnQEqDjsAAhrCXY4b-Y3yYJEdX4_dp3dRGdHG_rWcPmgX4JG7lCnser4f8QGnDriqiAzJYEXeS8LzUngg_0bx0lqv_KcyU5IaLISFO0xZSU5mmEPvdSoDnyAcV8pV44qhLtAvd29n0ehG259oRihtljTWeiu9V60a1N2tbZVl5mEqSK-6_xZvNYA1TCdzNctvweH24unV7U3wer9XA9Q6kvJWDVJ4oKaQsKMrCSMlteBJMRxWbGK7ddUq6F7GdQw-3j2M-qdJvVKm9UPjY9rc1lPgol25-oJxTu7nxGlbJUH-4m5pevAN6NyZ6lfhbjWTKlxkrEKZvQXs_Yf6cpXEwpI_ZJeriq1UC1XHIpRkDwdOY9MH3an4RdDl2r9vGl_IwlKPNdh_5aF3jLgn7PCit1FNJAwC8fIncAXgAlgcXIpRXdfJk4bBiO89GGccSyDh2EgXYdpG3XvNgGWy7npuSoNTE7WIyblAk13UQuO4sdCbMIuriCdyfE73mvwj15xgb07RZRQtFGlFTmnFcIdZ90zDrWXDbANntv7KCKwNvoTuv64bY3HiGbj-NQ-U9eMylWVpvr4hrXcES8c9K3PqHWADZC0iIOvlzFv4VBoc_wVflcOrL_SIoaNFCNBAZZq-2v5lAgpJTqVOtqJ_HVraoSfcKy5g45p-qULunXj6Jwq21fobQiKubBKKOZwcJFyJD7F4ACKXOrz-HIvSHMCWW_9dVrRuCpJw0s0aVFbRqopDNhu446nqb4_EDYQM1tTHMozPd_jKxRRD0sH75X8ZoToxFSpLBDbtdWcenxj-zBf6IGWfZnmaetjKEBYJWC7QDQx1A91pJVJCEgieCkoIfTqkeQuePpIyu48g2FG3P1zjRF-kumhUTfSjo5qS0YiZQy0E1BMs6M11EvuxXRsHClLHoy5nLYI2Sj4zjVjYyxSHyPRPGGo9hwB34yWxzYNtPPGiqXS_dNCpi_zRZwRY4lCGrQ-hYTEWIK1Dm5OlttvC4_eiQ1dv63NiGkLRJ5kJA3bICN0fzCDY-MBqnd1cWn8YVBijVkgtaoascjL9EywDgJdeHnXK0eeOvUxHHhXJVkNqcibn8O4RQdpVU60TSA-uiu675ytIjcBHC6kTv8A8pmkj_4oypPd-F92YIJC741swkYQoeIHj8rE-ThcMUkF7KqC5VORbZTRp8HsZSqgiJcIPaouuxd1-8Rxrid3fXkE6p8bkrysPYoxWEJgh7ZFsRCPDWX-yTeJwFN0PKFP1j0F6YtlLfK5wv-c4F8ZQHA_-yc_gODicy7KmWDZgbTP07e7gEWzw4MFRrndjbDQ"
+      }
+     ]
+    }
+   ],
+   "tokens": [
+    {
+     "name": "rs256-r1-kid",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InIxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.uxWnYMI6mJqc1t5gv8Yq7rlotvEJxxcFx9jzEU-Hx9A9S4ZbMS7zFfM3G6Q-Khq1nAn7jzHOlDKTsQ_N68EkVF0WtJaHI279e8SabAAWpuwDIfC_uAIfUez-r3vCEdwK7qCCnNtP0I01siRrfY-YE7au8yPn7g16j6ql6TjRP_gjVa0Wt17pxdnmqiqwKYzEntZD8HYFrUiMbZYkc5-1icGm0wF0BgzaV6w8GaaPPaKUmK8dWy8PHdf8rhiTGDRzuj5MM2pkhJxx0j_w0xJMi5B7E_g7Ab8HbKzy-uhI1AsLJT219SZiOSoVaw8yMGRRlASncfuoRFvKnJWGA_Tjaw",
+     "header": {
+      "alg": "RS256",
+      "kid": "r1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 1,
+     "expected": "verifies",
+     "reason": "First copy holds r1.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "rs256-r1-kid",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InIxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.uxWnYMI6mJqc1t5gv8Yq7rlotvEJxxcFx9jzEU-Hx9A9S4ZbMS7zFfM3G6Q-Khq1nAn7jzHOlDKTsQ_N68EkVF0WtJaHI279e8SabAAWpuwDIfC_uAIfUez-r3vCEdwK7qCCnNtP0I01siRrfY-YE7au8yPn7g16j6ql6TjRP_gjVa0Wt17pxdnmqiqwKYzEntZD8HYFrUiMbZYkc5-1icGm0wF0BgzaV6w8GaaPPaKUmK8dWy8PHdf8rhiTGDRzuj5MM2pkhJxx0j_w0xJMi5B7E_g7Ab8HbKzy-uhI1AsLJT219SZiOSoVaw8yMGRRlASncfuoRFvKnJWGA_Tjaw",
+     "header": {
+      "alg": "RS256",
+      "kid": "r1"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "RS256"
+     ],
+     "after_fetch": 2,
+     "expected": "rejected",
+     "reason": "Section 3.5: the second copy, which holds only the AKP key, replaces the first; r1 is withdrawn.",
+     "signed_with": "r1"
+    },
+    {
+     "name": "mldsa44-kid-thumbprint",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJNTC1EU0EtNDQiLCJraWQiOiJUNHhsNzBTN01UNlplcTZyOVY5ZlBKR1ZuNzZ3Zm5YSjIxLWd5bzBHdTZvIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.upmJUZaGZUxu0b_u9H306T6zbBt5kLlcoQznmwafARSMQQOU_K5JjVCNJRhySMsG_aYX5QhVjr1v3YvBLqfwkGuwNLM_q976vgBrfuovLm3J8mKBCQJOpPRyUEVB3-IKuHZ0mutwz-y2NN-Uf9R5bWmmJQXIa9D5hK3A8AAPIHgh0XpSk8d5Y6fEdCD29BJn_-LkwBTbG0UMdJET7qEE_OKkfLuQTG8A5IjC8XOXOuecuyq04xoG31G6jQLdbCzbCos4JgLYQv5180jufrrJQFDjxI3i9Z1Mvi-KasdLaERPwTNQkOgGgAam0Tgq8KDWh6iOkXK2Eod1KyILcyYtBzr3Nu0tbT_-RXo5rVmNXXV-o9-87QA6avRQ5LyHTetf5YtJbmP9s6Q1MQYLPyXho1URbe5lEQqlGrlYogd37IB3TmWwrcAy6zJ_LYs2XpFLqZvOq9bmh92sRqMUbVO3kErBUPKS7gMVM5tl3xgfXwXun87ZAMrPv7Byq9d-503Hyt1hp7C7o3l1zq3dY1bdPNVdlYeMJiZpGoMQoP9xLXM33ZhSIvqCxrEIYnainuZxriZbhMqWnPs7wdNcSOPLPuKdH3rawLxFCtK6SIbeniVbi-FRcLxM1lbQGhZgf3eMsLqeeqNsM9l5Gh7sgpFpT80Pr3XFcMjJfrAe0e4MXf-n2mT2REq7Sj9O_nCICQJG263OhW3Wyt0-lU1QyXaiKR48cFC2-hFvfb3L3MvZZZ86fN3Ju2v64__Tx3on1o_urQilPzzJmiLSIP_pSFfDvPAzuMBqfTD1Rp4S1ALMhygP-N7DWveD1_0IijtrUPCSybsiX-ub8e2FMp7IFTLd6J9vTdId8aEbZG0Llue49cpY02aStx534V2s8o9pU6kNKOcKd15b4nnMQUtQC3pkGQ4wG-BgjashokAKwvp7BlTwBr069S3LOioOP2u1OkD_lu30xw5J4w9KTNkoNGPb_k-7fEL6BE2WFQXU1dB51xj0HvuzAH72Sr6XL35EYaGggiXUZgkqjqYzzUtXjuREQBDZj6Tf5br7bVgAH3qBQHU4VhWgoLMj08ubB-nZ_MihYsmf131kzA1i8MkfuQgbmfVRpqbF3NaJe_0nhVYscZDx4vq6fVjxck8QaBXG8XlnRG6U-BY6TM-7pdZkiktiTHFj_QXRGb4tdLpm1TzhYyIFmFgic6fceIhCZ9i-vlRqnSrL3nqon7-wJkFvVZHcdhecwew3EBd_MhY8XfTcskSmxyOLligQIDqMki6WbAVrDlOknYceQq0g0YxMnHDAiZETN3WyoS88ufDzomD3e3AKEW0xkRxMEyuBgGE1O9GGTqYWDwlv0hL3h7RuXyfGw85PidYBP9HSJNu7kUwJ6Cf5vF2NKdOmqMahC3XB-RcDKIP72t9MszvZeAKfMVjystny-GIyk8y9x3p2CabPioWBqf3tmeent-uftp9YRRNB2bdMdpZy93PoJZaDu0Oduib14jNe_1DTb_uvCDKhViL11f-U3cTMfWLWkhFjFdJwzR7oTbEFynvITZfclg5xW-EGy07hE0DqNuq9uuJIYDWTTT6EhTR28Dq9LnTUAAglCOvIR-AzujsEZWahAD8phb_OI2kW_SrmxqG0GES6dsyzfCTuywXNAQyI0hZ6LThY7Nau_nzpE_nrYG35ZibMgGebU2kCZr6F9ozkXn0uP_mwrrCBrKC2nVb0IOkS4-ucFDYqO7YAEUrZGQXl6-z1xj79gSBWxdcYwM-JcbLOVs5NEf3_p5fNAAXLs8vN4zhhKVpAtsmLopMlAskpF2PI2u0aOfxAjXk9SZZQfHVxq0ZzBTugUhICgwm_QjwOO_j5hzegA6o7VWbghKK1MkQPyN8UfMzZko5G3symnpyeYXJSfB73y7DvZOGXjJUSdaIIn59BEwIhUWnY20QjU6RKpXGNTpL5wDfEcniDPALvnYdmprKyi3ITUZzg3erl-RkSUNCbYzTNr-sPkIfECMXiRVBKOGC6WVJIkdwKxnGiVKG3wroylyXZCEeUXDBKrwrJoeVTOdLpA_E-aJgs4eTbjguHaVR335RezNlLv8s03p3qEva_BCdIY0_kItrMsfWsOQyfLHj_SwENSATts9hyp9eQfFNrG0g_HlQjH7Q0tSf2ugBTZAJUifkmIwEzi_OElgoaT_Wypw4yU-2PIGVB2-0tCrSllXc40O2tAPXCTQgSBRfU3Ns0IUzqo4flgINCHwka4q7zd2l4gT6ZTxPzqAgpMI5KMgY0368fvJFsE_JzCugoXux5p2FahxHd4SSjQkaEt5NTA2JihsegG1S2lPM6WmhXOvZeF--FjGTc8dHYaamIPP4pVPdqU5m9yvFEbDCQif_iVv06tTeZHY8VbD4jUHh6J3DPVH_oY285QzYtOs8vnyRAhGspfbAP4QOpfhZE5aUEHcbipz3rc-UCOggkdoeFDUllSOA40udcZjtWwxDBpGpEi5jT3a4nKrp0A6M4hJ_r4ck96MC-sPxKWOK82RmsFc07B2JltoRN6LmVVbuo_nQmDgGenLxtmZtXxwbKecNTSe4xn1u1cpJISsscq-DwhUsXjurrJ_Vm5awFKnvLloQxMquFhyPnBLuvRGlkqn9eq2ObDSzePbOgB0LpiaeRgAKeL9x6YDfdSLWgv4e-0bvwWmbz4VyKfmQeO7OqFTx6FCGlCl1LOifx5DdkVRLN5FGsXybYQ6ZHIU_lpVNmAYftpd5_-nQiyjJP3yWcA9FFQWR0_aibpXeqLNutpQZ3UpAOIrRahgQ8SJ8hbOv5fjDxtI7RGhZ2O0jcyCuFsz_NHtfw4Ehwv0ci0ZIVZWo6sgPne_Gx9GxWdoKoMYebWfUDgSuKeNzBOQlLbxlBnTrM8CfLioZWHcyDFXtMZ4KVghQB0XZtnsuwjlwl9OxR1AImWnv4XqtuXvK5fwGnxlj91XTBhPR_Mf9BNySt_Bqm5wIVakSQ4DEfOUrVKsEMBlvZX-yld_VLddkVVtNTGTX-y_-Y0grUCid75ZIXLC-ok5sFDx-UNQINKEHehon5B-LimBgjczIgkMlxmpIOfnpp1XRaLk28wyBOn05rI0ce-vVwTbawkqqCH20DFh81Sl1iaXemq7TPBBEiNE1QaXWzu73K4f8AKTZDSWZzi6atxtfy-AkMJTg9QURLVGaKj5OUltLY4f4AAAAAAAAAAAAAAAAAAAAAAAAAAA0bKTw",
+     "header": {
+      "alg": "ML-DSA-44",
+      "kid": "T4xl70S7MT6Zeq6r9V9fPJGVn76wfnXJ21-gyo0Gu6o"
+     },
+     "carries_kid": true,
+     "allowed_algs": [
+      "ML-DSA-44"
+     ],
+     "after_fetch": 2,
+     "expected": "verifies",
+     "reason": "Not in Appendix A: after the second copy a consumer that implements ML-DSA-44 verifies with the AKP key.",
+     "condition": "consumer implements ML-DSA-44; otherwise expected rejected",
+     "depends_on": [
+      "ML-DSA-44"
+     ],
+     "signed_with": "akp-rfc9964"
+    }
+   ],
+   "notes": "A two-fetch harness serves copy 1, verifies, then serves copy 2 and makes the library fetch again by its own mechanism (cache expiry, an explicit refresh call, or for libraries that refetch only on an unknown kid, the token in 'refetch_trigger'), and verifies again. A library with no fetch layer is recorded as such and is checked on copy 2 alone.",
+   "refetch_trigger": {
+    "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InJlZmV0Y2gtdHJpZ2dlciJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.MreKGqQ3NB8ZG_Yyf0pEjH7sCkF-VWDsrd_cxVeZGgQe13LLPglyAKCqtpVf4lccGHz3aLMrDpTlUFm-EDCnu4kNnXKJZzH9THODZmIkijCoguhqvQGyN_LlYfT3G5aQZbVTTgHA7yWwHKeXIqaM-wJKTNf92Iknpwvr7G4YZcNf-xT5qWlZdJd3GtA-lZxSH1jltG8cosagSBjy6BIG8VVfx8-iZEZrTN5nAWovqodfgohkn5HAq2tJkHqeXoo1_9ms8r0frNuQvG0I9wUENGVNuAF4V5vClA3nU0ZBOFP614TWL1FC5hDLcnvdhKEeHog6IqGeD1edTYmIFqFLgg",
+    "header": {
+     "alg": "RS256",
+     "kid": "refetch-trigger"
+    },
+    "signed_with": "trigger",
+    "use": "Verified once between the fetches by harnesses whose library fetches again only for a kid it does not hold; its own outcome is not part of the case."
+   }
+  }
+ ]
+}
