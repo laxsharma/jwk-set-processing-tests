@@ -1,7 +1,11 @@
 # Test cases for draft-laxsharma-jose-jwk-set-processing
 
 Test cases for the Internet-Draft "Processing Keys That Cannot Be Used in JSON Web Key (JWK) Sets"
-(draft-laxsharma-jose-jwk-set-processing-00).
+(draft-laxsharma-jose-jwk-set-processing-00):
+https://datatracker.ietf.org/doc/draft-laxsharma-jose-jwk-set-processing/
+
+Comments on the draft go to the JOSE working group list, jose@ietf.org. Problems with a case can be raised as
+issues here.
 
 Each case gives a JWK Set, one or more tokens, and the result a consumer that follows the draft reaches. Each
 set is given as a JSON object in `fetches`. Where a set cannot be written as a parsed object (V18 c repeats a
