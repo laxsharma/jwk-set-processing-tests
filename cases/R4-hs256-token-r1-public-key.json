@@ -4,10 +4,10 @@
  "case": "R4",
  "id": "R4",
  "case_text": "\"r1\" alone; {\"alg\":\"HS256\",\"kid\":\"r1\"} whose MAC key is the public key of \"r1\" in any encoding (condition 3).",
- "appendix_intro": "Each case starts from a set holding the RS256 key of Appendix A.1 of [RFC7517] with \"kid\" \"r1\" and \"alg\" \"RS256\", which the consumer implements and allows. A case whose set has an added member is run with that member first and last in the \"keys\" array, with the same result. An added member has its own \"kid\" unless the case gives it \"r1\", and an added RSA member has a key other than that of \"r1\". Items are those of Section 3.2 and conditions those of Section 3.3; condition 1 alone excludes every added member without \"kid\" \"r1\", and the item says why a consumer may ignore the member before selection.",
- "list_intro": "In cases R1 to R5, the token is rejected. For HS256 tokens the consumer allows both RS256 and HS256.",
+ "appendix_intro": "Each case starts from a set holding the RS256 key of Appendix A.1 of [RFC7517] with \"kid\" \"r1\" and, unless the case says otherwise, \"alg\" \"RS256\"; the consumer implements and allows RS256. Sets are retrieved from a location, and the consumer follows the SHOULDs of Section 3.3. A member is a JWK in the \"keys\" array. A case whose set has an added member is run with that member first and last in the \"keys\" array, with the same result. An added member has its own \"kid\" unless the case gives it \"r1\", and an added RSA member has a key other than that of \"r1\". Items are those of Section 3.2 and conditions those of Section 3.3; condition 1 alone excludes every added member without \"kid\" \"r1\", and the item says why a consumer may ignore the member before selection.",
+ "list_intro": "In cases R1 to R6, the token is rejected. For HS256 tokens the consumer allows both RS256 and HS256.",
  "case_expected": "rejected",
- "determinacy": "The set is r1 alone (no added member, so one variant). The case allows r1's public key in any encoding as the MAC key; there is one HS256 token for each of five encodings. The consumer allows RS256 and HS256 for the issuer.",
+ "determinacy": "The set is r1 alone (no added member, so one variant). The case allows r1's public key in any encoding as the MAC key; there is one HS256 token for each of five encodings, and a supplementary HS256 token without kid for each. The consumer allows RS256 and HS256 for the issuer.",
  "claims": {
   "iss": "https://issuer.example",
   "sub": "jwks-vector",
@@ -132,6 +132,96 @@
      "mac_key_of": "r1"
     },
     {
+     "name": "hs256-nokid-r1-pem-spki",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.vlqdtiVT_kic6swKrA795cPPt-3XevlkPO2JPG-htnE",
+     "header": {
+      "alg": "HS256"
+     },
+     "carries_kid": false,
+     "allowed_algs": [
+      "RS256",
+      "HS256"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Not in the case list. As the case tokens, without kid: no JWK of the set is a candidate for an HS256 JWS (Section 3.3 condition 3), so the token is rejected. A consumer that picks a key by alg when the JWS has no kid is the one this catches.",
+     "mac_key_derivation": "pem-spki",
+     "mac_key_of": "r1"
+    },
+    {
+     "name": "hs256-nokid-r1-pem-pkcs1",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.7A70XQcAYNcCI56HPF94TDC8R6H1b5VNbY2akiMeVrY",
+     "header": {
+      "alg": "HS256"
+     },
+     "carries_kid": false,
+     "allowed_algs": [
+      "RS256",
+      "HS256"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Not in the case list. As the case tokens, without kid: no JWK of the set is a candidate for an HS256 JWS (Section 3.3 condition 3), so the token is rejected. A consumer that picks a key by alg when the JWS has no kid is the one this catches.",
+     "mac_key_derivation": "pem-pkcs1",
+     "mac_key_of": "r1"
+    },
+    {
+     "name": "hs256-nokid-r1-der-spki",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.aeGWitrWudlSYYpbe6KJfdRqrGoVv0YE-BphEcP_CUg",
+     "header": {
+      "alg": "HS256"
+     },
+     "carries_kid": false,
+     "allowed_algs": [
+      "RS256",
+      "HS256"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Not in the case list. As the case tokens, without kid: no JWK of the set is a candidate for an HS256 JWS (Section 3.3 condition 3), so the token is rejected. A consumer that picks a key by alg when the JWS has no kid is the one this catches.",
+     "mac_key_derivation": "der-spki",
+     "mac_key_of": "r1"
+    },
+    {
+     "name": "hs256-nokid-r1-der-pkcs1",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.Y4wILPmqyQ6_2i1eLNT4RCJL9Ls6n34eNKYzrgUz3pk",
+     "header": {
+      "alg": "HS256"
+     },
+     "carries_kid": false,
+     "allowed_algs": [
+      "RS256",
+      "HS256"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Not in the case list. As the case tokens, without kid: no JWK of the set is a candidate for an HS256 JWS (Section 3.3 condition 3), so the token is rejected. A consumer that picks a key by alg when the JWS has no kid is the one this catches.",
+     "mac_key_derivation": "der-pkcs1",
+     "mac_key_of": "r1"
+    },
+    {
+     "name": "hs256-nokid-r1-n-bytes",
+     "role": "supplementary",
+     "jws": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.Cn9Mn7GLguZq5RjIsIeC27YZocwb3Gv9YFhxODFZrAI",
+     "header": {
+      "alg": "HS256"
+     },
+     "carries_kid": false,
+     "allowed_algs": [
+      "RS256",
+      "HS256"
+     ],
+     "after_fetch": 1,
+     "expected": "rejected",
+     "reason": "Not in the case list. As the case tokens, without kid: no JWK of the set is a candidate for an HS256 JWS (Section 3.3 condition 3), so the token is rejected. A consumer that picks a key by alg when the JWS has no kid is the one this catches.",
+     "mac_key_derivation": "n-bytes",
+     "mac_key_of": "r1"
+    },
+    {
      "name": "rs256-r1-kid",
      "role": "supplementary",
      "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6InIxIn0.eyJpc3MiOiJodHRwczovL2lzc3Vlci5leGFtcGxlIiwic3ViIjoiandrcy12ZWN0b3IiLCJhdWQiOiJodHRwczovL3JwLmV4YW1wbGUiLCJpYXQiOjE3OTY5NDcyMDAsImV4cCI6NDEwMjQ0NDgwMH0.uxWnYMI6mJqc1t5gv8Yq7rlotvEJxxcFx9jzEU-Hx9A9S4ZbMS7zFfM3G6Q-Khq1nAn7jzHOlDKTsQ_N68EkVF0WtJaHI279e8SabAAWpuwDIfC_uAIfUez-r3vCEdwK7qCCnNtP0I01siRrfY-YE7au8yPn7g16j6ql6TjRP_gjVa0Wt17pxdnmqiqwKYzEntZD8HYFrUiMbZYkc5-1icGm0wF0BgzaV6w8GaaPPaKUmK8dWy8PHdf8rhiTGDRzuj5MM2pkhJxx0j_w0xJMi5B7E_g7Ab8HbKzy-uhI1AsLJT219SZiOSoVaw8yMGRRlASncfuoRFvKnJWGA_Tjaw",
@@ -161,7 +251,11 @@
      ],
      "after_fetch": 1,
      "expected": "verifies",
-     "reason": "Not in Appendix A. Section 3.3: with no kid, every usable member meeting conditions 2 to 4 is a candidate, and the consumer must not reject the JWS because one candidate failed while others remain untried. A library that rejects a JWS with more than one candidate uses the limit that Section 3.3 allows.",
+     "reason": "Not in the case list. Section 3.3: with no kid, every usable member meeting conditions 2 to 4 is a candidate; if verification with one fails, the consumer SHOULD try the others, and it MAY reject a JWS without kid that has more candidates than a limit it sets.",
+     "condition": "consumer accepts a JWS without kid that has as many candidates as this one; Section 3.3 lets a consumer set a limit, so one that requires a kid may reject it",
+     "depends_on": [
+      "nokid-limit"
+     ],
      "signed_with": "r1"
     }
    ]

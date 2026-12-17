@@ -72,7 +72,7 @@
    }
   },
   "filler": {
-   "source": "fresh RSA 2048; modulus reused by the RSA members of cases V8, V10, V12, V13 and V18; signs the supplementary tokens of V12 b and V13",
+   "source": "fresh RSA 2048; modulus reused by the RSA members of cases V8, V10, V12, V13, V18, M11, M13 and M14; signs the supplementary tokens of V12 b, V13 and M14",
    "private_jwk": {
     "kty": "RSA",
     "kid": "filler",
@@ -86,8 +86,23 @@
     "qi": "XW9VvHfQs2M96-hZyZ1jlwDUhDYjL5hazSvIhxv5j544S_3JtNWXAyXjcopqr8HFVVckyZS_FOUK1umMc4M5GWOaj8ILoI-wUJun0cHbHpYGfs21v-pweVeznVB1v3fVYbTmpL1m37fxKZisdY6dq8VxebF7_N4CkIeVUCl_OAE"
    }
   },
+  "trigger": {
+   "source": "fresh RSA 2048; signs the refetch-trigger token (kid not in any set) used by harnesses whose library refetches only on an unknown kid",
+   "private_jwk": {
+    "kty": "RSA",
+    "kid": "trigger",
+    "n": "vVYK0N84aS1ioUeHaFgf95A_d5V9InXYQ-vzQOxCbKAjdYtaAKgaQYKW_TiPxwp4MBRH0mu4Wn_V3aiL4zRlKlrEzkCRPh5oPIxQzoPxhy40waa4LcIP649EgY-qDB-4vqqHq_DtbXe8yaUmLqIAuZ0ZomR69G0o10LMDvcr5pVdSqmNMjcTF6QD60FuEZMU8Cg__Mc8TKKnc1_rJV2rPjI60zwlql1JNB7hAfYj5CT4roNquMwB-6W0CZRzxYbd-RI9x7bcCtcyf1SonpgfM0vnX417B_CYEbBwikUQLtWSz0RzDMAYfcK8lkJsqq-H3urTmIBBPEnDoJQiUZLahQ",
+    "e": "AQAB",
+    "d": "DP7UILiFjHCNScEZWe_ch9c6h_h2fZBFnwnZqS3eNEr8jBObwppHLRJrzycb9T8ydyhZMqfqoCmQkhWAvoBI5lKTGg4D-hXHtUozPK2BPTROcjFBiIB-q74qZ1MnSow917ZoOATCIyaaCmQfvgkoEBVonkUTzGWWrUm8LFXKSVn-cJubId4yjFl9Q_B1SFUMTnHmSLjXDLju6tIHTdTMOrJk0JlwQlfFjGoc7JG4J5smuEsZlAGNEx7Lv3-VDSXu_unDNQSlA1gW1A75o7LLnFfAt-yPCeJTs34IOOjNVjkkbVhseC0fiwEamf9wiMFH7zM5zoAWvQnbzSpUq00oKQ",
+    "p": "4lD4b3EAt90pxCJ65Oa52UISCr4cCQvOEo7Fv0oLfpPs0-xOVykF6cSN6hiS-Y174qTxD1_2wi1fQ3NXWEkBUPw4HPEfAcBdHRTVchMBQO95Mn5GyjBfYprnko--ODE6SdeRawg0ds-cEjouaH-wMxzFDy8LDa0WVkyTv483l7k",
+    "q": "1itjBUjTpiKHs7r2Pjo9CG6a4gxWjty5kcM9wUU2Xrf6ynuF_qoWfHbMi5h3SPApGmTslRPDndAh0zYN9Cl5okf5YTs4ZZwYf_k2ZfwmGH3EKY0-1tVa98EY3y1VKR2ptBMnNiNxXm7CDhODqN8hm_SE1jKv2U4z9mzoIwowJy0",
+    "dp": "iQZ9ZPwGc0x0_UvjHLSV0fUu91Ijp1Z-br4C_M7YJstpmOZ6iEtOSTu4sQQv-OixGYjEa4qu3OKbyzsKp2mMYnxTfTKAk47k0bbLhUX8fFSCDRBnzAN9vTYM_7AIe_1STWM3qJZPLaCF3oNblem5xTimF4tkJeOmopm620DbaAE",
+    "dq": "fob3YyHZWGdCAJ7N54mEkTy26CEd6hzgzQqpq0r2ihLraUB8sy1NR47v3PDgWAj6X4uMca5RfSR_N0bSC5ONNqCK5jSUZwNHPiO_TZUf9IwondvCai12JrS_uuoPS9Eodyhxm_xod7-7iZFh0RyxwG8_I0SiuyEGdel1Y24bcKk",
+    "qi": "eaI0fSMTcFvbzo9U1-7v6Dp8SeTgezUcHe9yW7bs2B-CwNmmjSnpip0Hnnh0goeUaXKsdf8prDRhRGaRw-Ztv2rhAdXN_2xTXAfxFs79u-GS14w2KAI6T024v7RKy4s4vwCPFoZjJQ4nuvKVvAjd_GHby2yGsIo6ntWWWCQKI_Y"
+   }
+  },
   "ec1": {
-   "source": "fresh P-256; its x with a changed y is the off-curve member of case V14",
+   "source": "fresh P-256; its x with a changed y is the off-curve member of case V14; its x and y are reused by M9 and M10",
    "private_jwk": {
     "kty": "EC",
     "crv": "P-256",

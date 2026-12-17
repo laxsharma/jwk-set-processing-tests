@@ -4,8 +4,8 @@
  "case": "V16",
  "id": "V16",
  "case_text": "RSA, \"use\" \"enc\", \"kid\" \"r1\" (condition 2).",
- "appendix_intro": "Each case starts from a set holding the RS256 key of Appendix A.1 of [RFC7517] with \"kid\" \"r1\" and \"alg\" \"RS256\", which the consumer implements and allows. A case whose set has an added member is run with that member first and last in the \"keys\" array, with the same result. An added member has its own \"kid\" unless the case gives it \"r1\", and an added RSA member has a key other than that of \"r1\". Items are those of Section 3.2 and conditions those of Section 3.3; condition 1 alone excludes every added member without \"kid\" \"r1\", and the item says why a consumer may ignore the member before selection.",
- "list_intro": "In cases V1 to V19, the token {\"alg\":\"RS256\",\"kid\":\"r1\"} signed with \"r1\" verifies, whether or not the consumer implements the added member's algorithm; V19 tests the SHOULD in Section 3.3:",
+ "appendix_intro": "Each case starts from a set holding the RS256 key of Appendix A.1 of [RFC7517] with \"kid\" \"r1\" and, unless the case says otherwise, \"alg\" \"RS256\"; the consumer implements and allows RS256. Sets are retrieved from a location, and the consumer follows the SHOULDs of Section 3.3. A member is a JWK in the \"keys\" array. A case whose set has an added member is run with that member first and last in the \"keys\" array, with the same result. An added member has its own \"kid\" unless the case gives it \"r1\", and an added RSA member has a key other than that of \"r1\". Items are those of Section 3.2 and conditions those of Section 3.3; condition 1 alone excludes every added member without \"kid\" \"r1\", and the item says why a consumer may ignore the member before selection.",
+ "list_intro": "In cases V1 to V20, the token {\"alg\":\"RS256\",\"kid\":\"r1\"} signed with \"r1\" verifies, whether or not the consumer implements the added member's algorithm; V19 tests the SHOULD in Section 3.3:",
  "case_expected": "verifies",
  "determinacy": "The member is a different RSA key (e1) with use 'enc' and kid 'r1'. Two variants: (a) no alg, so only 'use' excludes it; (b) alg 'RSA-OAEP-256' as well. The token signed with e1 is case R2.",
  "claims": {
@@ -63,7 +63,7 @@
      ],
      "after_fetch": 1,
      "expected": "verifies",
-     "reason": "Appendix A: header {\"alg\":\"RS256\",\"kid\":\"r1\"}, signed with r1; a consumer that implements RS256 and follows the draft verifies it, wherever the added member is listed.",
+     "reason": "Case list: header {\"alg\":\"RS256\",\"kid\":\"r1\"}, signed with r1; a consumer that implements RS256 and follows the draft verifies it, wherever the added member is listed.",
      "signed_with": "r1"
     },
     {
@@ -79,7 +79,11 @@
      ],
      "after_fetch": 1,
      "expected": "verifies",
-     "reason": "Not in Appendix A. Section 3.3: with no kid, every usable member meeting conditions 2 to 4 is a candidate, and the consumer must not reject the JWS because one candidate failed while others remain untried. A library that rejects a JWS with more than one candidate uses the limit that Section 3.3 allows.",
+     "reason": "Not in the case list. Section 3.3: with no kid, every usable member meeting conditions 2 to 4 is a candidate; if verification with one fails, the consumer SHOULD try the others, and it MAY reject a JWS without kid that has more candidates than a limit it sets.",
+     "condition": "consumer accepts a JWS without kid that has as many candidates as this one; Section 3.3 lets a consumer set a limit, so one that requires a kid may reject it",
+     "depends_on": [
+      "nokid-limit"
+     ],
      "signed_with": "r1"
     }
    ]
@@ -131,7 +135,7 @@
      ],
      "after_fetch": 1,
      "expected": "verifies",
-     "reason": "Appendix A: header {\"alg\":\"RS256\",\"kid\":\"r1\"}, signed with r1; a consumer that implements RS256 and follows the draft verifies it, wherever the added member is listed.",
+     "reason": "Case list: header {\"alg\":\"RS256\",\"kid\":\"r1\"}, signed with r1; a consumer that implements RS256 and follows the draft verifies it, wherever the added member is listed.",
      "signed_with": "r1"
     },
     {
@@ -147,7 +151,11 @@
      ],
      "after_fetch": 1,
      "expected": "verifies",
-     "reason": "Not in Appendix A. Section 3.3: with no kid, every usable member meeting conditions 2 to 4 is a candidate, and the consumer must not reject the JWS because one candidate failed while others remain untried. A library that rejects a JWS with more than one candidate uses the limit that Section 3.3 allows.",
+     "reason": "Not in the case list. Section 3.3: with no kid, every usable member meeting conditions 2 to 4 is a candidate; if verification with one fails, the consumer SHOULD try the others, and it MAY reject a JWS without kid that has more candidates than a limit it sets.",
+     "condition": "consumer accepts a JWS without kid that has as many candidates as this one; Section 3.3 lets a consumer set a limit, so one that requires a kid may reject it",
+     "depends_on": [
+      "nokid-limit"
+     ],
      "signed_with": "r1"
     }
    ]
@@ -201,7 +209,7 @@
      ],
      "after_fetch": 1,
      "expected": "verifies",
-     "reason": "Appendix A: header {\"alg\":\"RS256\",\"kid\":\"r1\"}, signed with r1; a consumer that implements RS256 and follows the draft verifies it, wherever the added member is listed.",
+     "reason": "Case list: header {\"alg\":\"RS256\",\"kid\":\"r1\"}, signed with r1; a consumer that implements RS256 and follows the draft verifies it, wherever the added member is listed.",
      "signed_with": "r1"
     },
     {
@@ -217,7 +225,11 @@
      ],
      "after_fetch": 1,
      "expected": "verifies",
-     "reason": "Not in Appendix A. Section 3.3: with no kid, every usable member meeting conditions 2 to 4 is a candidate, and the consumer must not reject the JWS because one candidate failed while others remain untried. A library that rejects a JWS with more than one candidate uses the limit that Section 3.3 allows.",
+     "reason": "Not in the case list. Section 3.3: with no kid, every usable member meeting conditions 2 to 4 is a candidate; if verification with one fails, the consumer SHOULD try the others, and it MAY reject a JWS without kid that has more candidates than a limit it sets.",
+     "condition": "consumer accepts a JWS without kid that has as many candidates as this one; Section 3.3 lets a consumer set a limit, so one that requires a kid may reject it",
+     "depends_on": [
+      "nokid-limit"
+     ],
      "signed_with": "r1"
     }
    ]
@@ -271,7 +283,7 @@
      ],
      "after_fetch": 1,
      "expected": "verifies",
-     "reason": "Appendix A: header {\"alg\":\"RS256\",\"kid\":\"r1\"}, signed with r1; a consumer that implements RS256 and follows the draft verifies it, wherever the added member is listed.",
+     "reason": "Case list: header {\"alg\":\"RS256\",\"kid\":\"r1\"}, signed with r1; a consumer that implements RS256 and follows the draft verifies it, wherever the added member is listed.",
      "signed_with": "r1"
     },
     {
@@ -287,7 +299,11 @@
      ],
      "after_fetch": 1,
      "expected": "verifies",
-     "reason": "Not in Appendix A. Section 3.3: with no kid, every usable member meeting conditions 2 to 4 is a candidate, and the consumer must not reject the JWS because one candidate failed while others remain untried. A library that rejects a JWS with more than one candidate uses the limit that Section 3.3 allows.",
+     "reason": "Not in the case list. Section 3.3: with no kid, every usable member meeting conditions 2 to 4 is a candidate; if verification with one fails, the consumer SHOULD try the others, and it MAY reject a JWS without kid that has more candidates than a limit it sets.",
+     "condition": "consumer accepts a JWS without kid that has as many candidates as this one; Section 3.3 lets a consumer set a limit, so one that requires a kid may reject it",
+     "depends_on": [
+      "nokid-limit"
+     ],
      "signed_with": "r1"
     }
    ]

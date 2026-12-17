@@ -3,16 +3,18 @@
      Same structure as the former Appendix A; "Section" references are to the draft. -->
 <section anchor="cases"><name>Test Cases</name>
       <t>Each case starts from a set holding the RS256 key of Appendix A.1
-      of <xref target="RFC7517"/> with "kid" "r1" and "alg" "RS256", which
-      the consumer implements and allows. A case whose set has an added
-      member is run with that member first and last in the "keys" array,
+      of <xref target="RFC7517"/> with "kid" "r1" and, unless the case says
+      otherwise, "alg" "RS256"; the consumer implements and allows RS256.
+      Sets are retrieved from a location, and the consumer follows the
+      SHOULDs of <xref target="selection"/>. A member is a JWK in the "keys" array. A case whose set has an
+      added member is run with that member first and last in the "keys" array,
       with the same result. An added member has its own "kid" unless the
       case gives it "r1", and an added RSA member has a key other than that
       of "r1". Items are those of <xref target="unusable"/> and conditions
       those of <xref target="selection"/>; condition 1 alone excludes every
       added member without "kid" "r1", and the item says why a consumer may
       ignore the member before selection.</t>
-      <t>In cases V1 to V19, the token {"alg":"RS256","kid":"r1"} signed
+      <t>In cases V1 to V20, the token {"alg":"RS256","kid":"r1"} signed
       with "r1" verifies, whether or not the consumer implements the added
       member's algorithm; V19 tests the SHOULD in
       <xref target="selection"/>:</t>
@@ -22,7 +24,7 @@
         <li>AKP, "alg" "ML-DSA-44", "kid" "r1" (item 2 or 4, or condition 3).</li>
         <li>AKP without "alg" (item 2 or 3).</li>
         <li>AKP, "alg" "ML-DSA-44", "pub" one byte short (item 2 or 3).</li>
-        <li>AKP, "alg" "ML-DSA-44", "pub" in standard base64 (item 2 or 3).</li>
+        <li>AKP, "alg" "ML-DSA-44", "pub" not in base64url: standard base64 with or without padding, or base64url with padding (item 2 or 3).</li>
         <li>"kty" "XYZ"; separately, "kty" a random "urn:uuid:" URN (item 2).</li>
         <li>No "kty" (item 1).</li>
         <li>A string; separately, null (item 1).</li>
@@ -33,11 +35,12 @@
         <li>EC P-256, point not on the curve (item 7).</li>
         <li>EC, "crv" a random "urn:uuid:" URN (item 5).</li>
         <li>RSA, "use" "enc", "kid" "r1" (condition 2).</li>
-        <li>RSA with a "d" parameter; the consumer may report an error (item 10).</li>
-        <li>RSA whose "kid" is a number; separately, whose "key_ops" is a string; separately, with "kid" given twice (<xref target="unusable"/>).</li>
+        <li>RSA with a "d" parameter (item 10); the consumer reports it (<xref target="diagnostics"/>).</li>
+        <li>RSA whose "kid" is a number; separately, whose "key_ops" is a string; separately, with "kid" given twice (item 3; item 3; item 1).</li>
         <li>RS256, "kid" "r1", a different modulus (a candidate that fails; "r1" is still tried).</li>
+        <li>No added member, and "r1" without "alg"; the consumer allows RS256 and, separately, RS256 and ES256 (condition 3).</li>
       </ol>
-      <t>In cases R1 to R5, the token is rejected. For HS256 tokens the
+      <t>In cases R1 to R6, the token is rejected. For HS256 tokens the
       consumer allows both RS256 and HS256.</t>
       <ol type="R%d" spacing="compact">
         <li>Set of V17; {"alg":"RS256"} with the member's "kid", signed with its private key (item 10).</li>
@@ -45,25 +48,26 @@
         <li>"r1" and an RSA member "h1" with "alg" "HS256"; {"alg":"HS256","kid":"h1"} whose MAC key is the member's public key in any encoding (item 6).</li>
         <li>"r1" alone; {"alg":"HS256","kid":"r1"} whose MAC key is the public key of "r1" in any encoding (condition 3).</li>
         <li>The set of V1, then a copy holding only its AKP member; the "r1" token, after the second copy is fetched (<xref target="refetch"/>).</li>
+        <li>"r1" alone, without "alg"; {"alg":"HS256","kid":"r1"} whose MAC key is the public key of "r1" in any encoding (condition 3).</li>
       </ol>
       <t>In cases M1 to M14, the token {"alg":"RS256","kid":"r1"} signed
       with "r1" verifies: each added member is unusable under the item
       given or, having its own "kid", is not a candidate (condition 1).</t>
       <ol type="M%d" spacing="compact">
-        <li>AKP, "alg" "ML-DSA-44", "pub" the empty string (item 3).</li>
-        <li>AKP, "alg" "ML-DSA-44", "pub" twice the expected length (item 3).</li>
-        <li>AKP, "alg" "ML-DSA-65", "pub" of the ML-DSA-44 length (item 3).</li>
-        <li>AKP, "alg" "ML-DSA-44", "pub" a number; separately, an array; separately, an object; separately, null (item 3).</li>
-        <li>AKP, "alg" a number (item 3 or 4).</li>
-        <li>AKP, "alg" "ML-DSA-99", a 1,312-byte "pub" (item 4).</li>
+        <li>AKP, "alg" "ML-DSA-44", "pub" the empty string (item 2 or 3).</li>
+        <li>AKP, "alg" "ML-DSA-44", "pub" twice the expected length (item 2 or 3).</li>
+        <li>AKP, "alg" "ML-DSA-65", "pub" of the ML-DSA-44 length (item 2, 3 or 4).</li>
+        <li>AKP, "alg" "ML-DSA-44", "pub" a number; separately, an array; separately, an object; separately, null (item 2 or 3).</li>
+        <li>AKP, "alg" a number (item 2, 3 or 4).</li>
+        <li>AKP, "alg" "ML-DSA-99", a 1,312-byte "pub" (item 2 or 4).</li>
         <li>OKP, "crv" "Ed448", "x" one byte short (item 3, or item 5 if the consumer does not implement Ed448).</li>
         <li>OKP, "crv" "Ed25519", "x" a number (item 3).</li>
         <li>EC, "crv" "P-384", "x" and "y" of P-256 size (item 3 or 7).</li>
         <li>EC P-256 without "y" (item 3).</li>
         <li>RSA, "e" the empty string (item 3).</li>
-        <li>RSA with a 512-bit modulus (item 8 where the consumer's local policy sets a minimum size; otherwise condition 1).</li>
-        <li>RSA whose "kid" is an object; separately, whose "use" is an array (<xref target="unusable"/>).</li>
-        <li>RSA, "key_ops" ["verify","frobnicate"] (condition 1; "frobnicate" permits nothing).</li>
+        <li>RSA with a 512-bit modulus (item 8 where the consumer's local policy or its implementation's limits exclude a 512-bit key; otherwise condition 1).</li>
+        <li>RSA whose "kid" is an object; separately, whose "use" is an array (item 3).</li>
+        <li>RSA, "key_ops" ["verify","frobnicate"] (condition 1; "frobnicate" permits nothing, "verify" still permits verification).</li>
       </ol>
       <t>Complete sets and tokens for every case are in the cases folder of
       this test set.</t>
